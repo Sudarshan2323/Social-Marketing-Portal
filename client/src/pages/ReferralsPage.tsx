@@ -28,8 +28,8 @@ export function ReferralsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111111]">My Shares &amp; Referrals</h1>
-          <p className="mt-0.5 text-sm text-[#4B5563]">
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">My Shares &amp; Referrals</h1>
+          <p className="mt-0.5 text-sm text-ink-2">
             Earn rewards from verified likes and views on posts you share.
           </p>
         </div>
@@ -42,40 +42,40 @@ export function ReferralsPage() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-[#6B7280]">
+              <div className="flex items-center justify-between text-xs text-muted">
                 <span>Share Links</span>
-                <Share2 className="h-4 w-4 text-[#F2541B]" />
+                <Share2 className="h-4 w-4 text-accent" />
               </div>
-              <p className="mt-2 font-mono text-2xl font-bold tabular-nums">{summary.shareLinksCreated}</p>
+              <p className="mt-2 text-2xl font-bold tabular-nums">{summary.shareLinksCreated}</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-[#6B7280]">
+              <div className="flex items-center justify-between text-xs text-muted">
                 <span>Referral Clicks</span>
-                <MousePointerClick className="h-4 w-4 text-[#0F766E]" />
+                <MousePointerClick className="h-4 w-4 text-success" />
               </div>
-              <p className="mt-2 font-mono text-2xl font-bold tabular-nums">{summary.referralClicks}</p>
+              <p className="mt-2 text-2xl font-bold tabular-nums">{summary.referralClicks}</p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-[#6B7280]">
+              <div className="flex items-center justify-between text-xs text-muted">
                 <span>Attributed Users</span>
-                <Users className="h-4 w-4 text-[#0F766E]" />
+                <Users className="h-4 w-4 text-success" />
               </div>
-              <p className="mt-2 font-mono text-2xl font-bold tabular-nums">
+              <p className="mt-2 text-2xl font-bold tabular-nums">
                 {summary.attributedRegistrations}
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-[#6B7280]">
+              <div className="flex items-center justify-between text-xs text-muted">
                 <span>Likes / Comments / Views</span>
-                <ThumbsUp className="h-4 w-4 text-[#F2541B]" />
+                <ThumbsUp className="h-4 w-4 text-accent" />
               </div>
-              <p className="mt-2 font-mono text-lg font-bold tabular-nums">
+              <p className="mt-2 text-lg font-bold tabular-nums">
                 {summary.validAttributedLikes} / {summary.validAttributedComments ?? 0} /{' '}
                 {summary.validAttributedViews}
               </p>
@@ -93,7 +93,7 @@ export function ReferralsPage() {
           <CardContent className="h-64 overflow-hidden">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics.byCampaign}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e7e5e4" />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--color-rule)" />
                 <XAxis
                   dataKey="campaignTitle"
                   tick={{ fontSize: 11 }}
@@ -101,10 +101,10 @@ export function ReferralsPage() {
                 />
                 <YAxis tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="clicks" name="Clicks" fill="#F2541B" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="attributedLikes" name="Valid Likes" fill="#0F766E" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="attributedComments" name="Comments" fill="#EA580C" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="attributedViews" name="Qualified Views" fill="#D97706" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="clicks" name="Clicks" fill="var(--color-brand)" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="attributedLikes" name="Valid Likes" fill="var(--color-success)" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="attributedComments" name="Comments" fill="var(--color-brand-deep)" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="attributedViews" name="Qualified Views" fill="var(--color-warning)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -132,23 +132,23 @@ export function ReferralsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <Link
                         to={link.campaignId ? `/campaigns/${link.campaignId}` : sharePath}
-                        className="font-display text-base font-semibold text-[#111111] hover:text-[#F2541B]"
+                        className="font-display text-base font-semibold text-ink hover:text-accent"
                       >
                         {link.campaignTitle}
                       </Link>
                       <StatusBadge status={link.status} />
                     </div>
-                    <p className="font-mono text-xs text-[#6B7280]">
-                      Share: {link.code} {link.referralCode ? `â€¢ Ref: ${link.referralCode}` : ''} â€¢ Expires{' '}
+                    <p className="text-xs text-muted">
+                      Share: {link.code} {link.referralCode ? `Ã¢â‚¬Â¢ Ref: ${link.referralCode}` : ''} Ã¢â‚¬Â¢ Expires{' '}
                       {formatDate(link.expiresAt)}
                     </p>
-                    <div className="flex flex-wrap gap-4 pt-1 text-xs text-[#4B5563] tabular-nums">
+                    <div className="flex flex-wrap gap-4 pt-1 text-xs text-ink-2 tabular-nums">
                       <span>{link.clicksCount} clicks</span>
                       <span>{link.uniqueVisitorsCount} unique visitors</span>
                       <span>{link.validAttributedLikes} valid likes</span>
                       <span>{link.validAttributedComments ?? 0} comments</span>
                       <span>{link.validAttributedViews} qualified views</span>
-                      <span className="font-semibold text-[#0F766E]">
+                      <span className="font-semibold text-success">
                         {formatINR(link.totalRewardsPaise)} earned
                       </span>
                     </div>

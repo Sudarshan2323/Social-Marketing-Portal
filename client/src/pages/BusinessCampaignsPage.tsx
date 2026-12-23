@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Coins,
@@ -288,8 +288,8 @@ export function BusinessCampaignsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Campaigns &amp; Budgets</h1>
-          <p className="text-sm text-[#4B5563]">
+          <h1 className="font-display text-2xl font-bold text-ink">Campaigns &amp; Budgets</h1>
+          <p className="text-sm text-ink-2">
             Launch location-targeted promotions with strict reward pool caps and transparent ledgers.
           </p>
         </div>
@@ -300,21 +300,21 @@ export function BusinessCampaignsPage() {
       </div>
 
       {/* Business Rupee Wallet Card (Add Money via UPI QR -> Fund Campaigns) */}
-      <Card className="border-[#FFD5BE] bg-[#FFF8F4]">
+      <Card className="border-brand-line bg-brand-soft">
         <CardContent className="space-y-4 p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <Wallet className="h-4 w-4 text-[#F2541B]" />
-                <span className="font-display text-base font-bold text-[#111111]">
+                <Wallet className="h-4 w-4 text-accent" />
+                <span className="font-display text-base font-bold text-ink">
                   Business Rupee Wallet
                 </span>
                 <Badge variant="emerald">Secured UPI Ledger</Badge>
               </div>
-              <p className="font-display text-3xl font-bold text-[#111111] tabular-nums">
+              <p className="font-display text-3xl font-bold text-ink tabular-nums">
                 {formatINR(walletBalancePaise)}
               </p>
-              <p className="text-xs text-[#6B7280]">
+              <p className="text-xs text-muted">
                 {pendingWalletTopupPaise > 0
                   ? `${formatINR(pendingWalletTopupPaise)} pending Admin UTR verification â€¢ `
                   : ''}
@@ -345,20 +345,20 @@ export function BusinessCampaignsPage() {
             );
             if (pendingFundingOrders.length === 0) return null;
             return (
-              <div className="space-y-2 border-t border-[#FFD5BE]/60 pt-3">
-                <p className="text-xs font-semibold text-[#111111]">
+              <div className="space-y-2 border-t border-brand-line/60 pt-3">
+                <p className="text-xs font-semibold text-ink">
                   Pending UPI Verifications (within 24 hours)
                 </p>
                 {pendingFundingOrders.map((p) => (
-                  <div key={p.id} className="space-y-1.5 rounded-xl border border-[#E8E8EC] bg-white p-3">
+                  <div key={p.id} className="space-y-1.5 rounded-xl border border-rule bg-sheet p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-[#111111]">
+                      <span className="font-semibold text-ink">
                         {p.purpose === 'business_wallet_topup'
                           ? 'Business Wallet Top-Up'
                           : 'Campaign Fund'}{' '}
-                        <span className="font-mono font-normal text-[#6B7280]">({p.invoiceNumber})</span>
+                        <span className="font-normal text-muted">({p.invoiceNumber})</span>
                       </span>
-                      <span className="font-mono font-bold text-[#111111] tabular-nums">
+                      <span className="font-bold text-ink tabular-nums">
                         {formatINR(p.amountPaise)}
                       </span>
                     </div>
@@ -376,16 +376,16 @@ export function BusinessCampaignsPage() {
           })()}
 
           {walletLedgerOpen && (
-            <div className="max-h-56 space-y-2 overflow-y-auto border-t border-[#FFD5BE]/60 pt-3 text-xs">
+            <div className="max-h-56 space-y-2 overflow-y-auto border-t border-brand-line/60 pt-3 text-xs">
               {walletTransactions.length === 0 ? (
-                <p className="text-[#6B7280]">
+                <p className="text-muted">
                   No wallet transactions yet. Click Add Money via UPI to fund your Business Wallet.
                 </p>
               ) : (
                 walletTransactions.map((tx) => (
                   <div
                     key={tx.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] bg-white p-2.5"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rule bg-sheet p-2.5"
                   >
                     <div>
                       <div className="flex items-center gap-2">
@@ -393,20 +393,20 @@ export function BusinessCampaignsPage() {
                           {tx.type.replace(/_/g, ' ')}
                         </Badge>
                         {tx.upiUtrReference && (
-                          <span className="font-mono text-[11px] text-[#6B7280]">
+                          <span className="text-[11px] text-muted">
                             UTR: {tx.upiUtrReference}
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-[#3F3F46]">{tx.reason}</p>
-                      <p className="text-[10px] text-[#9CA3AF]">{formatDateTime(tx.createdAt)}</p>
+                      <p className="mt-0.5 text-ink-2">{tx.reason}</p>
+                      <p className="text-[10px] text-muted">{formatDateTime(tx.createdAt)}</p>
                     </div>
-                    <div className="text-right font-mono tabular-nums">
-                      <p className={`font-bold ${tx.amountPaise >= 0 ? 'text-[#0D7A52]' : 'text-[#111111]'}`}>
+                    <div className="text-right tabular-nums">
+                      <p className={`font-bold ${tx.amountPaise >= 0 ? 'text-success' : 'text-ink'}`}>
                         {tx.amountPaise >= 0 ? '+' : ''}
                         {formatINR(tx.amountPaise)}
                       </p>
-                      <p className="text-[10px] text-[#6B7280]">
+                      <p className="text-[10px] text-muted">
                         Bal: {formatINR(tx.balanceAfterPaise)}
                       </p>
                     </div>
@@ -419,12 +419,12 @@ export function BusinessCampaignsPage() {
       </Card>
 
       {!isSubscriptionActive && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning-line bg-warning-soft p-4 text-xs text-warning">
           <div>
             <p className="font-semibold">
               {isExpired ? 'Subscription Expired' : 'Active Subscription Required'}
             </p>
-            <p className="mt-0.5 text-amber-900">
+            <p className="mt-0.5 text-warning">
               Creating, editing, and publishing new or scheduled posts is blocked until your business
               subscription is active. Existing published posts remain live.
             </p>
@@ -455,24 +455,24 @@ export function BusinessCampaignsPage() {
                     <img
                       src={c.creativeUrl}
                       alt={c.title}
-                      className="h-20 w-20 shrink-0 rounded-xl border border-[#E8E8EC] object-cover"
+                      className="h-20 w-20 shrink-0 rounded-xl border border-rule object-cover"
                     />
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display text-base font-semibold text-[#111111]">{c.title}</h3>
+                        <h3 className="font-display text-base font-semibold text-ink">{c.title}</h3>
                         <StatusBadge status={c.status} />
                         {c.rewardEnabled && <Badge variant="emerald">Rewards Active</Badge>}
                       </div>
-                      <p className="text-xs text-[#4B5563]">
+                      <p className="text-xs text-ink-2">
                         Target: {c.targetLocationLabels.join(', ')} â€¢ Window: {formatDate(c.startsAt)} â€“{' '}
                         {formatDate(c.endsAt)}
                       </p>
-                      <div className="flex flex-wrap gap-3 pt-1 font-mono text-xs text-[#374151] tabular-nums">
+                      <div className="flex flex-wrap gap-3 pt-1 text-xs text-ink-2 tabular-nums">
                         <span>Budget: {formatINR(c.budgetPaise)}</span>
                         <span>Reward Pool: {formatINR(c.allocation.rewardPoolPaise)}</span>
                         <span>Spent: {formatINR(c.spentRewardPaise)}</span>
                         <span>Reserved: {formatINR(c.reservedRewardPaise)}</span>
-                        <span className="font-semibold text-[#0F766E]">
+                        <span className="font-semibold text-success">
                           Available: {formatINR(availablePool)}
                         </span>
                       </div>
@@ -596,7 +596,7 @@ export function BusinessCampaignsPage() {
           <form className="space-y-4" onSubmit={handleCreateCampaign}>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Campaign Title</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Campaign Title</label>
                 <Input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
@@ -605,7 +605,7 @@ export function BusinessCampaignsPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Category</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Category</label>
                 <Select value={category} onChange={(e) => setCategory(e.target.value)}>
                   <option value="Food & Sweets">Food &amp; Sweets</option>
                   <option value="Retail & Jewellery">Retail &amp; Jewellery</option>
@@ -617,7 +617,7 @@ export function BusinessCampaignsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Description</label>
+              <label className="mb-1 block text-xs font-medium text-ink-2">Description</label>
               <Textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -629,7 +629,7 @@ export function BusinessCampaignsPage() {
 
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Attach Studio Creative</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Attach Studio Creative</label>
                 <Select value={creativeId} onChange={(e) => setCreativeId(e.target.value)}>
                   <option value="">Default Sample Creative</option>
                   {creatives
@@ -642,23 +642,23 @@ export function BusinessCampaignsPage() {
                 </Select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Call To Action</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Call To Action</label>
                 <Input value={ctaText} onChange={(e) => setCtaText(e.target.value)} required />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Destination URL</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Destination URL</label>
                 <Input value={destinationUrl} onChange={(e) => setDestinationUrl(e.target.value)} placeholder="https://..." />
               </div>
             </div>
 
             {/* Targeting & Priority Feed Range */}
-            <div className="space-y-3 rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3.5">
+            <div className="space-y-3 rounded-xl border border-rule bg-paper p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#374151]">
+                  <label className="block text-xs font-semibold text-ink-2">
                     Priority Feed Reach Radius
                   </label>
-                  <p className="text-[11px] text-[#6B7280]">
+                  <p className="text-[11px] text-muted">
                     Users inside this distance get your post first (faster feed). Global users outside can still see it below.
                   </p>
                 </div>
@@ -674,8 +674,8 @@ export function BusinessCampaignsPage() {
                   ))}
                 </Select>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E8E8EC]/70 pt-2.5">
-                <label className="text-xs font-semibold text-[#374151]">Fallback Region Label</label>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 pt-2.5">
+                <label className="text-xs font-semibold text-ink-2">Fallback Region Label</label>
                 <Select
                   className="w-48"
                   value={targetScope}
@@ -702,8 +702,8 @@ export function BusinessCampaignsPage() {
                         onClick={() => toggleLocId(loc.id)}
                         className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium border ${
                           active
-                            ? 'border-[#F2541B] bg-[#F2541B] text-white'
-                            : 'border-[#E8E8EC] bg-white text-[#4B5563]'
+                            ? 'border-brand-line bg-brand-deep text-accent-ink'
+                            : 'border-rule bg-sheet text-ink-2'
                         }`}
                       >
                         {loc.name}
@@ -715,20 +715,20 @@ export function BusinessCampaignsPage() {
             </div>
 
             {/* Budget & Allocation Preview */}
-            <div className="space-y-3 rounded-xl border border-[#E8E8EC] bg-white p-4">
+            <div className="space-y-3 rounded-xl border border-rule bg-sheet p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="flex items-center gap-2 text-xs font-semibold text-[#111111]">
+                <label className="flex items-center gap-2 text-xs font-semibold text-ink">
                   <input
                     type="checkbox"
                     checked={rewardEnabled}
                     onChange={(e) => setRewardEnabled(e.target.checked)}
-                    className="h-4 w-4 accent-[#F2541B]"
+                    className="h-4 w-4 accent-brand"
                   />
                   Enable Earn-While-Sharing Rewards
                 </label>
                 {rewardEnabled && (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-[#4B5563]">Total Budget (â‚¹):</span>
+                    <span className="text-xs text-ink-2">Total Budget (â‚¹):</span>
                     <Input
                       type="number"
                       min={100}
@@ -742,45 +742,45 @@ export function BusinessCampaignsPage() {
               </div>
 
               {rewardEnabled && preview && (
-                <div className="space-y-2 border-t border-stone-100 pt-3 text-xs">
-                  <div className="flex items-center gap-1.5 font-semibold text-[#0F766E]">
+                <div className="space-y-2 border-t border-rule pt-3 text-xs">
+                  <div className="flex items-center gap-1.5 font-semibold text-success">
                     <ShieldCheck className="h-4 w-4" />
                     Disclosed Fund Split (Server-Verified)
                   </div>
-                  <div className="grid grid-cols-3 gap-2 font-mono tabular-nums">
-                    <div className="rounded-lg bg-teal-50 p-2.5">
-                      <p className="font-sans text-[11px] text-teal-800">
+                  <div className="grid grid-cols-3 gap-2 tabular-nums">
+                    <div className="rounded-lg bg-success-soft p-2.5">
+                      <p className="font-sans text-[11px] text-success">
                         Reward Pool ({preview.percents.rewardPoolPercent}%)
                       </p>
-                      <p className="font-bold text-[#0F766E]">
+                      <p className="font-bold text-success">
                         {formatINR(preview.allocation.rewardPoolPaise)}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-[#F8F8FA] p-2.5">
-                      <p className="font-sans text-[11px] text-[#4B5563]">
+                    <div className="rounded-lg bg-paper p-2.5">
+                      <p className="font-sans text-[11px] text-ink-2">
                         Platform Fee ({preview.percents.platformFeePercent}%)
                       </p>
-                      <p className="font-bold text-[#111111]">
+                      <p className="font-bold text-ink">
                         {formatINR(preview.allocation.platformFeePaise)}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-amber-50 p-2.5">
-                      <p className="font-sans text-[11px] text-amber-800">
+                    <div className="rounded-lg bg-warning-soft p-2.5">
+                      <p className="font-sans text-[11px] text-warning">
                         AI / Ops ({preview.percents.aiOperationsPercent}%)
                       </p>
-                      <p className="font-bold text-[#F2541B]">
+                      <p className="font-bold text-accent">
                         {formatINR(preview.allocation.aiOperationsPaise)}
                       </p>
                     </div>
                   </div>
-                  <p className="text-[11px] text-[#4B5563]">
+                  <p className="text-[11px] text-ink-2">
                     Proposed rates: {formatINR(preview.rates.likeRewardPaisePerBlock)} per{' '}
                     {preview.rates.likeMilestoneSize} valid likes â€¢{' '}
                     {formatINR(preview.rates.viewRewardPaisePerBlock)} per{' '}
                     {preview.rates.viewMilestoneSize} qualified views â€¢ Max exposure:{' '}
                     {formatINR(preview.maxRewardExposurePaise)}.
                   </p>
-                  <p className="text-[11px] text-[#6B7280]">{preview.refundPolicy}</p>
+                  <p className="text-[11px] text-muted">{preview.refundPolicy}</p>
                 </div>
               )}
             </div>
@@ -810,7 +810,7 @@ export function BusinessCampaignsPage() {
             }}
           >
             <div>
-              <label className="mb-1 block text-xs font-semibold text-[#111111]">
+              <label className="mb-1 block text-xs font-semibold text-ink">
                 Amount in Rupees (min â‚¹1)
               </label>
               <Input
@@ -820,7 +820,7 @@ export function BusinessCampaignsPage() {
                 step={1}
                 value={topupRupees}
                 onChange={(e) => setTopupRupees(e.target.value)}
-                className="font-mono"
+                className=""
               />
             </div>
             <div className="flex flex-wrap gap-2">
@@ -829,7 +829,7 @@ export function BusinessCampaignsPage() {
                   key={amt}
                   type="button"
                   onClick={() => setTopupRupees(amt)}
-                  className="cursor-pointer rounded-full border border-[#E8E8EC] bg-white px-3 py-1 text-xs font-medium hover:border-[#F2541B]"
+                  className="cursor-pointer rounded-full border border-rule bg-sheet px-3 py-1 text-xs font-medium hover:border-brand-line"
                 >
                   +â‚¹{amt}
                 </button>
@@ -848,28 +848,28 @@ export function BusinessCampaignsPage() {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <QrCode className="h-4 w-4 text-[#F2541B]" />
+              <QrCode className="h-4 w-4 text-accent" />
               Yogi UPI Scan &amp; Pay
             </DialogTitle>
             <DialogDescription>
               {pendingUpiOrder?.label} â€¢ Amount{' '}
-              <span className="font-mono font-bold text-[#111111]">
+              <span className="font-bold text-ink">
                 {pendingUpiOrder ? formatINR(pendingUpiOrder.order.amountPaise) : ''}
               </span>
             </DialogDescription>
           </DialogHeader>
           {pendingUpiOrder && (
             <form onSubmit={handleSubmitUpiUtr} className="space-y-4">
-              <div className="flex flex-col items-center space-y-2 rounded-2xl border border-[#E8E8EC] bg-[#F8F8FA] p-4">
+              <div className="flex flex-col items-center space-y-2 rounded-2xl border border-rule bg-paper p-4">
                 {pendingUpiOrder.order.metadata?.youpiSession?.qrDataUrl && (
                   <img
                     src={pendingUpiOrder.order.metadata.youpiSession.qrDataUrl}
                     alt="Yogi UPI Scan and Pay QR Code"
-                    className="h-48 w-48 rounded-xl border border-[#E8E8EC] bg-white p-2"
+                    className="h-48 w-48 rounded-xl border border-rule bg-sheet p-2"
                   />
                 )}
                 <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-                  <span className="font-mono font-semibold text-[#111111]">
+                  <span className="font-semibold text-ink">
                     UPI ID:{' '}
                     {pendingUpiOrder.order.metadata?.youpiSession?.merchantVpa ??
                       'sid08022022@okaxis'}
@@ -887,7 +887,7 @@ export function BusinessCampaignsPage() {
                         toast.info(`Pay to ${vpa}`);
                       }
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#E8E8EC] bg-white px-1.5 py-0.5 text-[10px] font-semibold"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded border border-rule bg-sheet px-1.5 py-0.5 text-[10px] font-semibold"
                   >
                     <Copy className="h-3 w-3" /> Copy
                   </button>
@@ -895,14 +895,14 @@ export function BusinessCampaignsPage() {
                 {pendingUpiOrder.order.metadata?.youpiSession?.upiUri && (
                   <a
                     href={pendingUpiOrder.order.metadata.youpiSession.upiUri}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#F2541B] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"
                   >
                     Open in UPI App <ExternalLink className="h-3 w-3" />
                   </a>
                 )}
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#111111]">
+                <label className="block text-xs font-semibold text-ink">
                   Enter UPI UTR / Transaction Reference (8â€“24 alphanumeric chars)
                 </label>
                 <Input
@@ -939,27 +939,27 @@ export function BusinessCampaignsPage() {
           </DialogHeader>
           {detailModal && (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-2 text-xs font-mono tabular-nums">
-                <div className="rounded-xl border border-[#E8E8EC] p-2.5">
-                  <span className="font-sans text-[#6B7280]">Funded Total</span>
+              <div className="grid grid-cols-2 gap-2 text-xs tabular-nums">
+                <div className="rounded-xl border border-rule p-2.5">
+                  <span className="font-sans text-muted">Funded Total</span>
                   <p className="font-bold">{formatINR(detailModal.budgetSummary.fundedPaise ?? 0)}</p>
                 </div>
-                <div className="rounded-xl border border-[#E8E8EC] p-2.5">
-                  <span className="font-sans text-[#6B7280]">Available Reward Pool</span>
-                  <p className="font-bold text-[#0F766E]">
+                <div className="rounded-xl border border-rule p-2.5">
+                  <span className="font-sans text-muted">Available Reward Pool</span>
+                  <p className="font-bold text-success">
                     {formatINR(detailModal.budgetSummary.availableRewardBalancePaise ?? 0)}
                   </p>
                 </div>
               </div>
               <div className="max-h-72 space-y-2 overflow-y-auto">
                 {detailModal.ledger.map((l) => (
-                  <div key={l.id} className="rounded-xl border border-[#E8E8EC] p-2.5 text-xs">
-                    <div className="flex items-center justify-between font-mono">
+                  <div key={l.id} className="rounded-xl border border-rule p-2.5 text-xs">
+                    <div className="flex items-center justify-between ">
                       <Badge variant="neutral">{l.type}</Badge>
                       <span className="font-bold tabular-nums">{formatINR(l.amountPaise)}</span>
                     </div>
-                    <p className="mt-1 text-[#374151]">{l.reason}</p>
-                    <p className="mt-0.5 text-[11px] text-[#6B7280]">{formatDateTime(l.createdAt)}</p>
+                    <p className="mt-1 text-ink-2">{l.reason}</p>
+                    <p className="mt-0.5 text-[11px] text-muted">{formatDateTime(l.createdAt)}</p>
                   </div>
                 ))}
               </div>

@@ -1,7 +1,7 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import { BrandMark, LocationSelector } from '@/components/shared';
+import { LocationSelector } from '@/components/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -51,19 +51,14 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto max-w-md py-12">
-      <Card className="relative pt-6">
-        <div className="absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-[#FFD5BE] bg-white p-1 shadow-sm">
-          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#F2541B]">
-            <BrandMark color="#FFFFFF" size={18} />
-          </div>
-        </div>
-        <CardHeader className="text-center">
+      <Card className="auth-panel border-t-2 border-accent">
+        <CardHeader className="text-left">
           <CardTitle>Sign in to PracharSetu</CardTitle>
           <CardDescription>Access your public feed, business studio, or admin console.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+            <div className="rounded-xl border border-danger-line bg-danger-soft px-3 py-2 text-xs text-danger">
               {error}
             </div>
           )}
@@ -76,7 +71,7 @@ export function LoginPage() {
             }}
           >
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Email or Phone</label>
+              <label className="mb-1 block text-xs font-medium text-ink-2">Email or Phone</label>
               <Input
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
@@ -85,7 +80,7 @@ export function LoginPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Password</label>
+              <label className="mb-1 block text-xs font-medium text-ink-2">Password</label>
               <Input
                 type="password"
                 value={password}
@@ -99,9 +94,9 @@ export function LoginPage() {
             </Button>
           </form>
 
-          <div className="border-t border-[#E8E8EC] pt-4">
+          <div className="border-t border-rule pt-4">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#374151]">One-Click Demo Accounts</span>
+              <span className="text-xs font-semibold text-ink-2">One-Click Demo Accounts</span>
               <Badge variant="warning">Demo Seed</Badge>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -132,9 +127,9 @@ export function LoginPage() {
             </div>
           </div>
 
-          <p className="text-center text-xs text-[#4B5563]">
+          <p className="text-center text-xs text-ink-2">
             New to PracharSetu?{' '}
-            <Link to="/register" className="font-semibold text-[#F2541B] hover:underline">
+            <Link to="/register" className="font-semibold text-accent hover:underline">
               Create an account
             </Link>
           </p>
@@ -199,13 +194,8 @@ export function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-xl py-10">
-      <Card className="relative pt-6">
-        <div className="absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-[#FFD5BE] bg-white p-1 shadow-sm">
-          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#18181B]">
-            <BrandMark color="#FFFFFF" size={18} />
-          </div>
-        </div>
-        <CardHeader className="text-center">
+      <Card className="auth-panel border-t-2 border-accent">
+        <CardHeader className="text-left">
           <CardTitle>Create your PracharSetu account</CardTitle>
           <CardDescription>
             Join as a Public User to earn from verified shares, or Business Owner to launch campaigns.
@@ -215,11 +205,11 @@ export function RegisterPage() {
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Full Name</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Full Name</label>
                 <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder="e.g. Rohan Sharma" />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Account Type</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Account Type</label>
                 <Select value={role} onChange={(e) => setRole(e.target.value as 'public' | 'business')}>
                   <option value="public">Public User (Browse &amp; Earn)</option>
                   <option value="business">Business Owner (Studio &amp; Campaigns)</option>
@@ -229,22 +219,22 @@ export function RegisterPage() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Email</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Email</label>
                 <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="rohan@example.com" />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Indian Mobile (10 digits)</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Indian Mobile (10 digits)</label>
                 <Input value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="9876543210" pattern="[6-9][0-9]{9}" />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Password (min 8 chars)</label>
+              <label className="mb-1 block text-xs font-medium text-ink-2">Password (min 8 chars)</label>
               <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
             </div>
 
-            <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3.5">
-              <p className="mb-2 text-xs font-semibold text-[#374151]">Preferred Location (State / District / City)</p>
+            <div className="rounded-xl border border-rule bg-paper p-3.5">
+              <p className="mb-2 text-xs font-semibold text-ink-2">Preferred Location (State / District / City)</p>
               <LocationSelector
                 compact
                 stateId={loc.stateId}
@@ -259,9 +249,9 @@ export function RegisterPage() {
             </Button>
           </form>
 
-          <p className="mt-4 text-center text-xs text-[#4B5563]">
+          <p className="mt-4 text-center text-xs text-ink-2">
             Already registered?{' '}
-            <Link to="/login" className="font-semibold text-[#F2541B] hover:underline">
+            <Link to="/login" className="font-semibold text-accent hover:underline">
               Sign in
             </Link>
           </p>

@@ -66,8 +66,8 @@ export function AuthPromptDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader className="items-center text-center">
-          <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-[#F2541B]">
-            <BrandMark color="#FFFFFF" size={18} />
+          <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-brand-deep">
+            <BrandMark color="var(--color-sheet)" size={18} />
           </div>
           <DialogTitle>Sign in to {actionLabel}</DialogTitle>
           <DialogDescription>
@@ -100,9 +100,9 @@ export function AuthPromptDialog({
           </Button>
         </form>
 
-        <div className="space-y-2 border-t border-[#E8E8EC] pt-3">
+        <div className="space-y-2 border-t border-rule pt-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#111111]">One-Click Demo Accounts</span>
+            <span className="text-xs font-semibold text-ink">One-Click Demo Accounts</span>
             <Badge variant="warning">Demo</Badge>
           </div>
           <div className="grid grid-cols-3 gap-1.5">
@@ -133,12 +133,12 @@ export function AuthPromptDialog({
           </div>
         </div>
 
-        <p className="text-center text-xs text-[#6B7280]">
+        <p className="text-center text-xs text-muted">
           New here?{' '}
           <Link
             to="/register"
             onClick={() => onOpenChange(false)}
-            className="font-semibold text-[#F2541B] hover:underline"
+            className="font-semibold text-accent hover:underline"
           >
             Create an account
           </Link>

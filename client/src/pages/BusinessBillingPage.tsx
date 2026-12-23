@@ -114,7 +114,7 @@ export function BusinessBillingPage() {
         toast.success(
           user?.role === 'public' && refreshed.profile
             ? 'Subscription activated & Business publishing enabled!'
-            : 'Payment validated, approved, and tokens credited (₹1 = 1 Token)!',
+            : 'Payment validated, approved, and tokens credited (â‚¹1 = 1 Token)!',
         );
       }
       setPendingOrder(null);
@@ -148,17 +148,17 @@ export function BusinessBillingPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-2 text-center pt-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
           Subscription Tokens &amp; Top-Up
         </h1>
-        <p className="mx-auto max-w-lg text-sm text-[#6B7280]">
+        <p className="mx-auto max-w-lg text-sm text-muted">
           Available to both Individual Creators and Business Owners. Every UPI payment is validated
           before tokens unlock.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          <Badge variant="brand">₹1 = {tokensPerRupee} AI Token</Badge>
-          <Badge variant="emerald" className="font-mono text-sm tabular-nums">
+          <Badge variant="brand">â‚¹1 = {tokensPerRupee} AI Token</Badge>
+          <Badge variant="emerald" className="text-sm tabular-nums">
             <Coins className="h-3.5 w-3.5" /> {displayBalance} Tokens
           </Badge>
         </div>
@@ -166,13 +166,13 @@ export function BusinessBillingPage() {
 
       {/* Expired Subscription Alert */}
       {isExpired && latestSubscription && (
-        <Card className="border-amber-300 bg-amber-50/70">
-          <CardContent className="flex flex-wrap items-center justify-between gap-4 p-4 text-xs text-amber-950">
+        <Card className="border-warning-line bg-warning-soft/70">
+          <CardContent className="flex flex-wrap items-center justify-between gap-4 p-4 text-xs text-warning">
             <div>
               <p className="font-semibold">
                 Subscription Expired ({latestSubscription.planName})
               </p>
-              <p className="mt-0.5 text-amber-900">
+              <p className="mt-0.5 text-warning">
                 Creating, editing, and publishing new or scheduled posts is paused until you renew.
                 Existing published posts remain visible on the feed.
               </p>
@@ -195,11 +195,11 @@ export function BusinessBillingPage() {
 
       {/* Active / Pending Subscription Banner */}
       {activeSubscription && (
-        <Card className="border-teal-200 bg-teal-50/40">
+        <Card className="border-success-line bg-success-soft/40">
           <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-display text-lg font-bold text-[#111111]">
+                <span className="font-display text-lg font-bold text-ink">
                   {activeSubscription.planName} Plan
                 </span>
                 <StatusBadge status={activeSubscription.status} />
@@ -207,12 +207,12 @@ export function BusinessBillingPage() {
                   Validation: {activeSubscription.paymentValidationStatus.replace(/_/g, ' ')}
                 </Badge>
               </div>
-              <p className="text-xs text-gray-600">
-                {activeSubscription.tokensAllocated} tokens • Unused tokens{' '}
+              <p className="text-xs text-muted">
+                {activeSubscription.tokensAllocated} tokens â€¢ Unused tokens{' '}
                 {activeSubscription.rolloverPolicy === 'rollover'
                   ? 'roll over'
                   : 'expire on cycle end'}{' '}
-                • Expires {formatDate(activeSubscription.expiresAt)}
+                â€¢ Expires {formatDate(activeSubscription.expiresAt)}
               </p>
             </div>
             {activeSubscription.status === 'active' && (
@@ -224,7 +224,7 @@ export function BusinessBillingPage() {
         </Card>
       )}
 
-      {/* Montra Package Cards (₹1 = 1 Token) — Admin-managed plans only */}
+      {/* Montra Package Cards (â‚¹1 = 1 Token) â€” Admin-managed plans only */}
       <div className="grid gap-8 pt-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
         {plans.filter((p) => !p.isEnterpriseCustom).map((plan) => {
           const tokens = Math.max(plan.monthlyTokens, Math.floor(plan.pricePaise / 100));
@@ -234,22 +234,22 @@ export function BusinessBillingPage() {
               key={plan.id}
               className={`relative flex flex-col justify-between rounded-3xl border px-5 pb-6 pt-10 text-center transition-transform duration-200 hover:-translate-y-0.5 ${
                 highlight
-                  ? 'montra-featured-card border-[#FFD5BE]'
-                  : 'border-[#E8E8EC] bg-white shadow-[0_2px_12px_-6px_rgba(17,17,17,0.05)]'
+                  ? 'montra-featured-card border-brand-line'
+                  : 'border-rule bg-sheet shadow-none'
               }`}
             >
               {/* Floating Circular Brand Emblem */}
               <div
-                className={`absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border bg-white p-1 shadow-sm ${
-                  highlight ? 'border-[#FFD5BE]' : 'border-[#E8E8EC]'
+                className={`absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border bg-sheet p-1 shadow-sm ${
+                  highlight ? 'border-brand-line' : 'border-rule'
                 }`}
               >
                 <div
                   className={`flex h-full w-full items-center justify-center rounded-full ${
-                    highlight ? 'bg-[#F2541B]' : 'bg-[#18181B]'
+                    highlight ? 'bg-brand-deep' : 'bg-ink'
                   }`}
                 >
-                  <BrandMark color="#FFFFFF" size={18} />
+                  <BrandMark color="var(--color-sheet)" size={18} />
                 </div>
               </div>
 
@@ -257,22 +257,22 @@ export function BusinessBillingPage() {
                 <span
                   className={`inline-flex rounded-full border px-3.5 py-1 text-xs font-medium ${
                     highlight
-                      ? 'border-[#FFD5BE] bg-[#FFF3ED] text-[#F2541B]'
-                      : 'border-[#D4D4D8] bg-white text-[#111111]'
+                      ? 'border-brand-line bg-brand-soft text-accent'
+                      : 'border-rule-strong bg-sheet text-ink'
                   }`}
                 >
                   {plan.name}
                 </span>
 
-                <div className="mt-4 flex items-baseline justify-center gap-0.5 font-display text-[#111111] tabular-nums">
+                <div className="mt-4 flex items-baseline justify-center gap-0.5 font-display text-ink tabular-nums">
                   <span className="text-[36px] font-bold leading-none tracking-tight">
                     {formatINR(plan.pricePaise)}
                   </span>
-                  <span className="text-xs font-medium text-[#6B7280]">/mo</span>
+                  <span className="text-xs font-medium text-muted">/mo</span>
                 </div>
 
-                <p className="mt-1.5 text-xs font-medium text-[#6B7280] tabular-nums">
-                  {tokens} AI Tokens •{' '}
+                <p className="mt-1.5 text-xs font-medium text-muted tabular-nums">
+                  {tokens} AI Tokens â€¢{' '}
                   {plan.rolloverPolicy === 'rollover' ? 'Rollover' : 'Expires'}
                 </p>
 
@@ -288,10 +288,10 @@ export function BusinessBillingPage() {
                 </Button>
               </div>
 
-              <ul className="mt-5 space-y-2.5 border-t border-[#F1F1F4] pt-4 text-left text-xs text-[#3F3F46]">
+              <ul className="mt-5 space-y-2.5 border-t border-rule pt-4 text-left text-xs text-ink-2">
                 {plan.features.map((feat) => (
                   <li key={feat} className="flex items-start gap-2">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2541B] text-white">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-brand-deep text-accent-ink">
                       <Check className="h-2.5 w-2.5 stroke-[3]" />
                     </span>
                     <span>{feat}</span>
@@ -305,19 +305,19 @@ export function BusinessBillingPage() {
 
       {/* Yogi UPI Scan & Pay Checkout Stepper */}
       {pendingOrder && (
-        <Card className="border-[#F2541B] bg-[#FFF8F4]">
+        <Card className="border-brand-line bg-brand-soft">
           <CardHeader>
             <CardTitle className="flex flex-wrap items-center justify-between gap-2 text-base">
               <span className="flex items-center gap-2">
-                <QrCode className="h-4 w-4 text-[#F2541B]" />
+                <QrCode className="h-4 w-4 text-accent" />
                 Yogi UPI (YouPI-PG) Scan &amp; Pay Validation
               </span>
               <Badge variant="brand">Scan &amp; Validate Before Tokens Credit</Badge>
             </CardTitle>
             <CardDescription>
-              Order <span className="font-mono font-semibold">{pendingOrder.order.invoiceNumber}</span> •{' '}
-              {pendingOrder.label} • Amount{' '}
-              <span className="font-mono font-bold text-[#0F766E]">
+              Order <span className="font-semibold">{pendingOrder.order.invoiceNumber}</span> â€¢{' '}
+              {pendingOrder.label} â€¢ Amount{' '}
+              <span className="font-bold text-success">
                 {formatINR(pendingOrder.order.amountPaise)}
               </span>
             </CardDescription>
@@ -337,8 +337,8 @@ export function BusinessBillingPage() {
                     onClick={() => setValidationMethod(m.id)}
                     className={`cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold ${
                       validationMethod === m.id
-                        ? 'border-[#F2541B] bg-[#F2541B] text-white'
-                        : 'border-[#E8E8EC] bg-white text-[#111111]'
+                        ? 'border-brand-line bg-brand-deep text-accent-ink'
+                        : 'border-rule bg-sheet text-ink'
                     }`}
                   >
                     {m.label}
@@ -347,23 +347,23 @@ export function BusinessBillingPage() {
               </div>
 
               {validationMethod === 'yogi_upi' && (
-                <div className="grid gap-5 rounded-xl border border-[#E8E8EC] bg-white p-4 sm:grid-cols-12">
+                <div className="grid gap-5 rounded-xl border border-rule bg-sheet p-4 sm:grid-cols-12">
                   <div className="flex flex-col items-center justify-center space-y-2 sm:col-span-5">
                     {pendingOrder.order.metadata?.youpiSession?.qrDataUrl ? (
                       <img
                         src={pendingOrder.order.metadata.youpiSession.qrDataUrl}
                         alt="Yogi UPI Scan and Pay QR Code"
-                        className="h-48 w-48 rounded-xl border border-[#E8E8EC] bg-white p-2"
+                        className="h-48 w-48 rounded-xl border border-rule bg-sheet p-2"
                       />
                     ) : (
-                      <div className="flex h-48 w-48 items-center justify-center rounded-xl border border-dashed border-[#E8E8EC] text-xs text-gray-500">
+                      <div className="flex h-48 w-48 items-center justify-center rounded-xl border border-dashed border-rule text-xs text-muted">
                         Generating Yogi UPI QR...
                       </div>
                     )}
                     <div className="flex flex-wrap items-center justify-center gap-2">
-                      <p className="font-mono text-[11px] font-semibold text-[#111111]">
+                      <p className="text-[11px] font-semibold text-ink">
                         UPI ID:{' '}
-                        <span className="text-[#0F766E]">
+                        <span className="text-success">
                           {pendingOrder.order.metadata?.youpiSession?.merchantVpa ??
                             'sid08022022@okaxis'}
                         </span>
@@ -381,18 +381,18 @@ export function BusinessBillingPage() {
                             toast.info(`Pay to UPI ID: ${vpa}`);
                           }
                         }}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#E8E8EC] px-1.5 py-0.5 text-[10px] font-semibold text-[#111111] hover:bg-gray-50"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded border border-rule px-1.5 py-0.5 text-[10px] font-semibold text-ink hover:bg-paper-2"
                       >
                         <Copy className="h-3 w-3" /> Copy
                       </button>
                     </div>
-                    <p className="text-center text-[10px] text-gray-500">
+                    <p className="text-center text-[10px] text-muted">
                       Direct NPCI UPI payment to Admin Axis Bank account
                     </p>
                     {pendingOrder.order.metadata?.youpiSession?.upiUri && (
                       <a
                         href={pendingOrder.order.metadata.youpiSession.upiUri}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#F2541B] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"
                       >
                         Open in UPI App <ExternalLink className="h-3 w-3" />
                       </a>
@@ -400,30 +400,30 @@ export function BusinessBillingPage() {
                   </div>
 
                   <div className="flex flex-col justify-center space-y-3 sm:col-span-7">
-                    <div className="rounded-lg bg-[#F8F8FA] p-3 text-xs text-gray-700">
-                      <p className="font-semibold text-[#111111]">
+                    <div className="rounded-lg bg-paper p-3 text-xs text-ink">
+                      <p className="font-semibold text-ink">
                         How Yogi UPI Payment Validation Works:
                       </p>
                       <ol className="mt-1 list-inside list-decimal space-y-1 text-[11px]">
                         <li>
                           Scan the QR code with GPay, PhonePe, Paytm, or BHIM and pay exact{' '}
-                          <span className="font-mono font-bold text-[#0F766E]">
+                          <span className="font-bold text-success">
                             {formatINR(pendingOrder.order.amountPaise)}
                           </span>
                           .
                         </li>
                         <li>Copy the 12-digit UPI UTR / Transaction Reference from your app.</li>
                         <li>
-                          Submit the UTR below — your subscription or tokens will reflect within{' '}
-                          <span className="font-semibold text-[#111111]">24 hours</span> after Admin
+                          Submit the UTR below â€” your subscription or tokens will reflect within{' '}
+                          <span className="font-semibold text-ink">24 hours</span> after Admin
                           verifies the credit.
                         </li>
                       </ol>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block text-xs font-semibold text-[#111111]">
-                        UPI UTR / Transaction Reference (8–24 alphanumeric chars)
+                      <label className="block text-xs font-semibold text-ink">
+                        UPI UTR / Transaction Reference (8â€“24 alphanumeric chars)
                       </label>
                       <Input
                         required
@@ -483,7 +483,7 @@ export function BusinessBillingPage() {
             : pendingPayments;
         if (highlighted.length === 0) return null;
         return (
-          <Card className="border-[#FFD5BE] bg-white">
+          <Card className="border-brand-line bg-sheet">
             <CardHeader>
               <CardTitle className="flex flex-wrap items-center justify-between gap-2 text-base">
                 <span>Payment Verification Status (Within 24 Hours)</span>
@@ -494,19 +494,19 @@ export function BusinessBillingPage() {
                 </Badge>
               </CardTitle>
               <CardDescription>
-                Real step-by-step progress backed by your submitted UTR — no tokens unlock before bank verification.
+                Real step-by-step progress backed by your submitted UTR â€” no tokens unlock before bank verification.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               {highlighted.slice(0, 3).map((p) => (
-                <div key={p.id} className="space-y-2 rounded-xl border border-[#E8E8EC] p-3">
+                <div key={p.id} className="space-y-2 rounded-xl border border-rule p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-semibold text-[#111111]">{p.invoiceNumber}</span>
-                      <span className="capitalize text-[#6B7280]">{p.purpose.replace(/_/g, ' ')}</span>
+                      <span className="font-semibold text-ink">{p.invoiceNumber}</span>
+                      <span className="capitalize text-muted">{p.purpose.replace(/_/g, ' ')}</span>
                       <StatusBadge status={p.status} />
                     </div>
-                    <span className="font-mono text-sm font-bold text-[#111111] tabular-nums">
+                    <span className="text-sm font-bold text-ink tabular-nums">
                       {formatINR(p.amountPaise)}
                     </span>
                   </div>
@@ -538,19 +538,19 @@ export function BusinessBillingPage() {
             {subscriptionHistory.map((sub) => (
               <div
                 key={sub.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] p-3 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rule p-3 text-xs"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[#111111]">{sub.planName}</span>
+                    <span className="font-semibold text-ink">{sub.planName}</span>
                     <StatusBadge status={sub.status} />
                   </div>
-                  <p className="mt-0.5 text-gray-500">
-                    Method: {sub.paymentMethod} • Ref: {sub.paymentReference ?? '—'} •{' '}
+                  <p className="mt-0.5 text-muted">
+                    Method: {sub.paymentMethod} â€¢ Ref: {sub.paymentReference ?? 'â€”'} â€¢{' '}
                     {formatDateTime(sub.startsAt)}
                   </p>
                 </div>
-                <span className="font-mono font-bold text-[#0F766E] tabular-nums">
+                <span className="font-bold text-success tabular-nums">
                   {sub.tokensAllocated} Tokens ({formatINR(sub.pricePaise)})
                 </span>
               </div>
@@ -564,7 +564,7 @@ export function BusinessBillingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <ShieldCheck className="h-4 w-4 text-[#F2541B]" />
+              <ShieldCheck className="h-4 w-4 text-accent" />
               Token Ledger
             </CardTitle>
           </CardHeader>
@@ -572,24 +572,24 @@ export function BusinessBillingPage() {
             {tokenTransactions.map((tx) => (
               <div
                 key={tx.id}
-                className="flex items-center justify-between rounded-xl border border-[#E8E8EC] p-3 text-xs"
+                className="flex items-center justify-between rounded-xl border border-rule p-3 text-xs"
               >
                 <div>
-                  <p className="font-semibold text-[#111111]">{tx.reason}</p>
-                  <p className="text-[11px] text-gray-500">
-                    {tx.type} • {formatDateTime(tx.createdAt)}
+                  <p className="font-semibold text-ink">{tx.reason}</p>
+                  <p className="text-[11px] text-muted">
+                    {tx.type} â€¢ {formatDateTime(tx.createdAt)}
                   </p>
                 </div>
-                <div className="text-right font-mono tabular-nums">
-                  <p className={`font-bold ${tx.amount >= 0 ? 'text-[#0F766E]' : 'text-[#F2541B]'}`}>
+                <div className="text-right tabular-nums">
+                  <p className={`font-bold ${tx.amount >= 0 ? 'text-success' : 'text-accent'}`}>
                     {tx.amount > 0 ? `+${tx.amount}` : tx.amount}
                   </p>
-                  <p className="text-[11px] text-gray-500">Bal: {tx.balanceAfter}</p>
+                  <p className="text-[11px] text-muted">Bal: {tx.balanceAfter}</p>
                 </div>
               </div>
             ))}
             {tokenTransactions.length === 0 && (
-              <p className="text-xs text-gray-500">No token transactions recorded yet.</p>
+              <p className="text-xs text-muted">No token transactions recorded yet.</p>
             )}
           </CardContent>
         </Card>
@@ -597,7 +597,7 @@ export function BusinessBillingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Receipt className="h-4 w-4 text-[#0F766E]" />
+              <Receipt className="h-4 w-4 text-success" />
               Invoices &amp; Payments
             </CardTitle>
           </CardHeader>
@@ -605,20 +605,20 @@ export function BusinessBillingPage() {
             {payments.map((p) => (
               <div
                 key={p.id}
-                className="space-y-2 rounded-xl border border-[#E8E8EC] p-3 text-xs"
+                className="space-y-2 rounded-xl border border-rule p-3 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-semibold text-[#111111]">{p.invoiceNumber}</span>
+                      <span className="font-semibold text-ink">{p.invoiceNumber}</span>
                       <StatusBadge status={p.status} />
                     </div>
-                    <p className="mt-0.5 capitalize text-gray-600">
-                      {p.purpose.replace(/_/g, ' ')} • GST incl. {formatINR(p.gstIncludedPaise)}
+                    <p className="mt-0.5 capitalize text-muted">
+                      {p.purpose.replace(/_/g, ' ')} â€¢ GST incl. {formatINR(p.gstIncludedPaise)}
                     </p>
-                    <p className="text-[11px] text-gray-400">{formatDateTime(p.createdAt)}</p>
+                    <p className="text-[11px] text-muted">{formatDateTime(p.createdAt)}</p>
                   </div>
-                  <span className="font-mono text-sm font-bold text-[#111111] tabular-nums">
+                  <span className="text-sm font-bold text-ink tabular-nums">
                     {formatINR(p.amountPaise)}
                   </span>
                 </div>
@@ -639,7 +639,7 @@ export function BusinessBillingPage() {
               </div>
             ))}
             {payments.length === 0 && (
-              <p className="text-xs text-gray-500">No invoices generated yet.</p>
+              <p className="text-xs text-muted">No invoices generated yet.</p>
             )}
           </CardContent>
         </Card>

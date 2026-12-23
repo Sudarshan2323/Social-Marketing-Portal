@@ -7,7 +7,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
       <input
         ref={ref}
         className={cn(
-          'flex min-h-[42px] w-full rounded-xl border border-[#E6E6EA] bg-white px-3.5 py-2 text-sm text-[#111111] placeholder:text-[#9CA3AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2541B] focus-visible:border-[#F2541B] disabled:cursor-not-allowed disabled:opacity-50',
+          'flex min-h-[42px] w-full rounded-sm border border-rule-strong bg-sheet px-3.5 py-2 text-sm text-ink placeholder:text-muted focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50',
           className,
         )}
         {...props}
@@ -25,7 +25,7 @@ export const Textarea = React.forwardRef<
     <textarea
       ref={ref}
       className={cn(
-        'flex min-h-[88px] w-full rounded-xl border border-[#E6E6EA] bg-white px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#9CA3AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2541B] focus-visible:border-[#F2541B] disabled:cursor-not-allowed disabled:opacity-50',
+        'flex min-h-[88px] w-full rounded-sm border border-rule-strong bg-sheet px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       {...props}
@@ -42,7 +42,7 @@ export const Select = React.forwardRef<
     <select
       ref={ref}
       className={cn(
-        'flex min-h-[42px] w-full rounded-xl border border-[#E6E6EA] bg-white px-3 py-2 text-sm text-[#111111] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2541B] focus-visible:border-[#F2541B] disabled:cursor-not-allowed disabled:opacity-50',
+        'flex min-h-[42px] w-full rounded-sm border border-rule-strong bg-sheet px-3 py-2 text-sm text-ink focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       {...props}

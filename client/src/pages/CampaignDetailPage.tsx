@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -133,7 +133,7 @@ export function CampaignDetailPage() {
   }, [id, slug, activeCampaignDetail, trackingCode, viewRecorded, dispatch]);
 
   if (detailLoading && !activeCampaignDetail) {
-    return <div className="h-72 animate-pulse rounded-2xl bg-stone-200" />;
+    return <div className="h-72 animate-pulse rounded-2xl bg-paper-3" />;
   }
 
   if (!activeCampaignDetail) {
@@ -238,7 +238,7 @@ export function CampaignDetailPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
           <Card className="overflow-hidden" ref={creativeRef}>
-            <div className="aspect-square bg-[#F8F8FA]">
+            <div className="aspect-square bg-paper">
               <img
                 src={displayMediaUrl}
                 alt={displayTitle}
@@ -257,8 +257,8 @@ export function CampaignDetailPage() {
                 {viewRecorded && <Badge variant="emerald">Qualified View Recorded</Badge>}
               </div>
 
-              <h1 className="font-display text-2xl font-bold text-[#111111]">{displayTitle}</h1>
-              <p className="text-sm leading-relaxed text-[#374151]">{displayDescription}</p>
+              <h1 className="font-display text-2xl font-bold text-ink">{displayTitle}</h1>
+              <p className="text-sm leading-relaxed text-ink-2">{displayDescription}</p>
 
               <div className="flex flex-wrap gap-2 pt-1">
                 <Button variant={viewerState.hasLiked ? 'default' : 'outline'} onClick={handleLike}>
@@ -280,9 +280,9 @@ export function CampaignDetailPage() {
               </div>
 
               {shareUrl && (
-                <div className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-xs text-teal-950">
+                <div className="rounded-xl border border-success-line bg-success-soft p-3 text-xs text-success">
                   <p className="font-semibold">Your Tracked Referral Link:</p>
-                  <p className="mt-1 break-all font-mono">{shareUrl}</p>
+                  <p className="mt-1 break-all ">{shareUrl}</p>
                 </div>
               )}
             </CardContent>
@@ -307,8 +307,8 @@ export function CampaignDetailPage() {
                   </Button>
                 </form>
               ) : (
-                <p className="text-xs text-[#4B5563]">
-                  <Link to="/login" className="font-semibold text-[#F2541B] hover:underline">
+                <p className="text-xs text-ink-2">
+                  <Link to="/login" className="font-semibold text-accent hover:underline">
                     Sign in
                   </Link>{' '}
                   to leave a comment.
@@ -317,16 +317,16 @@ export function CampaignDetailPage() {
 
               <div className="space-y-3">
                 {comments.map((cmt) => (
-                  <div key={cmt.id} className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3">
+                  <div key={cmt.id} className="rounded-xl border border-rule bg-paper p-3">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#111111]">{cmt.userName}</span>
-                      <span className="text-[#6B7280]">{formatDateTime(cmt.createdAt)}</span>
+                      <span className="font-semibold text-ink">{cmt.userName}</span>
+                      <span className="text-muted">{formatDateTime(cmt.createdAt)}</span>
                     </div>
-                    <p className="mt-1 text-sm text-[#374151]">{cmt.body}</p>
+                    <p className="mt-1 text-sm text-ink-2">{cmt.body}</p>
                   </div>
                 ))}
                 {comments.length === 0 && (
-                  <p className="text-xs text-[#6B7280]">No comments yet. Be the first to comment.</p>
+                  <p className="text-xs text-muted">No comments yet. Be the first to comment.</p>
                 )}
               </div>
             </CardContent>
@@ -342,16 +342,16 @@ export function CampaignDetailPage() {
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#111111]">{business.name}</span>
+                  <span className="font-semibold text-ink">{business.name}</span>
                   {business.verificationStatus === 'verified' && (
                     <Badge variant="emerald">
                       <CheckCircle2 className="h-3 w-3" /> Verified
                     </Badge>
                   )}
                 </div>
-                <p className="text-xs text-[#4B5563]">{business.categoryName}</p>
-                <p className="flex items-center gap-1.5 text-xs text-[#4B5563]">
-                  <MapPin className="h-3.5 w-3.5 text-[#F2541B]" />
+                <p className="text-xs text-ink-2">{business.categoryName}</p>
+                <p className="flex items-center gap-1.5 text-xs text-ink-2">
+                  <MapPin className="h-3.5 w-3.5 text-accent" />
                   {business.locationLabel}
                 </p>
               </CardContent>
@@ -362,57 +362,57 @@ export function CampaignDetailPage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <ShieldCheck className="h-5 w-5 text-[#0F766E]" />
+                  <ShieldCheck className="h-5 w-5 text-success" />
                   Reward Rates &amp; Eligibility
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-xs text-[#374151]">
+              <CardContent className="space-y-3 text-xs text-ink-2">
                 <div className="grid grid-cols-2 gap-2.5 tabular-nums">
-                  <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3">
-                    <p className="text-[#6B7280]">Like Milestone Rate</p>
-                    <p className="mt-0.5 font-mono text-sm font-bold text-[#111111]">
+                  <div className="rounded-xl border border-rule bg-paper p-3">
+                    <p className="text-muted">Like Milestone Rate</p>
+                    <p className="mt-0.5 text-sm font-bold text-ink">
                       {formatINR(campaign.rewardRates.likeRewardPaisePerBlock)} /{' '}
                       {campaign.rewardRates.likeMilestoneSize} likes
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3">
-                    <p className="text-[#6B7280]">View Milestone Rate</p>
-                    <p className="mt-0.5 font-mono text-sm font-bold text-[#111111]">
+                  <div className="rounded-xl border border-rule bg-paper p-3">
+                    <p className="text-muted">View Milestone Rate</p>
+                    <p className="mt-0.5 text-sm font-bold text-ink">
                       {formatINR(campaign.rewardRates.viewRewardPaisePerBlock)} /{' '}
                       {campaign.rewardRates.viewMilestoneSize} views
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3">
-                    <p className="text-[#6B7280]">Remaining Reward Pool</p>
-                    <p className="mt-0.5 font-mono text-sm font-bold text-[#0F766E]">
+                  <div className="rounded-xl border border-rule bg-paper p-3">
+                    <p className="text-muted">Remaining Reward Pool</p>
+                    <p className="mt-0.5 text-sm font-bold text-success">
                       {formatINR(campaign.remainingRewardPoolPaise)}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3">
-                    <p className="text-[#6B7280]">Attribution Window</p>
-                    <p className="mt-0.5 font-mono text-sm font-bold text-[#111111]">
+                  <div className="rounded-xl border border-rule bg-paper p-3">
+                    <p className="text-muted">Attribution Window</p>
+                    <p className="mt-0.5 text-sm font-bold text-ink">
                       {campaign.attributionWindowDays} Days (Single-Level)
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-1.5 border-t border-stone-100 pt-3">
+                <div className="space-y-1.5 border-t border-rule pt-3">
                   <p>
-                    <span className="font-semibold text-[#111111]">Target Locations:</span>{' '}
+                    <span className="font-semibold text-ink">Target Locations:</span>{' '}
                     {campaign.targetLocationLabels.join(', ')}
                   </p>
                   <p>
-                    <span className="font-semibold text-[#111111]">Campaign Window:</span>{' '}
+                    <span className="font-semibold text-ink">Campaign Window:</span>{' '}
                     {formatDate(campaign.startsAt)} â€” {formatDate(campaign.endsAt)}
                   </p>
                   <p>
-                    <span className="font-semibold text-[#111111]">Terms:</span> {campaign.termsText}
+                    <span className="font-semibold text-ink">Terms:</span> {campaign.termsText}
                   </p>
                   <p>
-                    <span className="font-semibold text-[#111111]">Eligibility:</span>{' '}
+                    <span className="font-semibold text-ink">Eligibility:</span>{' '}
                     {campaign.eligibilityRules}
                   </p>
-                  <div className="flex items-center gap-4 pt-1 text-[#6B7280] tabular-nums">
+                  <div className="flex items-center gap-4 pt-1 text-muted tabular-nums">
                     <span className="inline-flex items-center gap-1">
                       <Eye className="h-3.5 w-3.5" /> {post?.qualifiedViewsCount ?? 0} qualified views
                     </span>
@@ -428,7 +428,7 @@ export function CampaignDetailPage() {
               <CardHeader>
                 <CardTitle className="text-base">Engagement Summary</CardTitle>
               </CardHeader>
-              <CardContent className="flex items-center gap-4 text-xs text-[#4B5563] tabular-nums">
+              <CardContent className="flex items-center gap-4 text-xs text-ink-2 tabular-nums">
                 <span className="inline-flex items-center gap-1">
                   <Eye className="h-3.5 w-3.5" /> {post?.qualifiedViewsCount ?? 0} qualified views
                 </span>

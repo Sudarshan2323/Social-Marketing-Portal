@@ -77,16 +77,16 @@ export function SettingsActivityPage() {
           type="button"
           aria-label="Go back"
           onClick={() => (window.history.length > 1 ? navigate(-1) : navigate(isAdmin ? '/admin' : '/'))}
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#111111] hover:bg-[#F4F4F6]"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-paper-2"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div>
-          <h1 className="font-display text-xl font-bold tracking-tight text-[#111111] sm:text-2xl">
+          <h1 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
             Settings and activity
           </h1>
-          <p className="text-xs capitalize text-[#6B7280]">
-            {user.handle} • {user.role} account
+          <p className="text-xs capitalize text-muted">
+            {user.handle} â€¢ {user.role} account
           </p>
         </div>
       </div>
@@ -95,68 +95,68 @@ export function SettingsActivityPage() {
       <ProfileSettingsContent />
 
       {/* Non-Admin sections & Log out */}
-      <div className="overflow-hidden rounded-3xl border border-[#E8E8EC] bg-white shadow-[0_4px_24px_-12px_rgba(17,17,17,0.06)]">
+      <div className="overflow-hidden rounded-3xl border border-rule bg-sheet shadow-none">
         {!isAdmin && howYouUseRows.length > 0 && (
           <>
             <section className="px-4 py-3 sm:px-6">
-              <h2 className="mb-1.5 text-xs font-semibold text-[#6B7280]">How you use PracharSetu</h2>
-              <div className="divide-y divide-[#F6F6F8]">
+              <h2 className="mb-1.5 text-xs font-semibold text-muted">How you use PracharSetu</h2>
+              <div className="divide-y divide-paper-2">
                 {howYouUseRows.map((row) => {
                   const Icon = row.icon;
                   return (
                     <Link
                       key={row.to + row.label}
                       to={row.to}
-                      className="flex min-h-[50px] items-center justify-between gap-3 py-2.5 text-[#111111] transition-colors hover:bg-[#FAFAFB]"
+                      className="flex min-h-[50px] items-center justify-between gap-3 py-2.5 text-ink transition-colors hover:bg-paper"
                     >
                       <span className="flex min-w-0 items-center gap-3.5">
-                        <Icon className="h-5 w-5 shrink-0 stroke-[1.75] text-[#111111]" />
+                        <Icon className="h-5 w-5 shrink-0 stroke-[1.75] text-ink" />
                         <span className="truncate text-sm font-normal">{row.label}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-2">
                         {row.badge !== undefined && row.badge > 0 && (
-                          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F2541B] px-1.5 text-[11px] font-bold text-white">
+                          <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-deep px-1.5 text-[11px] font-bold text-accent-ink">
                             {row.badge}
                           </span>
                         )}
-                        {row.meta && <span className="text-xs font-medium text-[#6B7280]">{row.meta}</span>}
-                        <ChevronRight className="h-4 w-4 text-[#9CA3AF]" />
+                        {row.meta && <span className="text-xs font-medium text-muted">{row.meta}</span>}
+                        <ChevronRight className="h-4 w-4 text-muted" />
                       </span>
                     </Link>
                   );
                 })}
               </div>
             </section>
-            <div className="h-1.5 bg-[#F4F4F6]" />
+            <div className="h-1.5 bg-paper-2" />
           </>
         )}
 
         {!isAdmin && creatorRows.length > 0 && (
           <>
             <section className="px-4 py-3 sm:px-6">
-              <h2 className="mb-1.5 text-xs font-semibold text-[#6B7280]">
+              <h2 className="mb-1.5 text-xs font-semibold text-muted">
                 {isBusiness ? 'Business & creator tools' : 'Grow your account'}
               </h2>
-              <div className="divide-y divide-[#F6F6F8]">
+              <div className="divide-y divide-paper-2">
                 {creatorRows.map((row) => {
                   const Icon = row.icon;
                   return (
                     <Link
                       key={row.to}
                       to={row.to}
-                      className="flex min-h-[50px] items-center justify-between gap-3 py-2.5 text-[#111111] transition-colors hover:bg-[#FAFAFB]"
+                      className="flex min-h-[50px] items-center justify-between gap-3 py-2.5 text-ink transition-colors hover:bg-paper"
                     >
                       <span className="flex min-w-0 items-center gap-3.5">
-                        <Icon className="h-5 w-5 shrink-0 stroke-[1.75] text-[#111111]" />
+                        <Icon className="h-5 w-5 shrink-0 stroke-[1.75] text-ink" />
                         <span className="truncate text-sm font-normal">{row.label}</span>
                       </span>
-                      <ChevronRight className="h-4 w-4 shrink-0 text-[#9CA3AF]" />
+                      <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
                     </Link>
                   );
                 })}
               </div>
             </section>
-            <div className="h-1.5 bg-[#F4F4F6]" />
+            <div className="h-1.5 bg-paper-2" />
           </>
         )}
 
@@ -164,7 +164,7 @@ export function SettingsActivityPage() {
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="flex min-h-[50px] w-full cursor-pointer items-center justify-between gap-3 py-2.5 text-left text-rose-700 transition-colors hover:bg-rose-50/50"
+            className="flex min-h-[50px] w-full cursor-pointer items-center justify-between gap-3 py-2.5 text-left text-danger transition-colors hover:bg-danger-soft/50"
           >
             <span className="flex items-center gap-3.5">
               <LogOut className="h-5 w-5 shrink-0 stroke-[1.75]" />

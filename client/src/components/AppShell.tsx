@@ -187,13 +187,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navItems = isAdmin ? adminNav : unifiedTabs;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFC] text-[#111111]">
+    <div className="app-shell min-h-screen bg-paper text-ink">
       {/* Mobile/Tablet Top Header */}
-      <header className="sticky top-0 z-40 border-b border-[#E8E8EC] bg-white/95 backdrop-blur-xs lg:hidden">
+      <header className="app-mobile-header sticky top-0 z-40 border-b border-rule bg-sheet lg:hidden">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4">
           <Link to={isAdmin ? '/admin' : '/'} className="flex items-center gap-2">
             <BrandMark size={20} />
-            <span className="font-display text-[17px] font-bold tracking-tight text-[#111111]">
+            <span className="font-display text-[17px] font-bold tracking-tight text-ink">
               PracharSetu
             </span>
           </Link>
@@ -203,11 +203,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Link
                 to="/notifications"
                 aria-label="Notifications"
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#111111] hover:bg-[#F4F4F6]"
+                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-paper-2"
               >
                 <Bell className="h-5 w-5 stroke-[1.75]" />
                 {unreadCount > 0 && (
-                  <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2541B] px-1 text-[10px] font-bold text-white">
+                  <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-deep px-1 text-[10px] font-bold text-accent-ink">
                     {unreadCount}
                   </span>
                 )}
@@ -218,7 +218,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         {/* Mobile/Tablet Admin Section Pills (one-by-one, no dropdown) */}
         {isAdmin && (
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-[#F1F1F4] px-3 py-2">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-rule px-3 py-2">
             {ADMIN_SECTIONS.map((sec) => {
               const Icon = sec.icon;
               const active = location.pathname === '/admin' && currentAdminTab === sec.id;
@@ -233,19 +233,19 @@ export function AppShell({ children }: { children: ReactNode }) {
                   className={cn(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors',
                     active
-                      ? 'bg-[#FFF3ED] font-semibold text-[#111111]'
-                      : 'text-[#4B5563] hover:bg-[#F4F4F6] hover:text-[#111111]',
+                      ? 'bg-brand-soft font-semibold text-ink'
+                      : 'text-ink-2 hover:bg-paper-2 hover:text-ink',
                   )}
                 >
                   <Icon
                     className={cn(
                       'h-3.5 w-3.5 shrink-0',
-                      active ? 'text-[#F2541B]' : 'text-[#6B7280]',
+                      active ? 'text-accent' : 'text-muted',
                     )}
                   />
                   <span>{sec.label}</span>
                   {badge && (
-                    <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2541B] px-1 text-[10px] font-bold text-white">
+                    <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-deep px-1 text-[10px] font-bold text-accent-ink">
                       {badge}
                     </span>
                   )}
@@ -258,12 +258,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-h-screen">
         {/* Desktop Left Rail */}
-        <aside className="hidden w-[248px] shrink-0 border-r border-[#E8E8EC] bg-white lg:block">
+        <aside className="app-rail hidden w-[248px] shrink-0 border-r border-rule bg-sheet lg:block">
           <div className="sticky top-0 flex h-screen flex-col justify-between overflow-y-auto px-3 py-5">
             <div className="space-y-4">
               <Link to={isAdmin ? '/admin' : '/'} className="flex items-center gap-2 px-3 pt-1">
                 <BrandMark size={22} />
-                <span className="font-display text-[18px] font-bold tracking-tight text-[#111111]">
+                <span className="font-display text-[18px] font-bold tracking-tight text-ink">
                   PracharSetu
                 </span>
               </Link>
@@ -282,17 +282,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                         key={sec.id}
                         to={`/admin?tab=${sec.id}`}
                         className={cn(
-                          'flex min-h-[40px] items-center justify-between rounded-xl px-3 py-2 text-[14px] transition-colors',
+                          'flex min-h-[40px] items-center justify-between rounded-sm border-l-2 px-3 py-2 text-[14px] transition-colors',
                           active
-                            ? 'bg-[#FFF3ED] font-semibold text-[#111111]'
-                            : 'font-normal text-[#111111] hover:bg-[#F4F4F6]',
+                            ? 'border-accent bg-brand-soft font-semibold text-ink'
+                            : 'border-transparent font-normal text-ink hover:bg-paper-2',
                         )}
                       >
                         <span className="flex min-w-0 items-center gap-3">
                           <Icon
                             className={cn(
                               'h-[18px] w-[18px] shrink-0',
-                              active ? 'stroke-[2.2] text-[#F2541B]' : 'stroke-[1.75] text-[#111111]',
+                              active ? 'stroke-[2.2] text-accent' : 'stroke-[1.75] text-ink',
                             )}
                           />
                           <span className="truncate">{sec.label}</span>
@@ -311,17 +311,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                       to={item.to}
                       onClick={(e) => handleTabClick(e, item)}
                       className={cn(
-                        'flex min-h-[40px] items-center justify-between rounded-xl px-3 py-2 text-[14px] transition-colors',
+                        'flex min-h-[40px] items-center justify-between rounded-sm border-l-2 px-3 py-2 text-[14px] transition-colors',
                         active
-                          ? 'bg-[#FFF3ED] font-semibold text-[#111111]'
-                          : 'font-normal text-[#111111] hover:bg-[#F4F4F6]',
+                          ? 'border-accent bg-brand-soft font-semibold text-ink'
+                          : 'border-transparent font-normal text-ink hover:bg-paper-2',
                       )}
                     >
                       <span className="flex items-center gap-3">
                         <Icon
                           className={cn(
                             'h-[18px] w-[18px] shrink-0',
-                            active ? 'stroke-[2.2] text-[#F2541B]' : 'stroke-[1.75] text-[#111111]',
+                            active ? 'stroke-[2.2] text-accent' : 'stroke-[1.75] text-ink',
                           )}
                         />
                         <span>{item.label}</span>
@@ -336,16 +336,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
 
             {user && isAdmin && (
-              <div className="border-t border-[#EEEEF1] pt-3">
+              <div className="border-t border-rule pt-3">
                 <div className="flex items-center justify-between px-2">
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-[#111111]">
+                    <p className="truncate text-xs font-semibold text-ink">
                       {user.handle}
                     </p>
-                    <p className="truncate text-[11px] text-[#6B7280]">Super Admin</p>
+                    <p className="truncate text-[11px] text-muted">Super Admin</p>
                   </div>
                   <Button variant="ghost" size="icon" onClick={handleLogout} title="Log out">
-                    <LogOut className="h-4 w-4 text-[#6B7280]" />
+                    <LogOut className="h-4 w-4 text-muted" />
                   </Button>
                 </div>
               </div>
@@ -354,14 +354,14 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
 
         {/* Main Content */}
-        <main className="mx-auto min-w-0 flex-1 max-w-5xl px-4 py-5 pb-24 sm:px-6 lg:py-8 lg:pb-10">
+        <main className="app-main mx-auto min-w-0 flex-1 max-w-6xl px-4 py-5 pb-24 sm:px-6 lg:py-8 lg:pb-10">
           {showGlobalBackArrow && (
             <div className="mb-3">
               <button
                 type="button"
                 aria-label="Go back"
                 onClick={handleGoBack}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#E8E8EC] bg-white text-[#111111] shadow-[0_1px_3px_rgba(17,17,17,0.05)] transition-colors hover:bg-[#F4F4F6]"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rule bg-sheet text-ink shadow-none transition-colors hover:bg-paper-2"
               >
                 <ArrowLeft className="h-4.5 w-4.5" />
               </button>
@@ -374,7 +374,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Unified Mobile & Tablet Bottom Tab Bar */}
       <nav
         aria-label="Primary navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 flex border-t border-[#E8E8EC] bg-white/95 backdrop-blur-xs lg:hidden"
+        className="app-mobile-nav fixed bottom-0 left-0 right-0 z-40 flex border-t border-rule bg-sheet lg:hidden"
       >
         {(isAdmin
           ? [
@@ -392,16 +392,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label={item.label}
               onClick={(e) => handleTabClick(e, item)}
               className={cn(
-                'relative flex min-h-[56px] min-w-0 flex-1 items-center justify-center',
-                active ? 'text-[#F2541B]' : 'text-[#111111]',
+                'relative flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-1',
+                active ? 'text-accent' : 'text-ink',
               )}
             >
-              <Icon className={cn('h-6 w-6', active ? 'stroke-[2.3]' : 'stroke-[1.75]')} />
-              {item.id === 'home' && active && (
-                <span className="absolute bottom-2 h-1 w-1 rounded-full bg-[#F2541B]" />
-              )}
+              <Icon className={cn('h-5 w-5', active ? 'stroke-[2.3]' : 'stroke-[1.75]')} />
+              <span className="max-w-full truncate px-1 text-[11px] leading-none">{item.label}</span>
               {(item.id === 'settings' || item.id === 'alerts') && unreadCount > 0 && !isAdmin && (
-                <span className="absolute right-[30%] top-3 h-2 w-2 rounded-full bg-[#F2541B]" />
+                <span className="absolute right-[23%] top-2 inline-flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-accent-ink">
+                  {unreadCount}
+                </span>
               )}
             </NavLink>
           );

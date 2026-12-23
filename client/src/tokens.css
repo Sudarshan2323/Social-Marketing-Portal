@@ -1,0 +1,60 @@
+/* Hallmark · shared design tokens · Refract · v2.0.0 */
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --container: 1360px;
+  --gutter: 56px;
+  --gap-columns: 24px;
+  --dur-micro: 120ms;
+  --dur-short: 180ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 3px;
+  --radius-control: 3px;
+  --radius-pill: 999px;
+}
+
+@theme {
+  --color-paper: #f8f7f3;
+  --color-paper-2: #efede7;
+  --color-paper-3: #e5e0d7;
+  --color-sheet: #fffefa;
+  --color-ink: #171513;
+  --color-ink-2: #4b4741;
+  --color-muted: #6c675f;
+  --color-rule: #d9d3c9;
+  --color-rule-strong: #b8aea1;
+  --color-brand: #f2541b;
+  --color-brand-deep: #b8320a;
+  --color-brand-soft: #fff1e9;
+  --color-brand-line: #efc8b5;
+  --color-accent: #a8320a;
+  --color-accent-hover: #852805;
+  --color-accent-ink: #fffefa;
+  --color-focus: #9a2b0e;
+  --color-success: #246146;
+  --color-success-soft: #edf4ee;
+  --color-success-line: #c6d9ca;
+  --color-warning: #75500d;
+  --color-warning-soft: #f7f1df;
+  --color-warning-line: #e3d39e;
+  --color-danger: #a2352b;
+  --color-danger-soft: #f8ece8;
+  --color-danger-line: #e5c2b8;
+  --color-info: #36596b;
+  --color-info-soft: #edf3f4;
+  --color-info-line: #cadadd;
+  --color-overlay: #201d1a;
+  --color-night: #0b1724;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

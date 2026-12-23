@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "app screen",
+  "theme": "Refract",
+  "axes": "light/grotesk-sans/warm-brand",
+  "hero": "pricing plan index",
+  "nav": "role-aware rail",
+  "footer": "pricing runtime note",
+  "imagery": "existing feed content; no new images",
+  "photos": [],
+  "entry": "client/src/index.css",
+  "fingerprint": "editorial pricing index with role-specific application screens",
+  "sections": [
+   "pricing index",
+   "promotion feed",
+   "user screens",
+   "business screens",
+   "admin console"
+  ],
+  "signature": "local promotion feed",
+  "waived": [],
+  "prompt": "PracharSetu redesign with clean editorial aesthetic; preserve existing content",
+  "render": "not run: puppeteer-core unavailable",
+  "date": "2026-12-23"
+ }
+]

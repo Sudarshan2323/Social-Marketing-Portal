@@ -74,20 +74,20 @@ export function ProfileSettingsContent() {
             <form className="space-y-4" onSubmit={handleSave}>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#4B5563]">Full Name</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-2">Full Name</label>
                   <Input value={name} onChange={(e) => setName(e.target.value)} required />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#4B5563]">Mobile Number</label>
+                  <label className="mb-1 block text-xs font-medium text-ink-2">Mobile Number</label>
                   <Input value={phone} onChange={(e) => setPhone(e.target.value)} required />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#4B5563]">Bio</label>
+                <label className="mb-1 block text-xs font-medium text-ink-2">Bio</label>
                 <Textarea value={bio} onChange={(e) => setBio(e.target.value)} />
               </div>
-              <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3.5">
-                <p className="mb-2 text-xs font-semibold text-[#4B5563]">Preferred Feed Region</p>
+              <div className="rounded-xl border border-rule bg-paper p-3.5">
+                <p className="mb-2 text-xs font-semibold text-ink-2">Preferred Feed Region</p>
                 <LocationSelector
                   compact
                   stateId={loc.stateId}
@@ -111,8 +111,8 @@ export function ProfileSettingsContent() {
             </CardHeader>
             <CardContent className="space-y-3">
               {user.phoneVerified ? (
-                <div className="flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 p-3 text-xs text-teal-900">
-                  <CheckCircle2 className="h-4 w-4 text-[#0F766E]" />
+                <div className="flex items-center gap-2 rounded-xl border border-success-line bg-success-soft p-3 text-xs text-success">
+                  <CheckCircle2 className="h-4 w-4 text-success" />
                   <span>Phone number {user.phone} is verified.</span>
                 </div>
               ) : (
@@ -125,13 +125,13 @@ export function ProfileSettingsContent() {
                     Send Verification OTP
                   </Button>
                   {otpChallenge && (
-                    <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs">
+                    <div className="space-y-2 rounded-xl border border-warning-line bg-warning-soft p-3 text-xs">
                       <div className="flex items-center justify-between">
                         <span>OTP sent to {otpChallenge.phoneMasked}</span>
                         <Badge variant="warning">Mock OTP</Badge>
                       </div>
                       {otpChallenge.devPreviewOtp && (
-                        <p className="font-mono font-semibold">
+                        <p className="font-semibold">
                           Dev Preview Code: {otpChallenge.devPreviewOtp}
                         </p>
                       )}
@@ -209,8 +209,8 @@ export function ProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111111]">Account Settings</h1>
-        <p className="mt-0.5 text-sm text-[#4B5563]">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink">Account Settings</h1>
+        <p className="mt-0.5 text-sm text-ink-2">
           Manage your personal details, phone verification, and account controls.
         </p>
       </div>

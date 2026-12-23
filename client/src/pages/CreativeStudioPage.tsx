@@ -52,42 +52,42 @@ function getThemePreviewMeta(occasion: string, intent: PosterIntent): {
 } {
   const lower = occasion.toLowerCase();
   if (lower.includes('independence') || lower.includes('republic') || lower.includes('15 aug') || lower.includes('26 jan')) {
-    return { label: 'Tricolor Flag Theme • Ashoka Chakra & India Gate', colors: ['#FF9933', '#FFFFFF', '#138808', '#000080'] };
+    return { label: 'Tricolor Flag Theme â€¢ Ashoka Chakra & India Gate', colors: ['var(--color-brand)', 'var(--color-sheet)', 'var(--color-success)', 'var(--color-night)'] };
   }
   if (lower.includes('lakshmi') || lower.includes('laxmi') || lower.includes('dhanteras') || lower.includes('poojan') || lower.includes('pujan')) {
-    return { label: 'Traditional Mata Lakshmi Shrine • Temple Gold & Diyas', colors: ['#4A060B', '#B91C1C', '#F6CE58'] };
+    return { label: 'Traditional Mata Lakshmi Shrine â€¢ Temple Gold & Diyas', colors: ['var(--color-danger)', 'var(--color-danger)', 'var(--color-warning)'] };
   }
   if (lower.includes('christmas') || lower.includes('xmas')) {
-    return { label: 'Winter Village & Santa Sleigh • Midnight & Crimson', colors: ['#07142C', '#8A1018', '#FDE68A'] };
+    return { label: 'Winter Village & Santa Sleigh â€¢ Midnight & Crimson', colors: ['var(--color-night)', 'var(--color-danger)', 'var(--color-warning-soft)'] };
   }
   if (lower.includes('diwali') || lower.includes('deepavali')) {
-    return { label: 'Royal Diwali Courtyard • Fireworks & Diyas', colors: ['#09122B', '#F59E0B', '#8A1018'] };
+    return { label: 'Royal Diwali Courtyard â€¢ Fireworks & Diyas', colors: ['var(--color-night)', 'var(--color-warning)', 'var(--color-danger)'] };
   }
   if (lower.includes('ganesh') || lower.includes('ganpati')) {
-    return { label: 'Saffron Temple Shrine • Lord Ganesha & Marigold', colors: ['#9A2B0E', '#F97316', '#FDE68A'] };
+    return { label: 'Saffron Temple Shrine â€¢ Lord Ganesha & Marigold', colors: ['var(--color-brand-deep)', 'var(--color-brand)', 'var(--color-warning-soft)'] };
   }
   if (lower.includes('holi')) {
-    return { label: 'Vibrant Gulal Color Splash • Ivory & Rainbow', colors: ['#EC4899', '#FACC15', '#0D9488'] };
+    return { label: 'Vibrant Gulal Color Splash â€¢ Ivory & Rainbow', colors: ['var(--color-brand)', 'var(--color-warning)', 'var(--color-success)'] };
   }
   if (lower.includes('eid') || lower.includes('ramzan')) {
-    return { label: 'Emerald Crescent & Jali • Fanoos Lanterns', colors: ['#065F46', '#022C22', '#F6CE58'] };
+    return { label: 'Emerald Crescent & Jali â€¢ Fanoos Lanterns', colors: ['var(--color-success)', 'var(--color-success)', 'var(--color-warning)'] };
   }
   if (lower.includes('gudi') || lower.includes('padwa') || lower.includes('ugadi')) {
-    return { label: 'Golden Sunrise & Gudi • Saffron & Mango Green', colors: ['#B45309', '#15803D', '#FACC15'] };
+    return { label: 'Golden Sunrise & Gudi â€¢ Saffron & Mango Green', colors: ['var(--color-warning)', 'var(--color-success)', 'var(--color-warning)'] };
   }
   if (lower.includes('birth')) {
-    return { label: 'Rose-Gold Balloon Gala • Berry & Champagne', colors: ['#881337', '#F472B6', '#FDE047'] };
+    return { label: 'Rose-Gold Balloon Gala â€¢ Berry & Champagne', colors: ['var(--color-danger)', 'var(--color-brand-soft)', 'var(--color-warning-soft)'] };
   }
   if (lower.includes('anniversary') || lower.includes('wedding')) {
-    return { label: 'Wine Velvet & Golden Rings • Roses & Bokeh', colors: ['#641232', '#F2541B', '#F5CBA7'] };
+    return { label: 'Wine Velvet & Golden Rings â€¢ Roses & Bokeh', colors: ['var(--color-danger)', 'var(--color-brand)', 'var(--color-brand-soft)'] };
   }
   if (lower.includes('new year')) {
-    return { label: 'Midnight Fireworks Gala • Obsidian & Gold', colors: ['#030712', '#1E293B', '#FDE047'] };
+    return { label: 'Midnight Fireworks Gala â€¢ Obsidian & Gold', colors: ['var(--color-night)', 'var(--color-night)', 'var(--color-warning-soft)'] };
   }
   if (intent === 'thank_you' || lower.includes('thank')) {
-    return { label: 'Emerald Botanical Gratitude • Lotus & Lanterns', colors: ['#064E3B', '#10B981', '#FDE68A'] };
+    return { label: 'Emerald Botanical Gratitude â€¢ Lotus & Lanterns', colors: ['var(--color-success)', 'var(--color-success)', 'var(--color-warning-soft)'] };
   }
-  return { label: 'Signature Festive Theme • Custom Palette', colors: ['#0B1230', '#4C1D95', '#F6CE58'] };
+  return { label: 'Signature Festive Theme â€¢ Custom Palette', colors: ['var(--color-night)', 'var(--color-info)', 'var(--color-warning)'] };
 }
 
 export function CreativeStudioPage() {
@@ -122,7 +122,7 @@ export function CreativeStudioPage() {
   const [eyebrowText, setEyebrowText] = useState('');
   const [badgeText, setBadgeText] = useState('');
   const [taglineText, setTaglineText] = useState('');
-  const [primaryColor, setPrimaryColor] = useState('#8A1018');
+  const [primaryColor, setPrimaryColor] = useState('var(--color-danger)');
   const [editableCaption, setEditableCaption] = useState('');
 
   useEffect(() => {
@@ -256,33 +256,33 @@ export function CreativeStudioPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="font-display text-2xl font-bold text-[#111111]">Create Studio</h1>
+            <h1 className="font-display text-2xl font-bold text-ink">Create Studio</h1>
             <Badge variant="brand">Nano Banana 3</Badge>
           </div>
-          <p className="text-sm text-gray-600">
-            Select any occasion to generate a Wishing or Thank-You poster or short video — no
+          <p className="text-sm text-muted">
+            Select any occasion to generate a Wishing or Thank-You poster or short video â€” no
             description required.
           </p>
         </div>
 
         <Link
           to="/billing"
-          className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1.5 text-xs font-semibold text-[#0F766E] tabular-nums"
+          className="inline-flex items-center gap-2 rounded-full border border-success-line bg-success-soft px-3.5 py-1.5 text-xs font-semibold text-success tabular-nums"
         >
           <Coins className="h-4 w-4" />
-          <span>{effectiveTokens} Tokens • ₹1 = 1 Token</span>
+          <span>{effectiveTokens} Tokens â€¢ â‚¹1 = 1 Token</span>
         </Link>
       </div>
 
       {!isSubscriptionActive && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning-line bg-warning-soft p-4 text-xs text-warning">
           <div>
             <p className="font-semibold">
               {isExpired
                 ? 'Your Business Subscription Has Expired'
                 : 'Active Business Subscription Required'}
             </p>
-            <p className="mt-0.5 text-amber-900">
+            <p className="mt-0.5 text-warning">
               {isExpired
                 ? 'Post creation, editing, and publishing are disabled until renewed. Existing published posts remain live.'
                 : 'Activate an eligible business subscription to generate, edit, or publish posts.'}
@@ -304,7 +304,7 @@ export function CreativeStudioPage() {
           <CardContent className="space-y-5">
             {/* 1. Select Any Occasion */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#111111]">
+              <label className="block text-xs font-semibold text-ink">
                 1. Pick an Occasion (or enter any custom occasion)
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -323,8 +323,8 @@ export function CreativeStudioPage() {
                       }}
                       className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                         selected
-                          ? 'border-[#F2541B] bg-[#F2541B] text-white'
-                          : 'border-[#E8E8EC] bg-white text-[#111111] hover:bg-[#F5F5F7]'
+                          ? 'border-brand-line bg-brand-deep text-accent-ink'
+                          : 'border-rule bg-sheet text-ink hover:bg-paper-2'
                       }`}
                     >
                       {occ}
@@ -341,7 +341,7 @@ export function CreativeStudioPage() {
 
             {/* 2. Poster Intent */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#111111]">
+              <label className="block text-xs font-semibold text-ink">
                 2. Greeting Type
               </label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -359,8 +359,8 @@ export function CreativeStudioPage() {
                     onClick={() => setIntent(item.id)}
                     className={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                       intent === item.id
-                        ? 'border-[#F2541B] bg-[#FFF3ED] text-[#F2541B]'
-                        : 'border-[#E8E8EC] bg-white text-gray-700 hover:bg-gray-50'
+                        ? 'border-brand-line bg-brand-soft text-accent'
+                        : 'border-rule bg-sheet text-ink hover:bg-paper-2'
                     }`}
                   >
                     {item.label}
@@ -371,7 +371,7 @@ export function CreativeStudioPage() {
 
             {/* 3. Format & Quality (Nano Banana 3: 25 / 50 / 100 Tokens) */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#111111]">
+              <label className="block text-xs font-semibold text-ink">
                 3. Nano Banana 3 Format &amp; Quality
               </label>
               <div className="grid gap-2 sm:grid-cols-3">
@@ -401,17 +401,17 @@ export function CreativeStudioPage() {
                       key={opt.id}
                       type="button"
                       onClick={() => setOutputType(opt.id)}
-                      className={`cursor-pointer rounded-xl border p-3 text-left transition-all ${
+                      className={`cursor-pointer rounded-xl border p-3 text-left transition-colors ${
                         active
-                          ? 'border-[#F2541B] bg-[#FFF3ED]'
-                          : 'border-[#E8E8EC] bg-white hover:border-gray-300'
+                          ? 'border-brand-line bg-brand-soft'
+                          : 'border-rule bg-sheet hover:border-rule'
                       }`}
                     >
-                      <p className="text-xs font-semibold text-[#111111]">{opt.title}</p>
-                      <p className="mt-1 font-mono text-sm font-bold text-[#F2541B] tabular-nums">
+                      <p className="text-xs font-semibold text-ink">{opt.title}</p>
+                      <p className="mt-1 text-sm font-bold text-accent tabular-nums">
                         {opt.tokens} Tokens
                       </p>
-                      <p className="mt-0.5 text-[11px] text-gray-500">{opt.sub}</p>
+                      <p className="mt-0.5 text-[11px] text-muted">{opt.sub}</p>
                     </button>
                   );
                 })}
@@ -420,7 +420,7 @@ export function CreativeStudioPage() {
 
             {/* 4. Poster Dimensions */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-[#111111]">
+              <label className="block text-xs font-semibold text-ink">
                 4. Poster Aspect Ratio
               </label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -438,8 +438,8 @@ export function CreativeStudioPage() {
                     onClick={() => setDimensions(ratio.id)}
                     className={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                       dimensions === ratio.id
-                        ? 'border-[#F2541B] bg-[#FFF3ED] text-[#F2541B]'
-                        : 'border-[#E8E8EC] bg-white text-gray-700 hover:bg-gray-50'
+                        ? 'border-brand-line bg-brand-soft text-accent'
+                        : 'border-rule bg-sheet text-ink hover:bg-paper-2'
                     }`}
                   >
                     {ratio.label}
@@ -449,18 +449,18 @@ export function CreativeStudioPage() {
             </div>
 
             {/* 5. Optional Details Accordion (No Description Required!) */}
-            <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3">
+            <div className="rounded-xl border border-rule bg-paper p-3">
               <button
                 type="button"
                 onClick={() => setOptionalOpen((v) => !v)}
-                className="flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-[#111111]"
+                className="optional-copy-button flex w-full cursor-pointer items-center justify-between text-xs font-semibold text-ink"
               >
-                <span>Optional Brand, Location &amp; Copy Customization</span>
+                <span className="whitespace-nowrap">Optional Brand, Location &amp; Copy Customization</span>
                 {optionalOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
               </button>
 
               {optionalOpen && (
-                <div className="mt-3 space-y-3 border-t border-[#E8E8EC] pt-3">
+                <div className="mt-3 space-y-3 border-t border-rule pt-3">
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     <Input
                       placeholder="City & State Banner (e.g. Sangli, Maharashtra)"
@@ -486,7 +486,7 @@ export function CreativeStudioPage() {
                     />
                   </div>
                   <Input
-                    placeholder="Custom gold headline (optional — auto-filled if blank)"
+                    placeholder="Custom gold headline (optional â€” auto-filled if blank)"
                     value={headline}
                     onChange={(e) => setHeadline(e.target.value)}
                   />
@@ -500,16 +500,16 @@ export function CreativeStudioPage() {
                     value={taglineText}
                     onChange={(e) => setTaglineText(e.target.value)}
                   />
-                  <div className="flex items-center gap-2 text-xs text-gray-600">
+                  <div className="flex items-center gap-2 text-xs text-muted">
                     <span>Ribbon Accent:</span>
-                    {['#8A1018', '#0F766E', '#7C1438', '#B45309'].map((clr) => (
+                    {['var(--color-danger)', 'var(--color-success)', 'var(--color-danger)', 'var(--color-warning)'].map((clr) => (
                       <button
                         key={clr}
                         type="button"
                         aria-label={`Color ${clr}`}
                         onClick={() => setPrimaryColor(clr)}
                         className={`h-6 w-6 cursor-pointer rounded-full border-2 ${
-                          primaryColor === clr ? 'border-[#111111] scale-110' : 'border-white'
+                          primaryColor === clr ? 'border-ink scale-110' : 'border-sheet'
                         }`}
                         style={{ backgroundColor: clr }}
                       />
@@ -520,12 +520,12 @@ export function CreativeStudioPage() {
             </div>
 
             {effectiveTokens < estimatedCost && (
-              <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <div className="flex items-center justify-between rounded-xl border border-warning-line bg-warning-soft px-3 py-2 text-xs text-warning">
                 <span>
                   Need {estimatedCost} tokens (have {effectiveTokens}).
                 </span>
-                <Link to="/billing" className="font-semibold text-[#F2541B] hover:underline">
-                  Top Up (₹1 = 1 Token)
+                <Link to="/billing" className="font-semibold text-accent hover:underline">
+                  Top Up (â‚¹1 = 1 Token)
                 </Link>
               </div>
             )}
@@ -544,7 +544,7 @@ export function CreativeStudioPage() {
                 )}
                 {generating
                   ? 'Generating with Nano Banana 3...'
-                  : `Generate with Nano Banana 3 — ${estimatedCost} Tokens`}
+                  : `Generate with Nano Banana 3 â€” ${estimatedCost} Tokens`}
               </Button>
               <Button
                 type="button"
@@ -570,7 +570,7 @@ export function CreativeStudioPage() {
           <CardContent className="space-y-4">
             {activeCreative?.generatedImageUrl ? (
               <div className="space-y-3">
-                <div className="overflow-hidden rounded-2xl border border-[#E8E8EC] bg-[#071329] p-2">
+                <div className="overflow-hidden rounded-2xl border border-rule bg-night p-2">
                   <img
                     src={activeCreative.generatedImageUrl}
                     alt={activeCreative.occasionName}
@@ -578,7 +578,7 @@ export function CreativeStudioPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="block text-xs font-medium text-gray-600">
+                  <label className="block text-xs font-medium text-muted">
                     Auto-generated Caption (editable)
                   </label>
                   <Textarea
@@ -630,26 +630,26 @@ export function CreativeStudioPage() {
                 </div>
               </div>
             ) : (
-              <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#E8E8EC] bg-[#F8F8FA] p-6 text-center">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF3ED] text-[#F2541B]">
+              <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-rule bg-paper p-6 text-center">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-accent">
                   <Sparkles className="h-6 w-6" />
                 </div>
-                <p className="font-display text-lg font-semibold text-[#111111]">
-                  {resolvedOccasion} • {intent === 'thank_you' ? 'Thank You Poster' : 'Wishing Poster'}
+                <p className="font-display text-lg font-semibold text-ink">
+                  {resolvedOccasion} â€¢ {intent === 'thank_you' ? 'Thank You Poster' : 'Wishing Poster'}
                 </p>
-                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#E8E8EC] bg-white px-3 py-1 text-[11px] font-medium text-[#111111]">
+                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-rule bg-sheet px-3 py-1 text-[11px] font-medium text-ink">
                   <span className="flex items-center gap-1">
                     {themeMeta.colors.map((c) => (
                       <span
                         key={c}
-                        className="h-3 w-3 rounded-full border border-black/15"
+                        className="h-3 w-3 rounded-full border border-ink/15"
                         style={{ backgroundColor: c }}
                       />
                     ))}
                   </span>
                   <span>{themeMeta.label}</span>
                 </div>
-                <p className="mt-2 max-w-sm text-xs text-gray-500">
+                <p className="mt-2 max-w-sm text-xs text-muted">
                   Ready to generate with Nano Banana 3 in {dimensions}. Each event automatically
                   applies its own theme, colors, and artwork.
                 </p>
@@ -666,7 +666,7 @@ export function CreativeStudioPage() {
         </CardHeader>
         <CardContent>
           {creatives.length === 0 ? (
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-muted">
               No creations yet. Pick an occasion above and click Generate!
             </p>
           ) : (
@@ -676,7 +676,7 @@ export function CreativeStudioPage() {
                   key={c.id}
                   type="button"
                   onClick={() => dispatch(setActiveCreative(c))}
-                  className="cursor-pointer overflow-hidden rounded-xl border border-[#E8E8EC] bg-white p-3 text-left transition-all hover:border-gray-300"
+                  className="cursor-pointer overflow-hidden rounded-xl border border-rule bg-sheet p-3 text-left transition-colors hover:border-rule"
                 >
                   {c.generatedImageUrl && (
                     <img
@@ -687,14 +687,14 @@ export function CreativeStudioPage() {
                   )}
                   <div className="flex items-center justify-between gap-2">
                     <StatusBadge status={c.status} />
-                    <span className="font-mono text-[11px] text-gray-500 tabular-nums">
+                    <span className="text-[11px] text-muted tabular-nums">
                       {c.tokenCost} tok
                     </span>
                   </div>
-                  <p className="mt-1.5 truncate font-display text-xs font-semibold text-[#111111]">
+                  <p className="mt-1.5 truncate font-display text-xs font-semibold text-ink">
                     {c.occasionName}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-gray-400">{formatDateTime(c.createdAt)}</p>
+                  <p className="mt-0.5 text-[11px] text-muted">{formatDateTime(c.createdAt)}</p>
                 </button>
               ))}
             </div>

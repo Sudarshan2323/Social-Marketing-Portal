@@ -123,8 +123,8 @@ export function BusinessPostsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">My Posts</h1>
-          <p className="text-sm text-[#6B7280]">
+          <h1 className="font-display text-2xl font-bold text-ink">My Posts</h1>
+          <p className="text-sm text-muted">
             View, edit, publish, unpublish, or delete your business posts.
           </p>
         </div>
@@ -139,7 +139,7 @@ export function BusinessPostsPage() {
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-72 animate-pulse rounded-2xl bg-[#EAEAEF]" />
+            <div key={i} className="h-72 animate-pulse rounded-2xl bg-rule" />
           ))}
         </div>
       ) : posts.length === 0 ? (
@@ -167,7 +167,7 @@ export function BusinessPostsPage() {
               <Card key={p.id} className="overflow-hidden">
                 <Link
                   to={p.slug ? `/post/${p.slug}` : `/campaigns/${p.campaignId}`}
-                  className="block aspect-[4/5] bg-[#071329]"
+                  className="block aspect-[4/5] bg-night"
                 >
                   <img
                     src={p.mediaUrl}
@@ -178,19 +178,19 @@ export function BusinessPostsPage() {
                 <CardContent className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate font-display text-sm font-semibold text-[#111111]">
+                      <p className="truncate font-display text-sm font-semibold text-ink">
                         {p.title}
                       </p>
-                      <p className="text-[11px] text-[#6B7280]">{formatDate(p.createdAt)}</p>
+                      <p className="text-[11px] text-muted">{formatDate(p.createdAt)}</p>
                     </div>
                     <StatusBadge status={statusLabel} />
                   </div>
 
-                  <p className="line-clamp-2 text-xs text-[#4B5563]">{p.caption}</p>
+                  <p className="line-clamp-2 text-xs text-ink-2">{p.caption}</p>
 
-                  <div className="flex items-center gap-4 text-xs text-[#6B7280] tabular-nums">
+                  <div className="flex items-center gap-4 text-xs text-muted tabular-nums">
                     <span className="inline-flex items-center gap-1">
-                      <Heart className="h-3.5 w-3.5 text-[#F2541B]" /> {p.likesCount}
+                      <Heart className="h-3.5 w-3.5 text-accent" /> {p.likesCount}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <MessageCircle className="h-3.5 w-3.5" /> {p.commentsCount}
@@ -200,7 +200,7 @@ export function BusinessPostsPage() {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 border-t border-[#F1F1F4] pt-3">
+                  <div className="flex flex-wrap gap-1.5 border-t border-rule pt-3">
                     {p.moderationStatus !== 'removed' && (
                       <>
                         <Button size="sm" variant="outline" onClick={() => openEdit(p)}>
@@ -249,7 +249,7 @@ export function BusinessPostsPage() {
           </DialogHeader>
           <form className="space-y-3" onSubmit={handleSaveEdit}>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#111111]">Title</label>
+              <label className="mb-1 block text-xs font-medium text-ink">Title</label>
               <Input
                 required
                 value={editTitle}
@@ -257,7 +257,7 @@ export function BusinessPostsPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#111111]">Caption</label>
+              <label className="mb-1 block text-xs font-medium text-ink">Caption</label>
               <Textarea
                 required
                 value={editCaption}
@@ -266,7 +266,7 @@ export function BusinessPostsPage() {
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#111111]">
+                <label className="mb-1 block text-xs font-medium text-ink">
                   Button Label (Optional)
                 </label>
                 <Input
@@ -276,7 +276,7 @@ export function BusinessPostsPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#111111]">
+                <label className="mb-1 block text-xs font-medium text-ink">
                   Button URL (Optional)
                 </label>
                 <Input

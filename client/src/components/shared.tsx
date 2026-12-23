@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { fetchLocationTree } from '@/store/slices/locationsSlice';
 
 export function BrandMark({
-  color = '#F2541B',
+  color = 'var(--color-brand)',
   size = 22,
 }: {
   color?: string;
@@ -158,7 +158,7 @@ export function VerificationProgressTracker({
           : `Credited & Active, Expected ${fmtExpected(24)}`,
         sublabel:
           status === 'simulated_paid'
-            ? 'Sandbox mode — no real bank transfer occurred.'
+            ? 'Sandbox mode â€” no real bank transfer occurred.'
             : null,
       },
     ]
@@ -177,17 +177,17 @@ export function VerificationProgressTracker({
         sublabel:
           isRejected && activeRow === 1
             ? rejectionReason
-              ? `${rejectionReason} — funds returned to available balance.`
+              ? `${rejectionReason} â€” funds returned to available balance.`
               : 'Reserved funds returned to available balance.'
             : null,
       },
       {
         label:
           status === 'approved' || status === 'processing'
-            ? 'Bank Transfer In Progress (24–48 hrs)'
+            ? 'Bank Transfer In Progress (24â€“48 hrs)'
             : isComplete
               ? 'Bank Transfer Completed'
-              : 'Bank Transfer (24–48 hrs)',
+              : 'Bank Transfer (24â€“48 hrs)',
         sublabel: reference && isComplete ? `Ref: ${reference}` : null,
       },
       {
@@ -198,30 +198,30 @@ export function VerificationProgressTracker({
           : `Paid, Expected ${fmtExpected(48)}`,
         sublabel:
           status === 'simulated_paid'
-            ? 'Sandbox test payout — no real bank debit occurred.'
+            ? 'Sandbox test payout â€” no real bank debit occurred.'
             : null,
       },
     ];
 
   // Cohesive Montra theme palette: orange during active verification, emerald once settled, rose if rejected
-  const accentBg = isRejected ? 'bg-[#B91C1C]' : isComplete ? 'bg-[#0D7A52]' : 'bg-[#F2541B]';
-  const accentLine = isRejected ? 'bg-[#B91C1C]' : isComplete ? 'bg-[#0D7A52]' : 'bg-[#F2541B]';
+  const accentBg = isRejected ? 'bg-danger' : isComplete ? 'bg-success' : 'bg-brand-deep';
+  const accentLine = isRejected ? 'bg-danger' : isComplete ? 'bg-success' : 'bg-brand-deep';
   const accentHalo = isRejected
-    ? 'bg-[#B91C1C]/20'
+    ? 'bg-danger/20'
     : isComplete
-      ? 'bg-[#0D7A52]/20'
-      : 'bg-[#F2541B]/20';
+      ? 'bg-success/20'
+      : 'bg-brand-deep/20';
   const activeRowBg = isRejected
-    ? 'bg-rose-50/90'
+    ? 'bg-danger-soft/90'
     : isComplete
-      ? 'bg-[#ECFDF5]'
-      : 'bg-[#FFF3ED]';
+      ? 'bg-success-soft'
+      : 'bg-brand-soft';
 
   const showTransitionDotAfterActive = !isComplete && !isRejected && activeRow < steps.length - 1;
 
   return (
     <div
-      className={`min-w-0 rounded-2xl border border-[#E8E8EC] bg-white ${compact ? 'px-3 py-3' : 'px-4 py-4 sm:px-5'
+      className={`min-w-0 rounded-2xl border border-rule bg-sheet ${compact ? 'px-3 py-3' : 'px-4 py-4 sm:px-5'
         }`}
     >
       <ol
@@ -240,16 +240,16 @@ export function VerificationProgressTracker({
             idx === 0
               ? null
               : isAfterTransitionDot
-                ? 'bg-[#E8E8EC]'
+                ? 'bg-rule'
                 : isComplete || (idx <= activeRow && !isRejected)
                   ? accentLine
-                  : 'bg-[#E8E8EC]';
+                  : 'bg-rule';
 
           const bottomRailColor = isLast
             ? null
             : isComplete || (idx <= activeRow && !isRejected)
               ? accentLine
-              : 'bg-[#E8E8EC]';
+              : 'bg-rule';
 
           return (
             <li
@@ -261,7 +261,7 @@ export function VerificationProgressTracker({
                 className={`relative flex items-stretch gap-3.5 rounded-xl px-2.5 ${isHighlighted ? activeRowBg : ''
                   }`}
               >
-                {/* Left vertical rail column (stretches to exact row height — zero gaps on mobile wrap) */}
+                {/* Left vertical rail column (stretches to exact row height â€” zero gaps on mobile wrap) */}
                 <div className="relative flex w-6 shrink-0 flex-col items-center">
                   {/* Top connector from row top edge down to circle */}
                   <span
@@ -271,11 +271,11 @@ export function VerificationProgressTracker({
 
                   {/* Step node circle */}
                   <span
-                    className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full shadow-[0_1px_2px_rgba(17,17,17,0.08)] ${isFailNode
-                      ? 'bg-[#B91C1C] text-white'
+                    className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full shadow-none ${isFailNode
+                      ? 'bg-danger text-accent-ink'
                       : isDone
-                        ? `${accentBg} text-white`
-                        : 'border-2 border-[#D4D4D8] bg-white'
+                        ? `${accentBg} text-accent-ink`
+                        : 'border-2 border-rule-strong bg-sheet'
                       }`}
                   >
                     {isFailNode ? (
@@ -301,12 +301,12 @@ export function VerificationProgressTracker({
                 >
                   <p
                     className={`text-[13px] leading-snug sm:text-sm ${isFailNode
-                      ? 'font-semibold text-[#B91C1C]'
+                      ? 'font-semibold text-danger'
                       : isDone
                         ? isHighlighted
-                          ? 'font-semibold text-[#111111]'
-                          : 'font-medium text-[#111111]'
-                        : 'font-normal text-[#71717A]'
+                          ? 'font-semibold text-ink'
+                          : 'font-medium text-ink'
+                        : 'font-normal text-muted'
                       }`}
                   >
                     {step.label}
@@ -314,10 +314,10 @@ export function VerificationProgressTracker({
                   {step.sublabel && (
                     <p
                       className={`mt-0.5 break-words text-[11px] leading-snug ${isFailNode
-                        ? 'text-rose-800'
+                        ? 'text-danger'
                         : step.sublabel.startsWith('Ref')
-                          ? 'font-mono text-[#6B7280]'
-                          : 'text-[#6B7280]'
+                          ? 'text-muted'
+                          : 'text-muted'
                         }`}
                     >
                       {step.sublabel}
@@ -341,7 +341,7 @@ export function VerificationProgressTracker({
                         >
                           <span className={`h-2 w-2 rounded-full ${accentBg}`} />
                         </span>
-                        <span className="w-[2.5px] flex-1 bg-[#E8E8EC]" />
+                        <span className="w-[2.5px] flex-1 bg-rule" />
                       </>
                     ) : (
                       <span
@@ -372,12 +372,12 @@ export function EmptyState({
   onAction?: () => void;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white/70 px-6 py-12 text-center">
-      <div className="mb-3 rounded-full bg-stone-100 p-3 text-stone-600">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-rule bg-sheet/70 px-6 py-12 text-center">
+      <div className="mb-3 rounded-full bg-paper-2 p-3 text-muted">
         <Inbox className="h-6 w-6" />
       </div>
-      <h3 className="font-display text-base font-semibold text-stone-900">{title}</h3>
-      <p className="mt-1 max-w-md text-sm text-stone-600">{description}</p>
+      <h3 className="font-display text-base font-semibold text-ink">{title}</h3>
+      <p className="mt-1 max-w-md text-sm text-muted">{description}</p>
       {actionLabel && onAction && (
         <Button className="mt-4" size="sm" onClick={onAction}>
           {actionLabel}
@@ -389,9 +389,9 @@ export function EmptyState({
 
 export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <div className="flex items-center gap-2">
-        <AlertTriangle className="h-4 w-4 shrink-0 text-rose-700" />
+        <AlertTriangle className="h-4 w-4 shrink-0 text-danger" />
         <span>{message}</span>
       </div>
       {onRetry && (
@@ -407,10 +407,10 @@ export function SkeletonGrid({ count = 3 }: { count?: number }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="animate-pulse rounded-2xl border border-stone-200 bg-white p-5">
-          <div className="h-40 rounded-xl bg-stone-200/70" />
-          <div className="mt-4 h-4 w-2/3 rounded bg-stone-200" />
-          <div className="mt-2 h-3 w-1/2 rounded bg-stone-100" />
+        <div key={i} className="animate-pulse rounded-2xl border border-rule bg-sheet p-5">
+          <div className="h-40 rounded-xl bg-paper-3/70" />
+          <div className="mt-4 h-4 w-2/3 rounded bg-paper-3" />
+          <div className="mt-2 h-3 w-1/2 rounded bg-paper-2" />
         </div>
       ))}
     </div>
@@ -455,7 +455,7 @@ export function LocationSelector({
   return (
     <div className={`grid gap-2.5 ${compact ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 md:grid-cols-3'}`}>
       <div>
-        <label className="mb-1 block text-xs font-medium text-stone-700">State</label>
+        <label className="mb-1 block text-xs font-medium text-ink">State</label>
         <Select
           aria-label="State"
           value={stateId}
@@ -471,7 +471,7 @@ export function LocationSelector({
       </div>
 
       <div>
-        <label className="mb-1 block text-xs font-medium text-stone-700">District</label>
+        <label className="mb-1 block text-xs font-medium text-ink">District</label>
         <Select
           aria-label="District"
           value={districtId}
@@ -494,7 +494,7 @@ export function LocationSelector({
       </div>
 
       <div>
-        <label className="mb-1 block text-xs font-medium text-stone-700">City</label>
+        <label className="mb-1 block text-xs font-medium text-ink">City</label>
         <Select
           aria-label="City"
           value={cityId}

@@ -36,7 +36,7 @@ function ProtectedRoute({
 
   if (!initialized) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center text-sm text-stone-500">
+      <div className="flex min-h-[40vh] items-center justify-center text-sm text-muted">
         Restoring session...
       </div>
     );
