@@ -28,9 +28,9 @@ export function ReferralsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-stone-950">My Shares &amp; Referrals</h1>
-          <p className="text-sm text-stone-600">
-            Single-level attribution: you earn only from direct verified engagement on your own share links.
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111111]">My Shares &amp; Referrals</h1>
+          <p className="mt-0.5 text-sm text-[#4B5563]">
+            Earn rewards from verified likes and views on posts you share.
           </p>
         </div>
         <Button size="sm" asChild>
@@ -42,7 +42,7 @@ export function ReferralsPage() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-stone-500">
+              <div className="flex items-center justify-between text-xs text-[#6B7280]">
                 <span>Share Links</span>
                 <Share2 className="h-4 w-4 text-[#F2541B]" />
               </div>
@@ -51,7 +51,7 @@ export function ReferralsPage() {
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-stone-500">
+              <div className="flex items-center justify-between text-xs text-[#6B7280]">
                 <span>Referral Clicks</span>
                 <MousePointerClick className="h-4 w-4 text-[#0F766E]" />
               </div>
@@ -60,7 +60,7 @@ export function ReferralsPage() {
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-stone-500">
+              <div className="flex items-center justify-between text-xs text-[#6B7280]">
                 <span>Attributed Users</span>
                 <Users className="h-4 w-4 text-[#0F766E]" />
               </div>
@@ -71,7 +71,7 @@ export function ReferralsPage() {
           </Card>
           <Card>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between text-xs text-stone-500">
+              <div className="flex items-center justify-between text-xs text-[#6B7280]">
                 <span>Likes / Comments / Views</span>
                 <ThumbsUp className="h-4 w-4 text-[#F2541B]" />
               </div>
@@ -138,11 +138,11 @@ export function ReferralsPage() {
                       </Link>
                       <StatusBadge status={link.status} />
                     </div>
-                    <p className="font-mono text-xs text-stone-500">
-                      Share: {link.code} {link.referralCode ? `• Ref: ${link.referralCode}` : ''} • Expires{' '}
+                    <p className="font-mono text-xs text-[#6B7280]">
+                      Share: {link.code} {link.referralCode ? `â€¢ Ref: ${link.referralCode}` : ''} â€¢ Expires{' '}
                       {formatDate(link.expiresAt)}
                     </p>
-                    <div className="flex flex-wrap gap-4 pt-1 text-xs text-stone-600 tabular-nums">
+                    <div className="flex flex-wrap gap-4 pt-1 text-xs text-[#4B5563] tabular-nums">
                       <span>{link.clicksCount} clicks</span>
                       <span>{link.uniqueVisitorsCount} unique visitors</span>
                       <span>{link.validAttributedLikes} valid likes</span>

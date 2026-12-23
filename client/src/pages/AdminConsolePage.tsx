@@ -1,12 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Activity,
   AlertTriangle,
   Building2,
-  Check,
   CheckCircle2,
-  ChevronDown,
   Coins,
   CreditCard,
   Megaphone,
@@ -77,8 +75,6 @@ export function AdminConsolePage() {
   const initialTab = (searchParams.get('tab') as AdminTab) || 'overview';
   const validTabs: AdminTab[] = ['overview', 'subscriptions', 'posts', 'campaigns', 'finance', 'users_biz', 'catalog', 'governance'];
   const [tab, setTab] = useState<AdminTab>(validTabs.includes(initialTab) ? initialTab : 'overview');
-  const [navMenuOpen, setNavMenuOpen] = useState(false);
-  const navMenuRef = useRef<HTMLDivElement | null>(null);
   const [newOccasionName, setNewOccasionName] = useState('');
   const [newOccasionCategory, setNewOccasionCategory] = useState<'festival' | 'national' | 'seasonal' | 'business_milestone' | 'custom'>('festival');
 
@@ -144,24 +140,6 @@ export function AdminConsolePage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
-
-  useEffect(() => {
-    if (!navMenuOpen) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (navMenuRef.current && !navMenuRef.current.contains(e.target as Node)) {
-        setNavMenuOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setNavMenuOpen(false);
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [navMenuOpen]);
 
   useEffect(() => {
     if (settings) {
@@ -256,7 +234,6 @@ export function AdminConsolePage() {
   ];
 
   const activeTabItem = tabs.find((t) => t.id === tab) ?? tabs[0]!;
-  const ActiveTabIcon = activeTabItem.icon;
 
   const country = locations.find((l) => l.level === 'country') ?? null;
   const states = locations.filter((l) => l.level === 'state');
@@ -268,122 +245,29 @@ export function AdminConsolePage() {
   const selectTab = (next: AdminTab) => {
     setTab(next);
     setSearchParams({ tab: next });
-    setNavMenuOpen(false);
   };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-display text-2xl font-bold text-[#111111]">Super Admin Platform</h1>
-            <Badge variant="indigo">RBAC Enforced</Badge>
-          </div>
-          <p className="text-sm text-[#4B5563]">
+          <p className="text-xs font-medium text-[#6B7280]">Admin Console</p>
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111111]">
+            {activeTabItem.label}
+          </h1>
+          <p className="mt-0.5 text-sm text-[#4B5563]">
             {activeTabItem.description}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* BuildBetter-style Section Switcher Dropdown (Montra palette) */}
-          <div className="relative" ref={navMenuRef}>
-            <button
-              type="button"
-              aria-haspopup="menu"
-              aria-expanded={navMenuOpen}
-              aria-label="Select Admin Console section"
-              onClick={() => setNavMenuOpen((v) => !v)}
-              className={`inline-flex h-10 min-w-[220px] cursor-pointer items-center justify-between gap-2.5 rounded-xl border bg-white px-2.5 text-sm font-semibold text-[#111111] transition-all ${
-                navMenuOpen
-                  ? 'border-[#F2541B] ring-2 ring-[#F2541B]/20'
-                  : 'border-[#E5E7EB] shadow-[0_1px_3px_rgba(17,17,17,0.06)] hover:border-[#D1D5DB]'
-              }`}
-            >
-              <span className="flex items-center gap-2 truncate">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#18181B] text-white">
-                  <ActiveTabIcon className="h-3.5 w-3.5" />
-                </span>
-                <span className="truncate">{activeTabItem.label}</span>
-                {activeTabItem.badge && (
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#F2541B]" />
-                )}
-              </span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 shrink-0 text-[#6B7280] transition-transform duration-150 ${
-                  navMenuOpen ? 'rotate-180 text-[#F2541B]' : ''
-                }`}
-              />
-            </button>
-
-            {navMenuOpen && (
-              <div
-                role="menu"
-                aria-label="Admin Console sections"
-                className="absolute left-0 z-50 mt-2 w-[272px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-[#323238] bg-[#222226] p-1.5 text-white shadow-[0_20px_50px_-14px_rgba(0,0,0,0.55)] sm:left-auto sm:right-0"
-              >
-                {/* Account identity header matching reference */}
-                <div className="px-3 pb-2.5 pt-2">
-                  <p className="truncate text-xs font-semibold text-white">Super Admin</p>
-                  <p className="truncate text-[11px] text-[#A1A1AA]">
-                    {settings?.upiMerchantVpa || 'sid08022022@okaxis'}
-                  </p>
-                </div>
-
-                <div className="mx-1.5 mb-1.5 h-px bg-white/10" />
-
-                <div className="space-y-0.5">
-                  {tabs.map((t) => {
-                    const Icon = t.icon;
-                    const active = tab === t.id;
-                    return (
-                      <button
-                        key={t.id}
-                        type="button"
-                        role="menuitem"
-                        onClick={() => selectTab(t.id)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
-                          active
-                            ? 'bg-white/12 text-white'
-                            : 'text-[#E4E4E7] hover:bg-white/8 hover:text-white'
-                        }`}
-                      >
-                        <span className="flex min-w-0 items-center gap-2.5">
-                          <span
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${
-                              active
-                                ? 'bg-[#F2541B] text-white'
-                                : 'bg-[#111113] text-[#D4D4D8]'
-                            }`}
-                          >
-                            <Icon className="h-3.5 w-3.5" />
-                          </span>
-                          <span className="truncate text-[13px] font-medium">
-                            {t.label}
-                          </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-2">
-                          {t.badge && (
-                            <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#F2541B] px-1 text-[10px] font-bold text-white">
-                              {t.badge}
-                            </span>
-                          )}
-                          {active && <Check className="h-3.5 w-3.5 text-white" />}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <Button size="sm" variant="outline" className="h-10" onClick={refresh}>
+          <Button size="sm" variant="outline" className="h-9" onClick={refresh}>
             Refresh Data
           </Button>
         </div>
       </div>
 
-      {/* OVERVIEW — Focused Revenue, Wallet, Verifications, Pie Chart & Withdrawals */}
+      {/* OVERVIEW â€” Focused Revenue, Wallet, Verifications, Pie Chart & Withdrawals */}
       {tab === 'overview' && analytics && (
         <div className="space-y-6">
           {/* Date Range Filter Bar */}
@@ -462,7 +346,7 @@ export function AdminConsolePage() {
                   {formatINR(analytics.summary.rangeRevenuePaise ?? 0)}
                 </p>
                 <p className="mt-1 text-[11px] text-[#6B7280]">
-                  Subs/Tokens {formatINR(analytics.summary.rangeSubTokenRevenuePaise ?? 0)} • Pending{' '}
+                  Subs/Tokens {formatINR(analytics.summary.rangeSubTokenRevenuePaise ?? 0)} â€¢ Pending{' '}
                   {formatINR(analytics.summary.rangePendingPaymentsPaise ?? 0)}
                 </p>
               </CardContent>
@@ -475,7 +359,7 @@ export function AdminConsolePage() {
                   {formatINR(analytics.summary.adminTreasuryAvailablePaise ?? 0)}
                 </p>
                 <p className="mt-1 truncate text-[11px] text-teal-800">
-                  {settings?.upiMerchantVpa || 'sid08022022@okaxis'} • Reserved{' '}
+                  {settings?.upiMerchantVpa || 'sid08022022@okaxis'} â€¢ Reserved{' '}
                   {formatINR(analytics.summary.adminTreasuryReservedPaise ?? 0)}
                 </p>
               </CardContent>
@@ -488,7 +372,7 @@ export function AdminConsolePage() {
                   {analytics.summary.rangeNewUsers ?? analytics.summary.totalUsers}
                 </p>
                 <p className="mt-1 text-[11px] text-[#6B7280]">
-                  Total {analytics.summary.totalUsers} users • {analytics.summary.registeredBusinesses} businesses
+                  Total {analytics.summary.totalUsers} users â€¢ {analytics.summary.registeredBusinesses} businesses
                 </p>
               </CardContent>
             </Card>
@@ -594,10 +478,10 @@ export function AdminConsolePage() {
                     >
                       <div className="space-y-0.5">
                         <p className="font-semibold text-[#111111]">
-                          {sub.businessName || sub.userName} • {sub.planName}
+                          {sub.businessName || sub.userName} â€¢ {sub.planName}
                         </p>
                         <p className="font-mono text-[11px] text-[#4B5563]">
-                          {formatINR(sub.pricePaise)} → {sub.tokensAllocated} tok • UTR: {sub.paymentReference ?? '—'}
+                          {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tok â€¢ UTR: {sub.paymentReference ?? 'â€”'}
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -646,10 +530,10 @@ export function AdminConsolePage() {
                   >
                     <div className="space-y-0.5">
                       <p className="font-semibold text-[#111111]">
-                        {pay.businessName || 'Business'} • {pay.purpose.replace(/_/g, ' ')}
+                        {pay.businessName || 'Business'} â€¢ {pay.purpose.replace(/_/g, ' ')}
                       </p>
                       <p className="font-mono text-[11px] text-[#4B5563]">
-                        {formatINR(pay.amountPaise)} • UTR: {pay.providerPaymentId ?? '—'}
+                        {formatINR(pay.amountPaise)} â€¢ UTR: {pay.providerPaymentId ?? 'â€”'}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -729,12 +613,12 @@ export function AdminConsolePage() {
                       <div className="space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-mono text-sm font-bold text-[#111111] tabular-nums">
-                            {w.userName} • {formatINR(w.amountPaise)}
+                            {w.userName} â€¢ {formatINR(w.amountPaise)}
                           </span>
                           <StatusBadge status={w.status} />
                         </div>
                         <p className="text-[#4B5563]">
-                          Payout: {w.payoutMaskedLabel} • Requested {formatDateTime(w.createdAt)}
+                          Payout: {w.payoutMaskedLabel} â€¢ Requested {formatDateTime(w.createdAt)}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -820,11 +704,11 @@ export function AdminConsolePage() {
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-xs text-stone-500">Verified Received Amount</p>
+                <p className="text-xs text-[#6B7280]">Verified Received Amount</p>
                 <p className="mt-1 font-mono text-2xl font-bold text-[#0F766E] tabular-nums">
                   {formatINR(analytics?.summary.adminUpiCollectedPaise ?? 0)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-stone-500">
+                <p className="mt-0.5 text-[11px] text-[#6B7280]">
                   {analytics?.summary.adminUpiPaidCount ?? 0} validated payment(s)
                 </p>
               </CardContent>
@@ -928,7 +812,7 @@ export function AdminConsolePage() {
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-semibold text-[#111111]">
-                              {pay.businessName || pay.invoiceNumber} •{' '}
+                              {pay.businessName || pay.invoiceNumber} â€¢{' '}
                               {pay.purpose === 'business_wallet_topup'
                                 ? 'Business Wallet Top-Up'
                                 : 'Campaign Funding'}
@@ -936,9 +820,9 @@ export function AdminConsolePage() {
                             <Badge variant="brand">UPI Pending</Badge>
                           </div>
                           <p className="font-mono text-[#4B5563] tabular-nums">
-                            {formatINR(pay.amountPaise)} • UTR:{' '}
+                            {formatINR(pay.amountPaise)} â€¢ UTR:{' '}
                             <span className="font-bold text-[#111111]">
-                              {pay.providerPaymentId ?? '—'}
+                              {pay.providerPaymentId ?? 'â€”'}
                             </span>
                           </p>
                         </div>
@@ -998,14 +882,14 @@ export function AdminConsolePage() {
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-semibold text-[#111111]">
-                              {sub.businessName || sub.userName || sub.accountType} • {sub.planName}
+                              {sub.businessName || sub.userName || sub.accountType} â€¢ {sub.planName}
                             </span>
                             <StatusBadge status={sub.status} />
                           </div>
                           <p className="font-mono text-[#4B5563] tabular-nums">
-                            {formatINR(sub.pricePaise)} → {sub.tokensAllocated} tokens • UTR:{' '}
+                            {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tokens â€¢ UTR:{' '}
                             <span className="font-bold text-[#111111]">
-                              {sub.paymentReference ?? '—'}
+                              {sub.paymentReference ?? 'â€”'}
                             </span>
                           </p>
                           {sub.userEmail && <p className="text-[#6B7280]">{sub.userEmail}</p>}
@@ -1103,8 +987,8 @@ export function AdminConsolePage() {
                         <StatusBadge status={sub.status} />
                       </div>
                       <p className="font-mono text-[#4B5563] tabular-nums">
-                        {formatINR(sub.pricePaise)} • {sub.tokensAllocated} tokens • UTR:{' '}
-                        {sub.paymentReference ?? '—'} • Expires {formatDateTime(sub.expiresAt)}
+                        {formatINR(sub.pricePaise)} â€¢ {sub.tokensAllocated} tokens â€¢ UTR:{' '}
+                        {sub.paymentReference ?? 'â€”'} â€¢ Expires {formatDateTime(sub.expiresAt)}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1219,11 +1103,11 @@ export function AdminConsolePage() {
                         <StatusBadge status={pay.status} />
                       </div>
                       <p className="mt-0.5 font-mono text-[11px] text-[#4B5563]">
-                        UTR/Ref: {pay.providerPaymentId ?? '—'} • To:{' '}
+                        UTR/Ref: {pay.providerPaymentId ?? 'â€”'} â€¢ To:{' '}
                         {typeof pay.metadata?.recipientUpiVpa === 'string'
                           ? pay.metadata.recipientUpiVpa
                           : settings?.upiMerchantVpa || 'sid08022022@okaxis'}{' '}
-                        • {formatDateTime(pay.createdAt)}
+                        â€¢ {formatDateTime(pay.createdAt)}
                       </p>
                     </div>
                     <span className="font-mono text-sm font-bold text-[#0F766E] tabular-nums">
@@ -1239,7 +1123,7 @@ export function AdminConsolePage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Subscription Plans &amp; Packages ({plans.length})</CardTitle>
-              <CardDescription>Create new token packages or toggle plan availability (₹1 = 1 Token).</CardDescription>
+              <CardDescription>Create new token packages or toggle plan availability (â‚¹1 = 1 Token).</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <form
@@ -1252,13 +1136,13 @@ export function AdminConsolePage() {
                     body: JSON.stringify({
                       code: planCode.toUpperCase(),
                       name: planName,
-                      description: planDesc || `${planName} token package (₹1 = 1 Token)`,
+                      description: planDesc || `${planName} token package (â‚¹1 = 1 Token)`,
                       pricePaise,
                       billingCycleDays: Number(planCycleDays) || 30,
                       monthlyTokens: Number(planTokens) || Math.floor(pricePaise / 100),
                       rolloverPolicy: planRollover,
                       features: [
-                        `${Number(planTokens) || Math.floor(pricePaise / 100)} AI Tokens (₹1 = 1 Token)`,
+                        `${Number(planTokens) || Math.floor(pricePaise / 100)} AI Tokens (â‚¹1 = 1 Token)`,
                         'Yogi UPI Scan & Pay validation',
                       ],
                       isEnterpriseCustom: false,
@@ -1289,7 +1173,7 @@ export function AdminConsolePage() {
                   required
                   type="number"
                   min={1}
-                  placeholder="Price ₹"
+                  placeholder="Price â‚¹"
                   value={planRupees}
                   onChange={(e) => {
                     setPlanRupees(e.target.value);
@@ -1343,7 +1227,7 @@ export function AdminConsolePage() {
                         <StatusBadge status={p.isActive ? 'active' : 'paused'} />
                       </div>
                       <p className="mt-0.5 text-[#4B5563]">
-                        {formatINR(p.pricePaise)} • {p.monthlyTokens} tokens • {p.billingCycleDays} days ({p.rolloverPolicy})
+                        {formatINR(p.pricePaise)} â€¢ {p.monthlyTokens} tokens â€¢ {p.billingCycleDays} days ({p.rolloverPolicy})
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1413,10 +1297,10 @@ export function AdminConsolePage() {
                         <Badge variant="neutral">{p.isPublished ? 'Published' : 'Unpublished'}</Badge>
                       </div>
                       <p className="text-xs text-gray-600">
-                        {p.authorHandle} {p.businessName ? `• ${p.businessName}` : ''} • {p.category}
+                        {p.authorHandle} {p.businessName ? `â€¢ ${p.businessName}` : ''} â€¢ {p.category}
                       </p>
                       <p className="font-mono text-[11px] text-gray-500 tabular-nums">
-                        {p.likesCount} likes • {p.commentsCount} comments • {p.qualifiedViewsCount} views •{' '}
+                        {p.likesCount} likes â€¢ {p.commentsCount} comments â€¢ {p.qualifiedViewsCount} views â€¢{' '}
                         {p.sharesCount} shares
                       </p>
                     </div>
@@ -1505,14 +1389,14 @@ export function AdminConsolePage() {
               <CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-base font-semibold text-stone-900">{c.title}</span>
+                    <span className="font-display text-base font-semibold text-[#111111]">{c.title}</span>
                     <StatusBadge status={c.status} />
                   </div>
-                  <p className="text-xs text-stone-600">
-                    {c.businessName} • Target: {c.targetLocationLabels.join(', ')}
+                  <p className="text-xs text-[#4B5563]">
+                    {c.businessName} â€¢ Target: {c.targetLocationLabels.join(', ')}
                   </p>
-                  <p className="font-mono text-xs text-stone-700 tabular-nums">
-                    Pool {formatINR(c.allocation.rewardPoolPaise)} • Spent {formatINR(c.spentRewardPaise)} •
+                  <p className="font-mono text-xs text-[#374151] tabular-nums">
+                    Pool {formatINR(c.allocation.rewardPoolPaise)} â€¢ Spent {formatINR(c.spentRewardPaise)} â€¢
                     Reserved {formatINR(c.reservedRewardPaise)}
                   </p>
                 </div>
@@ -1596,7 +1480,7 @@ export function AdminConsolePage() {
                   <Badge variant="warning">Manual UPI Mode ({settings?.upiMerchantVpa || 'sid08022022@okaxis'})</Badge>
                 </CardTitle>
                 <CardDescription>
-                  Personal @okaxis UPI IDs do not support auto-debit payout APIs. Verify incoming payments within 24 hrs and process valid withdrawals manually within 24–48 hrs.
+                  Personal @okaxis UPI IDs do not support auto-debit payout APIs. Verify incoming payments within 24 hrs and process valid withdrawals manually within 24â€“48 hrs.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -1643,14 +1527,14 @@ export function AdminConsolePage() {
                 <EmptyState title="No rewards" description="Reward milestones will appear here." />
               ) : (
                 rewards.map((r) => (
-                  <div key={r.id} className="rounded-xl border border-stone-200 p-3 text-xs">
+                  <div key={r.id} className="rounded-xl border border-[#E8E8EC] p-3 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-stone-900">
-                        {r.userName} • {formatINR(r.amountPaise)}
+                      <span className="font-semibold text-[#111111]">
+                        {r.userName} â€¢ {formatINR(r.amountPaise)}
                       </span>
                       <StatusBadge status={r.status} />
                     </div>
-                    <p className="mt-1 text-stone-600">{r.campaignTitle} ({r.metricType})</p>
+                    <p className="mt-1 text-[#4B5563]">{r.campaignTitle} ({r.metricType})</p>
                     {r.status === 'pending_review' && (
                       <div className="mt-2 flex gap-2">
                         <Button
@@ -1707,14 +1591,14 @@ export function AdminConsolePage() {
                 <EmptyState title="No withdrawal requests" description="User payout requests appear here." />
               ) : (
                 withdrawals.map((w) => (
-                  <div key={w.id} className="rounded-xl border border-stone-200 p-3 text-xs">
+                  <div key={w.id} className="rounded-xl border border-[#E8E8EC] p-3 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-sm font-bold text-stone-900 tabular-nums">
-                        {w.userName} • {formatINR(w.amountPaise)}
+                      <span className="font-mono text-sm font-bold text-[#111111] tabular-nums">
+                        {w.userName} â€¢ {formatINR(w.amountPaise)}
                       </span>
                       <StatusBadge status={w.status} />
                     </div>
-                    <p className="mt-1 text-stone-600">{w.payoutMaskedLabel}</p>
+                    <p className="mt-1 text-[#4B5563]">{w.payoutMaskedLabel}</p>
                     {(w.status === 'requested' || w.status === 'approved') && (
                       <div className="mt-2 flex flex-wrap gap-2">
                         <Button
@@ -1763,7 +1647,7 @@ export function AdminConsolePage() {
             <CardHeader>
               <CardTitle>Subscription Payment Approvals</CardTitle>
               <CardDescription>
-                Validate and approve pending UPI UTR or package subscriptions before crediting AI tokens (₹1 = 1 Token).
+                Validate and approve pending UPI UTR or package subscriptions before crediting AI tokens (â‚¹1 = 1 Token).
               </CardDescription>
             </CardHeader>
             <CardContent className="max-h-96 space-y-2.5 overflow-y-auto">
@@ -1781,15 +1665,15 @@ export function AdminConsolePage() {
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold text-[#111111]">
-                          {sub.businessName || sub.userName || sub.accountType} • {sub.planName}
+                          {sub.businessName || sub.userName || sub.accountType} â€¢ {sub.planName}
                         </span>
                         <Badge variant="neutral">{sub.accountType}</Badge>
                         <StatusBadge status={sub.paymentValidationStatus || sub.status} />
                       </div>
                       <p className="font-mono text-[#4B5563] tabular-nums">
-                        {formatINR(sub.pricePaise)} → {sub.tokensAllocated} tokens
-                        {sub.paymentMethod ? ` • ${sub.paymentMethod.toUpperCase()}` : ''}
-                        {sub.paymentReference ? ` • Ref: ${sub.paymentReference}` : ''}
+                        {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tokens
+                        {sub.paymentMethod ? ` â€¢ ${sub.paymentMethod.toUpperCase()}` : ''}
+                        {sub.paymentReference ? ` â€¢ Ref: ${sub.paymentReference}` : ''}
                       </p>
                       {sub.userEmail && <p className="text-[#6B7280]">{sub.userEmail}</p>}
                     </div>
@@ -1851,9 +1735,9 @@ export function AdminConsolePage() {
             </CardHeader>
             <CardContent className="max-h-72 space-y-2 overflow-y-auto">
               {payments.map((p) => (
-                <div key={p.id} className="flex items-center justify-between rounded-xl border border-stone-200 p-2.5 text-xs">
+                <div key={p.id} className="flex items-center justify-between rounded-xl border border-[#E8E8EC] p-2.5 text-xs">
                   <div>
-                    <span className="font-mono font-semibold">{p.invoiceNumber}</span> • {p.businessName} •{' '}
+                    <span className="font-mono font-semibold">{p.invoiceNumber}</span> â€¢ {p.businessName} â€¢{' '}
                     <span className="capitalize">{p.purpose.replace('_', ' ')}</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -1880,14 +1764,14 @@ export function AdminConsolePage() {
             </CardHeader>
             <CardContent className="max-h-96 space-y-2.5 overflow-y-auto">
               {users.map((u) => (
-                <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 p-3 text-xs">
+                <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] p-3 text-xs">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-stone-900">{u.name}</span>
+                      <span className="font-semibold text-[#111111]">{u.name}</span>
                       <Badge variant="neutral">{u.role}</Badge>
                       <StatusBadge status={u.status} />
                     </div>
-                    <p className="text-stone-500">{u.email} • {u.phone}</p>
+                    <p className="text-[#6B7280]">{u.email} â€¢ {u.phone}</p>
                   </div>
                   {u.role !== 'admin' && (
                     <Button
@@ -1923,11 +1807,11 @@ export function AdminConsolePage() {
             </CardHeader>
             <CardContent className="max-h-96 space-y-2.5 overflow-y-auto">
               {businesses.map((b) => (
-                <div key={b.id} className="space-y-2 rounded-xl border border-stone-200 p-3 text-xs">
+                <div key={b.id} className="space-y-2 rounded-xl border border-[#E8E8EC] p-3 text-xs">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="font-semibold text-stone-900">{b.name}</span>
-                      <p className="text-stone-500">{b.categoryName} • {b.tokenBalance} tokens</p>
+                      <span className="font-semibold text-[#111111]">{b.name}</span>
+                      <p className="text-[#6B7280]">{b.categoryName} â€¢ {b.tokenBalance} tokens</p>
                     </div>
                     <StatusBadge status={b.verificationStatus} />
                   </div>
@@ -2119,7 +2003,7 @@ export function AdminConsolePage() {
                       {districts.map((d) => (
                         <tr key={d.id}>
                           <td className="px-3 py-2 font-medium text-[#111111]">{d.name}</td>
-                          <td className="px-3 py-2 text-[#6B7280]">{d.parentId ? locById.get(d.parentId)?.name ?? '—' : '—'}</td>
+                          <td className="px-3 py-2 text-[#6B7280]">{d.parentId ? locById.get(d.parentId)?.name ?? 'â€”' : 'â€”'}</td>
                           <td className="px-3 py-2"><StatusBadge status={d.isActive ? 'active' : 'paused'} /></td>
                           <td className="px-3 py-2 text-right">
                             <div className="inline-flex items-center gap-1">
@@ -2214,7 +2098,7 @@ export function AdminConsolePage() {
                       {talukas.map((t) => (
                         <tr key={t.id}>
                           <td className="px-3 py-2 font-medium text-[#111111]">{t.name}</td>
-                          <td className="px-3 py-2 text-[#6B7280]">{t.parentId ? locById.get(t.parentId)?.name ?? '—' : '—'}</td>
+                          <td className="px-3 py-2 text-[#6B7280]">{t.parentId ? locById.get(t.parentId)?.name ?? 'â€”' : 'â€”'}</td>
                           <td className="px-3 py-2"><StatusBadge status={t.isActive ? 'active' : 'paused'} /></td>
                           <td className="px-3 py-2 text-right">
                             <div className="inline-flex items-center gap-1">
@@ -2322,7 +2206,7 @@ export function AdminConsolePage() {
                           <tr key={c.id}>
                             <td className="px-3 py-2 font-medium text-[#111111]">{c.name}</td>
                             <td className="px-3 py-2 text-[#6B7280]">
-                              {parent ? `${parent.name} (${parent.level})` : '—'}
+                              {parent ? `${parent.name} (${parent.level})` : 'â€”'}
                             </td>
                             <td className="px-3 py-2"><StatusBadge status={c.isActive ? 'active' : 'paused'} /></td>
                             <td className="px-3 py-2 text-right">
@@ -2373,7 +2257,7 @@ export function AdminConsolePage() {
               <CardHeader>
                 <CardTitle>Occasions &amp; Templates</CardTitle>
                 <CardDescription>
-                  {occasions.length} configurable occasions • {templates.length} templates
+                  {occasions.length} configurable occasions â€¢ {templates.length} templates
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -2416,7 +2300,7 @@ export function AdminConsolePage() {
 
                 <div className="max-h-56 space-y-1.5 overflow-y-auto text-xs">
                   {occasions.map((o) => (
-                    <div key={o.id} className="flex items-center justify-between rounded-lg border border-stone-200 px-3 py-2">
+                    <div key={o.id} className="flex items-center justify-between rounded-lg border border-[#E8E8EC] px-3 py-2">
                       <span>{o.name}</span>
                       <StatusBadge status={o.isActive ? 'active' : 'paused'} />
                     </div>
@@ -2429,18 +2313,18 @@ export function AdminConsolePage() {
               <CardHeader>
                 <CardTitle>Subscription Plans ({plans.filter((p) => !p.isEnterpriseCustom).length})</CardTitle>
                 <CardDescription>
-                  {tokenLedger.length} token ledger rows • Manage plans in the Subscriptions tab
+                  {tokenLedger.length} token ledger rows â€¢ Manage plans in the Subscriptions tab
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 {plans.filter((p) => !p.isEnterpriseCustom).map((p) => (
-                  <div key={p.id} className="flex items-center justify-between rounded-lg border border-stone-200 px-3 py-2">
+                  <div key={p.id} className="flex items-center justify-between rounded-lg border border-[#E8E8EC] px-3 py-2">
                     <div>
                       <span className="font-semibold">{p.name}</span>{' '}
                       <StatusBadge status={p.isActive ? 'active' : 'paused'} />
                     </div>
                     <span className="font-mono">
-                      {formatINR(p.pricePaise)} • {p.monthlyTokens} tokens
+                      {formatINR(p.pricePaise)} â€¢ {p.monthlyTokens} tokens
                     </span>
                   </div>
                 ))}
@@ -2487,26 +2371,26 @@ export function AdminConsolePage() {
                 >
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-stone-700">
-                        Min Withdrawal (₹)
+                      <label className="mb-1 block text-xs font-medium text-[#374151]">
+                        Min Withdrawal (â‚¹)
                       </label>
                       <Input value={minWithdrawRupees} onChange={(e) => setMinWithdrawRupees(e.target.value)} type="number" />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-stone-700">
+                      <label className="mb-1 block text-xs font-medium text-[#374151]">
                         Attribution Window (Days)
                       </label>
                       <Input value={attributionDays} onChange={(e) => setAttributionDays(e.target.value)} type="number" />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-stone-700">
-                        Like Reward (₹ / 100 likes)
+                      <label className="mb-1 block text-xs font-medium text-[#374151]">
+                        Like Reward (â‚¹ / 100 likes)
                       </label>
                       <Input value={likeRateRupees} onChange={(e) => setLikeRateRupees(e.target.value)} type="number" />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-stone-700">
-                        View Reward (₹ / 1,000 views)
+                      <label className="mb-1 block text-xs font-medium text-[#374151]">
+                        View Reward (â‚¹ / 1,000 views)
                       </label>
                       <Input value={viewRateRupees} onChange={(e) => setViewRateRupees(e.target.value)} type="number" />
                     </div>
@@ -2517,7 +2401,7 @@ export function AdminConsolePage() {
                 </form>
 
                 <form
-                  className="mt-5 space-y-2 border-t border-stone-200 pt-4"
+                  className="mt-5 space-y-2 border-t border-[#E8E8EC] pt-4"
                   onSubmit={async (e) => {
                     e.preventDefault();
                     await apiRequest('/api/admin/announcements', {
@@ -2530,7 +2414,7 @@ export function AdminConsolePage() {
                     refresh();
                   }}
                 >
-                  <p className="text-xs font-semibold text-stone-800">Broadcast Platform Announcement</p>
+                  <p className="text-xs font-semibold text-[#374151]">Broadcast Platform Announcement</p>
                   <Input
                     placeholder="Announcement title"
                     value={announcementTitle}
@@ -2559,12 +2443,12 @@ export function AdminConsolePage() {
               </CardHeader>
               <CardContent className="max-h-96 space-y-3 overflow-y-auto text-xs">
                 {reports.map((rep) => (
-                  <div key={rep.id} className="rounded-xl border border-stone-200 p-3">
+                  <div key={rep.id} className="rounded-xl border border-[#E8E8EC] p-3">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold capitalize">{rep.reason} report ({rep.targetType})</span>
                       <StatusBadge status={rep.status} />
                     </div>
-                    <p className="mt-1 text-stone-700">{rep.details}</p>
+                    <p className="mt-1 text-[#374151]">{rep.details}</p>
                     {rep.status === 'open' && (
                       <div className="mt-2 flex gap-2">
                         <Button
@@ -2606,14 +2490,14 @@ export function AdminConsolePage() {
                 {fraudSignals.map((sig) => (
                   <div key={sig.id} className="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-stone-900">{sig.campaignTitle}</span>
+                      <span className="font-semibold text-[#111111]">{sig.campaignTitle}</span>
                       <StatusBadge status={sig.validationStatus} />
                     </div>
-                    <p className="mt-1 text-stone-600">{sig.validationReason}</p>
+                    <p className="mt-1 text-[#4B5563]">{sig.validationReason}</p>
                   </div>
                 ))}
                 {reports.length === 0 && fraudSignals.length === 0 && (
-                  <p className="text-stone-500">No open reports or suspicious engagement flags.</p>
+                  <p className="text-[#6B7280]">No open reports or suspicious engagement flags.</p>
                 )}
               </CardContent>
             </Card>
@@ -2628,19 +2512,19 @@ export function AdminConsolePage() {
             </CardHeader>
             <CardContent className="max-h-72 space-y-2 overflow-y-auto text-xs">
               {auditLogs.map((log) => (
-                <div key={log.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-stone-200 p-2.5">
+                <div key={log.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] p-2.5">
                   <div>
                     <span className="font-mono font-semibold text-[#F2541B]">{log.action}</span>{' '}
-                    <span className="text-stone-600">
+                    <span className="text-[#4B5563]">
                       on {log.targetType} ({log.targetId}) by {log.actorEmail}
                     </span>
-                    <p className="text-stone-700">{log.reason}</p>
+                    <p className="text-[#374151]">{log.reason}</p>
                   </div>
-                  <span className="text-[11px] text-stone-400">{formatDateTime(log.createdAt)}</span>
+                  <span className="text-[11px] text-[#6B7280]">{formatDateTime(log.createdAt)}</span>
                 </div>
               ))}
               {auditLogs.length === 0 && (
-                <p className="text-stone-500">Admin audit events will appear here whenever administrative actions run.</p>
+                <p className="text-[#6B7280]">Admin audit events will appear here whenever administrative actions run.</p>
               )}
             </CardContent>
           </Card>
@@ -2685,7 +2569,7 @@ export function AdminConsolePage() {
               <Input required placeholder="Plan name" value={editPlanName} onChange={(e) => setEditPlanName(e.target.value)} />
               <Input required placeholder="Description" value={editPlanDesc} onChange={(e) => setEditPlanDesc(e.target.value)} />
               <div className="grid grid-cols-2 gap-2.5">
-                <Input required type="number" min={1} placeholder="Price ₹" value={editPlanRupees} onChange={(e) => setEditPlanRupees(e.target.value)} />
+                <Input required type="number" min={1} placeholder="Price â‚¹" value={editPlanRupees} onChange={(e) => setEditPlanRupees(e.target.value)} />
                 <Input required type="number" min={1} placeholder="Tokens" value={editPlanTokens} onChange={(e) => setEditPlanTokens(e.target.value)} />
                 <Input required type="number" min={1} max={366} placeholder="Cycle Days" value={editPlanDays} onChange={(e) => setEditPlanDays(e.target.value)} />
                 <Select value={editPlanRollover} onChange={(e) => setEditPlanRollover(e.target.value as 'expire' | 'rollover')}>

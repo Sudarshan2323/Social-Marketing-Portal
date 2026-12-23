@@ -439,15 +439,18 @@ export function LocationSelector({
     }
   }, [dispatch, loaded]);
 
+  const allDistricts = tree?.districts ?? [];
+  const allCities = tree?.cities ?? [];
+
   const districts = stateId
-    ? tree.districts.filter((d) => d.parentId === stateId || d.stateId === stateId)
-    : tree.districts;
+    ? allDistricts.filter((d) => d.parentId === stateId || d.stateId === stateId)
+    : allDistricts;
 
   const cities = districtId
-    ? tree.cities.filter((c) => c.parentId === districtId || c.districtId === districtId)
+    ? allCities.filter((c) => c.parentId === districtId || c.districtId === districtId)
     : stateId
-      ? tree.cities.filter((c) => c.stateId === stateId)
-      : tree.cities;
+      ? allCities.filter((c) => c.stateId === stateId)
+      : allCities;
 
   return (
     <div className={`grid gap-2.5 ${compact ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 md:grid-cols-3'}`}>
@@ -459,7 +462,7 @@ export function LocationSelector({
           onChange={(e) => onChange({ stateId: e.target.value, districtId: '', cityId: '' })}
         >
           <option value="">All India / Any State</option>
-          {tree.states.map((st) => (
+          {(tree?.states ?? []).map((st) => (
             <option key={st.id} value={st.id}>
               {st.name}
             </option>

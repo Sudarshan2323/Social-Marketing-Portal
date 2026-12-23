@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, LocateFixed, Upload } from 'lucide-react';
 import { toast } from 'sonner';
@@ -137,7 +137,7 @@ export function BusinessOnboardingPage() {
               ? 'Upgrade to Business Account'
               : 'Business Profile & Brand Assets'}
           </h1>
-          <p className="text-sm text-stone-600">
+          <p className="text-sm text-[#4B5563]">
             {user?.role === 'public'
               ? 'Keep your same login, existing referral links, wallet balance, and earnings while unlocking business publishing.'
               : 'Configure your storefront details, service location, and reusable logos/product imagery.'}
@@ -189,11 +189,11 @@ export function BusinessOnboardingPage() {
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Business Name</label>
+                  <label className="mb-1 block text-xs font-medium text-[#374151]">Business Name</label>
                   <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder="e.g. Kesar Heritage Mithai" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Category</label>
+                  <label className="mb-1 block text-xs font-medium text-[#374151]">Category</label>
                   <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} required>
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -205,39 +205,39 @@ export function BusinessOnboardingPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-stone-700">Description</label>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">Description</label>
                 <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Describe what your business offers..." />
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Contact Email</label>
+                  <label className="mb-1 block text-xs font-medium text-[#374151]">Contact Email</label>
                   <Input type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} required />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Contact Phone</label>
+                  <label className="mb-1 block text-xs font-medium text-[#374151]">Contact Phone</label>
                   <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} required pattern="[6-9][0-9]{9}" />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Website URL</label>
+                  <label className="mb-1 block text-xs font-medium text-[#374151]">Website URL</label>
                   <Input value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://yourstore.in" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Address</label>
+                  <label className="mb-1 block text-xs font-medium text-[#374151]">Address</label>
                   <Input value={addressLine} onChange={(e) => setAddressLine(e.target.value)} required placeholder="Shop / Street / Pincode" />
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+              <div className="space-y-3 rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold text-stone-700">Shop GPS Pin (For Nearby Feed)</p>
-                    <p className="text-[11px] text-stone-500">
+                    <p className="text-xs font-semibold text-[#374151]">Shop GPS Pin (For Nearby Feed)</p>
+                    <p className="text-[11px] text-[#6B7280]">
                       {geoPin
-                        ? `Pinned: ${geoPin.lat.toFixed(4)}° N, ${geoPin.lng.toFixed(4)}° E`
+                        ? `Pinned: ${geoPin.lat.toFixed(4)}Â° N, ${geoPin.lng.toFixed(4)}Â° E`
                         : 'Capture your shop coordinates so nearby users see your posts first.'}
                     </p>
                   </div>
@@ -284,7 +284,7 @@ export function BusinessOnboardingPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {!profile ? (
-              <p className="text-xs text-stone-600">Save your business profile first to upload brand assets.</p>
+              <p className="text-xs text-[#4B5563]">Save your business profile first to upload brand assets.</p>
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-2">
@@ -293,7 +293,7 @@ export function BusinessOnboardingPage() {
                     <option value="product">Product Photo</option>
                     <option value="banner">Banner</option>
                   </Select>
-                  <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50">
+                  <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-[#E8E8EC] bg-white px-4 py-2 text-xs font-semibold text-[#374151] hover:bg-[#F8F8FA]">
                     <Upload className="h-4 w-4" />
                     <span>{uploading ? 'Uploading...' : 'Upload Image'}</span>
                     <input
@@ -308,16 +308,16 @@ export function BusinessOnboardingPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   {profile.brandAssets.map((asset) => (
-                    <div key={asset.id} className="overflow-hidden rounded-xl border border-stone-200 bg-stone-50">
+                    <div key={asset.id} className="overflow-hidden rounded-xl border border-[#E8E8EC] bg-[#F8F8FA]">
                       <img src={asset.url} alt={asset.name} className="h-24 w-full object-cover" />
                       <div className="p-2 text-[11px]">
-                        <p className="truncate font-semibold text-stone-900">{asset.name}</p>
-                        <p className="uppercase text-stone-500">{asset.kind}</p>
+                        <p className="truncate font-semibold text-[#111111]">{asset.name}</p>
+                        <p className="uppercase text-[#6B7280]">{asset.kind}</p>
                       </div>
                     </div>
                   ))}
                   {profile.brandAssets.length === 0 && (
-                    <p className="col-span-2 text-xs text-stone-500">No assets uploaded yet.</p>
+                    <p className="col-span-2 text-xs text-[#6B7280]">No assets uploaded yet.</p>
                   )}
                 </div>
               </>

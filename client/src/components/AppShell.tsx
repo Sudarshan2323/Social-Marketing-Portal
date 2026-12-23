@@ -1,17 +1,21 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
+  Activity,
   ArrowLeft,
   Bell,
   Compass,
-  Grid3X3,
+  CreditCard,
   Home,
   LogOut,
+  Megaphone,
   PlusSquare,
+  ScrollText,
   Search,
   Settings,
   ShieldCheck,
-  UserCircle,
+  Sparkles,
+  Users,
   Wallet,
 } from 'lucide-react';
 import { AuthPromptDialog } from '@/components/AuthPromptDialog';
@@ -32,12 +36,27 @@ interface TabItem {
   matchPaths?: string[];
 }
 
+const ADMIN_SECTIONS = [
+  { id: 'overview', label: 'Overview', icon: Activity },
+  { id: 'subscriptions', label: 'Subscriptions & Plans', icon: CreditCard },
+  { id: 'posts', label: 'Posts Moderation', icon: ShieldCheck },
+  { id: 'campaigns', label: 'Campaigns', icon: Megaphone },
+  { id: 'finance', label: 'Rewards & Payouts', icon: Wallet },
+  { id: 'users_biz', label: 'Users & Businesses', icon: Users },
+  { id: 'catalog', label: 'Locations & Occasions', icon: Sparkles },
+  { id: 'governance', label: 'Settings, Risk & Audit', icon: ScrollText },
+] as const;
+
 export function AppShell({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const { user } = useAppSelector((s) => s.auth);
   const { unreadCount } = useAppSelector((s) => s.notifications);
+  const adminSubscriptions = useAppSelector((s) => s.admin.subscriptions);
+  const adminPayments = useAppSelector((s) => s.admin.payments);
+
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
   const [authActionLabel, setAuthActionLabel] = useState('continue');
 
@@ -48,10 +67,28 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [dispatch, user]);
 
   const isAdmin = user?.role === 'admin';
+  const currentAdminTab =
+    location.pathname === '/admin' ? searchParams.get('tab') || 'overview' : '';
 
-  // Dedicated Admin moderation navigation with Settings tab hub
+  const pendingSubCount = adminSubscriptions.filter(
+    (s) => s.status === 'pending_approval' || s.paymentValidationStatus === 'pending_admin_review',
+  ).length;
+  const linkedPendingIds = new Set(
+    adminSubscriptions
+      .filter((s) => s.status === 'pending_approval' || s.paymentValidationStatus === 'pending_admin_review')
+      .map((s) => s.paymentId)
+      .filter(Boolean),
+  );
+  const pendingDirectCount = adminPayments.filter(
+    (p) =>
+      p.status === 'authorized' &&
+      !linkedPendingIds.has(p.id) &&
+      (p.purpose === 'business_wallet_topup' || p.purpose === 'campaign_funding'),
+  ).length;
+  const totalPendingUpiCount = pendingSubCount + pendingDirectCount;
+
+  // Dedicated Admin sidebar links (Admin Console sections live in the sidebar dropdown above)
   const adminNav: TabItem[] = [
-    { id: 'admin', to: '/admin', label: 'Admin Console', icon: ShieldCheck, matchPaths: ['/admin'] },
     { id: 'feed', to: '/feed', label: 'Feed', icon: Compass, matchPaths: ['/', '/feed'] },
     { id: 'alerts', to: '/notifications', label: 'Alerts', icon: Bell, matchPaths: ['/notifications'] },
     { id: 'settings', to: '/settings', label: 'Settings', icon: Settings, matchPaths: ['/settings', '/profile'] },
@@ -82,18 +119,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       requiresAuth: true,
       matchPaths: ['/studio', '/business/studio', '/upgrade-business'],
     },
-    ...(user?.role === 'business'
-      ? [
-          {
-            id: 'posts',
-            to: '/business/posts',
-            label: 'Posts',
-            icon: Grid3X3,
-            requiresAuth: true,
-            matchPaths: ['/business/posts'],
-          },
-        ]
-      : []),
     {
       id: 'wallet',
       to: '/wallet',
@@ -105,14 +130,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     {
       id: 'settings',
       to: '/settings',
-      label: 'Profile',
-      icon: UserCircle,
+      label: 'Settings',
+      icon: Settings,
       requiresAuth: true,
       matchPaths: [
         '/settings',
         '/profile',
         '/billing',
         '/business',
+        '/business/posts',
         '/business/campaigns',
         '/business/onboarding',
         '/business/billing',
@@ -134,7 +160,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const showGlobalBackArrow =
     location.pathname !== '/' &&
     location.pathname !== '/feed' &&
-    location.pathname !== '/settings';
+    location.pathname !== '/settings' &&
+    !(isAdmin && location.pathname === '/admin');
 
   const handleGoBack = () => {
     if (window.history.length > 1) {
@@ -161,11 +188,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[#FAFAFC] text-[#111111]">
-      {/* Minimal Instagram Top Header (Mobile/Tablet only; clean brand + bell, NO Pricing / Demo!) */}
+      {/* Mobile/Tablet Top Header */}
       <header className="sticky top-0 z-40 border-b border-[#E8E8EC] bg-white/95 backdrop-blur-xs lg:hidden">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-          <Link to="/" className="flex items-center gap-2">
-            <BrandMark size={21} />
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4">
+          <Link to={isAdmin ? '/admin' : '/'} className="flex items-center gap-2">
+            <BrandMark size={20} />
             <span className="font-display text-[17px] font-bold tracking-tight text-[#111111]">
               PracharSetu
             </span>
@@ -188,13 +215,52 @@ export function AppShell({ children }: { children: ReactNode }) {
             ) : null}
           </div>
         </div>
+
+        {/* Mobile/Tablet Admin Section Pills (one-by-one, no dropdown) */}
+        {isAdmin && (
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-[#F1F1F4] px-3 py-2">
+            {ADMIN_SECTIONS.map((sec) => {
+              const Icon = sec.icon;
+              const active = location.pathname === '/admin' && currentAdminTab === sec.id;
+              const badge =
+                sec.id === 'subscriptions' && totalPendingUpiCount > 0
+                  ? totalPendingUpiCount
+                  : undefined;
+              return (
+                <Link
+                  key={sec.id}
+                  to={`/admin?tab=${sec.id}`}
+                  className={cn(
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors',
+                    active
+                      ? 'bg-[#FFF3ED] font-semibold text-[#111111]'
+                      : 'text-[#4B5563] hover:bg-[#F4F4F6] hover:text-[#111111]',
+                  )}
+                >
+                  <Icon
+                    className={cn(
+                      'h-3.5 w-3.5 shrink-0',
+                      active ? 'text-[#F2541B]' : 'text-[#6B7280]',
+                    )}
+                  />
+                  <span>{sec.label}</span>
+                  {badge && (
+                    <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2541B] px-1 text-[10px] font-bold text-white">
+                      {badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </header>
 
       <div className="flex min-h-screen">
-        {/* Desktop Persistent Left Rail (Unified Instagram 5-Tab Navigation for all non-admin; dedicated rail for admin) */}
-        <aside className="hidden w-[228px] shrink-0 border-r border-[#E8E8EC] bg-white lg:block">
-          <div className="sticky top-0 flex h-screen flex-col justify-between px-3 py-5">
-            <div className="space-y-6">
+        {/* Desktop Left Rail */}
+        <aside className="hidden w-[248px] shrink-0 border-r border-[#E8E8EC] bg-white lg:block">
+          <div className="sticky top-0 flex h-screen flex-col justify-between overflow-y-auto px-3 py-5">
+            <div className="space-y-4">
               <Link to={isAdmin ? '/admin' : '/'} className="flex items-center gap-2 px-3 pt-1">
                 <BrandMark size={22} />
                 <span className="font-display text-[18px] font-bold tracking-tight text-[#111111]">
@@ -202,7 +268,40 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </span>
               </Link>
 
-              <nav className="space-y-1">
+              <nav className="space-y-1 pt-1">
+                {isAdmin &&
+                  ADMIN_SECTIONS.map((sec) => {
+                    const Icon = sec.icon;
+                    const active = location.pathname === '/admin' && currentAdminTab === sec.id;
+                    const badge =
+                      sec.id === 'subscriptions' && totalPendingUpiCount > 0
+                        ? totalPendingUpiCount
+                        : undefined;
+                    return (
+                      <Link
+                        key={sec.id}
+                        to={`/admin?tab=${sec.id}`}
+                        className={cn(
+                          'flex min-h-[40px] items-center justify-between rounded-xl px-3 py-2 text-[14px] transition-colors',
+                          active
+                            ? 'bg-[#FFF3ED] font-semibold text-[#111111]'
+                            : 'font-normal text-[#111111] hover:bg-[#F4F4F6]',
+                        )}
+                      >
+                        <span className="flex min-w-0 items-center gap-3">
+                          <Icon
+                            className={cn(
+                              'h-[18px] w-[18px] shrink-0',
+                              active ? 'stroke-[2.2] text-[#F2541B]' : 'stroke-[1.75] text-[#111111]',
+                            )}
+                          />
+                          <span className="truncate">{sec.label}</span>
+                        </span>
+                        {badge && <Badge variant="brand">{badge}</Badge>}
+                      </Link>
+                    );
+                  })}
+
                 {navItems.map((item) => {
                   const Icon = item.icon;
                   const active = isTabActive(item);
@@ -212,22 +311,22 @@ export function AppShell({ children }: { children: ReactNode }) {
                       to={item.to}
                       onClick={(e) => handleTabClick(e, item)}
                       className={cn(
-                        'flex min-h-[46px] items-center justify-between rounded-xl px-3 py-2 text-[15px] transition-colors',
+                        'flex min-h-[40px] items-center justify-between rounded-xl px-3 py-2 text-[14px] transition-colors',
                         active
                           ? 'bg-[#FFF3ED] font-semibold text-[#111111]'
                           : 'font-normal text-[#111111] hover:bg-[#F4F4F6]',
                       )}
                     >
-                      <span className="flex items-center gap-3.5">
+                      <span className="flex items-center gap-3">
                         <Icon
                           className={cn(
-                            'h-[22px] w-[22px] shrink-0',
-                            active ? 'stroke-[2.3] text-[#F2541B]' : 'stroke-[1.75] text-[#111111]',
+                            'h-[18px] w-[18px] shrink-0',
+                            active ? 'stroke-[2.2] text-[#F2541B]' : 'stroke-[1.75] text-[#111111]',
                           )}
                         />
                         <span>{item.label}</span>
                       </span>
-                      {(item.id === 'alerts' || item.id === 'settings') && unreadCount > 0 && (
+                      {item.id === 'alerts' && unreadCount > 0 && (
                         <Badge variant="brand">{unreadCount}</Badge>
                       )}
                     </NavLink>
@@ -237,7 +336,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
 
             {user && isAdmin && (
-              <div className="border-t border-[#EEEEF1] pt-4">
+              <div className="border-t border-[#EEEEF1] pt-3">
                 <div className="flex items-center justify-between px-2">
                   <div className="min-w-0">
                     <p className="truncate text-xs font-semibold text-[#111111]">
@@ -255,7 +354,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
 
         {/* Main Content */}
-        <main className="mx-auto min-w-0 flex-1 max-w-5xl px-3 py-5 pb-24 sm:px-6 lg:py-8 lg:pb-10">
+        <main className="mx-auto min-w-0 flex-1 max-w-5xl px-4 py-5 pb-24 sm:px-6 lg:py-8 lg:pb-10">
           {showGlobalBackArrow && (
             <div className="mb-3">
               <button
@@ -272,12 +371,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
       </div>
 
-      {/* Unified Mobile & Tablet Bottom 5-Icon Instagram Tab Bar */}
+      {/* Unified Mobile & Tablet Bottom Tab Bar */}
       <nav
         aria-label="Primary navigation"
         className="fixed bottom-0 left-0 right-0 z-40 flex border-t border-[#E8E8EC] bg-white/95 backdrop-blur-xs lg:hidden"
       >
-        {navItems.map((item) => {
+        {(isAdmin
+          ? [
+            { id: 'admin', to: '/admin', label: 'Console', icon: ShieldCheck, matchPaths: ['/admin'] },
+            ...adminNav,
+          ]
+          : navItems
+        ).map((item) => {
           const Icon = item.icon;
           const active = isTabActive(item);
           return (
@@ -295,7 +400,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               {item.id === 'home' && active && (
                 <span className="absolute bottom-2 h-1 w-1 rounded-full bg-[#F2541B]" />
               )}
-              {item.id === 'settings' && unreadCount > 0 && (
+              {(item.id === 'settings' || item.id === 'alerts') && unreadCount > 0 && !isAdmin && (
                 <span className="absolute right-[30%] top-3 h-2 w-2 rounded-full bg-[#F2541B]" />
               )}
             </NavLink>

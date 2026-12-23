@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Building2, CheckCircle2, Download, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 import { LocationSelector } from '@/components/shared';
 import { Badge } from '@/components/ui/badge';
@@ -12,7 +11,7 @@ import { apiRequest } from '@/lib/api';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { logoutUser, requestPhoneOtp, updateProfile, verifyPhoneOtp } from '@/store/slices/authSlice';
 
-export function ProfilePage() {
+export function ProfileSettingsContent() {
   const dispatch = useAppDispatch();
   const { user, otpChallenge } = useAppSelector((s) => s.auth);
 
@@ -50,22 +49,6 @@ export function ProfilePage() {
     }
   };
 
-  const handleExport = async () => {
-    try {
-      const res = await apiRequest<Record<string, unknown>>('/api/users/me/export');
-      const blob = new Blob([JSON.stringify(res.data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `pracharsetu-export-${user.id}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      toast.success('Account data exported');
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Export failed');
-    }
-  };
-
   const handleDeactivate = async () => {
     try {
       await apiRequest('/api/users/me', { method: 'DELETE' });
@@ -78,39 +61,33 @@ export function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold text-stone-950">Profile &amp; Settings</h1>
-        <p className="text-sm text-stone-600">
-          Manage your location preferences, phone verification, and privacy controls.
-        </p>
-      </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-7">
           <CardHeader>
             <CardTitle>Personal Details &amp; Preferred Location</CardTitle>
             <CardDescription>
-              Feed ranking prioritizes campaigns matching your selected state, district, and city.
+              Feed ranking prioritizes posts matching your selected state, district, and city.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form className="space-y-4" onSubmit={handleSave}>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Full Name</label>
+                  <label className="mb-1 block text-xs font-medium text-[#4B5563]">Full Name</label>
                   <Input value={name} onChange={(e) => setName(e.target.value)} required />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-stone-700">Mobile Number</label>
+                  <label className="mb-1 block text-xs font-medium text-[#4B5563]">Mobile Number</label>
                   <Input value={phone} onChange={(e) => setPhone(e.target.value)} required />
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-stone-700">Bio</label>
+                <label className="mb-1 block text-xs font-medium text-[#4B5563]">Bio</label>
                 <Textarea value={bio} onChange={(e) => setBio(e.target.value)} />
               </div>
-              <div className="rounded-xl border border-stone-200 bg-stone-50 p-3.5">
-                <p className="mb-2 text-xs font-semibold text-stone-700">Preferred Feed Region</p>
+              <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3.5">
+                <p className="mb-2 text-xs font-semibold text-[#4B5563]">Preferred Feed Region</p>
                 <LocationSelector
                   compact
                   stateId={loc.stateId}
@@ -129,7 +106,7 @@ export function ProfilePage() {
             <CardHeader>
               <CardTitle>Phone OTP Verification</CardTitle>
               <CardDescription>
-                Optional verification powered by mock OTP adapter in development mode.
+                Verify your mobile number with a one-time code.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -188,34 +165,11 @@ export function ProfilePage() {
             </CardContent>
           </Card>
 
-          {user.role === 'public' && (
-            <Card className="border-[#F2541B]/30 bg-rose-50/30">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
-                  <Building2 className="h-4 w-4 text-[#F2541B]" />
-                  Upgrade to Business Account
-                </CardTitle>
-                <CardDescription>
-                  Convert your existing account into a Business publishing account. Your login,
-                  referral links, wallet balance, and earnings stay intact.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Button className="w-full" asChild>
-                  <Link to="/upgrade-business">Create Business Account</Link>
-                </Button>
-              </CardContent>
-            </Card>
-          )}
-
           <Card>
             <CardHeader>
-              <CardTitle>Privacy &amp; Account Controls</CardTitle>
+              <CardTitle>Account Controls</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2.5">
-              <Button variant="outline" className="w-full justify-start" onClick={handleExport}>
-                <Download className="h-4 w-4" /> Export My Data (JSON)
-              </Button>
               <Button
                 variant="destructive"
                 className="w-full justify-start"
@@ -247,6 +201,20 @@ export function ProfilePage() {
           </div>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+export function ProfilePage() {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111111]">Account Settings</h1>
+        <p className="mt-0.5 text-sm text-[#4B5563]">
+          Manage your personal details, phone verification, and account controls.
+        </p>
+      </div>
+      <ProfileSettingsContent />
     </div>
   );
 }

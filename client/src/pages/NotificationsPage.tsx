@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, CheckCheck } from 'lucide-react';
 import { EmptyState } from '@/components/shared';
@@ -25,8 +25,8 @@ export function NotificationsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-stone-950">Notifications</h1>
-          <p className="text-sm text-stone-600">
+          <h1 className="font-display text-2xl font-bold text-[#111111]">Notifications</h1>
+          <p className="text-sm text-[#4B5563]">
             AI generation, budget alerts, referral clicks, reward lifecycle, and payout updates.
           </p>
         </div>
@@ -55,12 +55,12 @@ export function NotificationsPage() {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Bell className="h-4 w-4 text-[#F2541B]" />
-                    <span className="font-display text-sm font-semibold text-stone-900">{n.title}</span>
+                    <span className="font-display text-sm font-semibold text-[#111111]">{n.title}</span>
                     <Badge variant="neutral">{formatStatusLabel(n.type)}</Badge>
                     {!n.isRead && <Badge variant="brand">New</Badge>}
                   </div>
-                  <p className="text-xs text-stone-700">{n.message}</p>
-                  <p className="text-[11px] text-stone-500">{formatDateTime(n.createdAt)}</p>
+                  <p className="text-xs text-[#374151]">{n.message}</p>
+                  <p className="text-[11px] text-[#6B7280]">{formatDateTime(n.createdAt)}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   {n.link && (

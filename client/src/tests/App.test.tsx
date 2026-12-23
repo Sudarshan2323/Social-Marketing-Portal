@@ -115,6 +115,11 @@ describe('PracharSetu Client Components', () => {
           error: null,
           otpChallenge: null,
         },
+        locations: {
+          tree: { country: null, states: [], districts: [], talukas: [], cities: [] },
+          loaded: true,
+          loading: false,
+        },
       },
     });
 
@@ -127,7 +132,10 @@ describe('PracharSetu Client Components', () => {
     );
 
     expect(screen.getByRole('heading', { name: /Settings and activity/i })).toBeInTheDocument();
-    expect(screen.getByText(/Accounts Center/i)).toBeInTheDocument();
+    expect(screen.getByText(/Personal Details & Preferred Location/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Accounts Center/i)).not.toBeInTheDocument();
+    expect(screen.queryByPlaceholderText(/Search/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Export My Data/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/^Saved$/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Campaigns & Reach Range/i)).toBeInTheDocument();
   });
