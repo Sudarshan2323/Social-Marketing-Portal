@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Check,
   Copy,
@@ -7,15 +8,21 @@ import {
   Film,
   Flag,
   Heart,
+  MapPin,
   MessageCircle,
   MoreHorizontal,
-  Plus,
   Send,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { AuthPromptDialog } from '@/components/AuthPromptDialog';
+import {
+  EASE_OUT_EXPO,
+  SafeMediaImage,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion';
 import { EmptyState, ErrorBanner, SkeletonGrid } from '@/components/shared';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -26,8 +33,8 @@ import {
 } from '@/components/ui/dialog';
 import { Input, Select, Textarea } from '@/components/ui/input';
 import { apiRequest } from '@/lib/api';
-import { formatDate, formatINR, getOrCreateVisitorSessionId } from '@/lib/format';
-import { DEFAULT_FEED_RADIUS_KM } from '@/lib/geo';
+import { formatDate, getOrCreateVisitorSessionId } from '@/lib/format';
+import { DEFAULT_FEED_RADIUS_KM, VIEWER_RADIUS_OPTIONS } from '@/lib/geo';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   addPostComment,
@@ -76,9 +83,12 @@ export function FeedPage() {
   const [reportDetails, setReportDetails] = useState('');
 
   useEffect(() => {
-    if (gpsCoords) {
-      dispatch(fetchFeedPosts({ limit: 12, radiusKm: DEFAULT_FEED_RADIUS_KM }));
-    }
+    dispatch(
+      fetchFeedPosts({
+        limit: 12,
+        radiusKm: gpsCoords ? DEFAULT_FEED_RADIUS_KM : 0,
+      }),
+    );
   }, [dispatch, gpsCoords]);
 
   const applyFilters = (patch: Partial<typeof filters>) => {
@@ -238,6 +248,12 @@ export function FeedPage() {
           })}
         </div>
 
+  const activeRadius = filters.radiusKm ?? DEFAULT_FEED_RADIUS_KM;
+
+  return (
+    <div className="grid gap-8 xl:grid-cols-[minmax(0,640px)_280px] xl:justify-center">
+      {/* Main Editorial Feed Column */}
+      <div className="min-w-0 space-y-6">
         {error && (
           <ErrorBanner message={error} onRetry={() => dispatch(fetchFeedPosts(undefined))} />
         )}
@@ -247,28 +263,12 @@ export function FeedPage() {
         ) : items.length === 0 ? (
           <EmptyState
             title="No posts match this filter yet"
-            description="Switch to All occasions or clear your search."
-            actionLabel="Show All Posts"
-            onAction={() => {
-              dispatch(resetFeedFilters());
-              dispatch(
-                fetchFeedPosts({
-                  page: 1,
-                  limit: 12,
-                  q: '',
-                  category: '',
-                  occasion: '',
-                  stateId: '',
-                  districtId: '',
-                  cityId: '',
-                  radiusKm: DEFAULT_FEED_RADIUS_KM,
-                  rewardEnabled: 'all',
-                }),
-              );
-            }}
+            description="Reset filters or widen your distance radius to see more local greetings."
+            actionLabel="Show all posts"
+            onAction={resetAll}
           />
         ) : (
-          <div className="space-y-6">
+          <StaggerGroup className="space-y-6" stagger={0.07}>
             {items.map((post) => {
               const postComments = commentsByPost[post.id] ?? [];
               const commentsOpen = expandedCommentsPostId === post.id;
@@ -290,8 +290,130 @@ export function FeedPage() {
                       <div className="feed-post-avatar flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-deep">
                         {initials || 'PS'}
                       </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-1.5">
+
+                      <div className="flex shrink-0 items-center gap-2">
+                        {user && (
+                          <button
+                            type="button"
+                            aria-label="Report post"
+                            onClick={() => setReportTargetId(post.id)}
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#64748B] transition-colors hover:bg-white/65 hover:text-[#0F172A]"
+                          >
+                            <MoreHorizontal className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Media Frame (Double-Click to Like with Spring Heart Burst) */}
+                    <div
+                      onDoubleClick={() =>
+                        handleDoubleTapLike(post.id, post.campaignId, post.hasLiked)
+                      }
+                      className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-[#0F172A] select-none sm:aspect-square"
+                    >
+                      <SafeMediaImage
+                        src={post.mediaUrl}
+                        alt={post.title}
+                        fallbackTitle={post.occasionName || post.title}
+                        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
+                      />
+                      {post.mediaType === 'video' && (
+                        <span className="absolute right-3.5 top-3.5 inline-flex items-center gap-1 rounded-lg border border-white/25 bg-[#0F172A]/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+                          <Film className="h-3 w-3" /> Video
+                        </span>
+                      )}
+                      <AnimatePresence>
+                        {heartFlashPostId === post.id && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0.45 }}
+                            animate={{ opacity: 1, scale: 1.08 }}
+                            exit={{ opacity: 0, scale: 1.3 }}
+                            transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
+                            className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0F172A]/15"
+                          >
+                            <Heart className="h-24 w-24 fill-white text-white drop-shadow-xl" />
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+
+                    {/* Action Bar & Meta */}
+                    <div className="space-y-3 px-5 pb-5 pt-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1">
+                          <motion.button
+                            type="button"
+                            whileHover={{ scale: 1.04 }}
+                            whileTap={{ scale: 0.86 }}
+                            aria-label={post.hasLiked ? 'Unlike post' : 'Like post'}
+                            onClick={() => handleLike(post.id, post.campaignId, post.hasLiked)}
+                            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-white/65"
+                          >
+                            <motion.span
+                              animate={post.hasLiked ? { scale: [1, 1.32, 1] } : { scale: 1 }}
+                              transition={{ duration: 0.28 }}
+                              className="inline-flex"
+                            >
+                              <Heart
+                                className={`h-5 w-5 transition-colors ${
+                                  post.hasLiked
+                                    ? 'fill-[#BE123C] text-[#BE123C]'
+                                    : 'text-[#334155]'
+                                }`}
+                              />
+                            </motion.span>
+                            <span className="font-mono text-xs tabular-nums text-[#334155]">
+                              {post.likesCount.toLocaleString('en-IN')}
+                            </span>
+                          </motion.button>
+
+                          <motion.button
+                            type="button"
+                            whileHover={{ scale: 1.04 }}
+                            whileTap={{ scale: 0.9 }}
+                            aria-label="Toggle comments"
+                            onClick={() => handleToggleComments(post.id)}
+                            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-[#334155] transition-colors hover:bg-white/65 hover:text-[#0F172A]"
+                          >
+                            <MessageCircle className="h-5 w-5" />
+                            <span className="font-mono text-xs tabular-nums">
+                              {post.commentsCount}
+                            </span>
+                          </motion.button>
+
+                          <motion.button
+                            type="button"
+                            whileHover={{ scale: 1.04 }}
+                            whileTap={{ scale: 0.9 }}
+                            aria-label="Share and earn"
+                            onClick={() => handleShare(post.id, post.campaignId, post.title)}
+                            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-[#334155] transition-colors hover:bg-white/65 hover:text-[#0F172A]"
+                          >
+                            <Send className="h-4.5 w-4.5" />
+                            <span className="hidden text-xs sm:inline">Share</span>
+                          </motion.button>
+                        </div>
+
+                        <div className="flex items-center gap-3 text-xs text-[#64748B]">
+                          <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                            <Eye className="h-3.5 w-3.5" />
+                            {post.qualifiedViewsCount.toLocaleString('en-IN')}
+                          </span>
+                          {(post.slug || post.campaignId) && (
+                            <Link
+                              to={post.slug ? `/post/${post.slug}` : `/campaigns/${post.campaignId}`}
+                              className="font-semibold text-[#1D4ED8] hover:underline"
+                            >
+                              Details
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Caption & Unboxed Metadata */}
+                      <div className="space-y-1.5">
+                        <p className="text-[14px] leading-relaxed text-[#0F172A]">
                           <Link
                             to={`/u/${encodeURIComponent(post.author.handle)}`}
                             className="text-sm font-semibold text-ink hover:underline"
@@ -310,16 +432,26 @@ export function FeedPage() {
                             </span>
                           )}
                         </p>
-                      </div>
-                    </div>
 
-                    <div className="flex shrink-0 items-center gap-1">
-                      {post.rewardEnabled && (
-                        <Badge variant="emerald" className="px-2 py-0.5 text-[10px] tabular-nums whitespace-nowrap">
-                          {formatINR(post.rewardRates.likeRewardPaisePerBlock)}/{post.rewardRates.likeMilestoneSize} likes
-                        </Badge>
-                      )}
-                      {user && (
+                        {(post.hashtags.length > 0 || post.isSponsored) && (
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#64748B]">
+                            {post.isSponsored && (
+                              <span className="font-medium text-[#047857]">Reward campaign</span>
+                            )}
+                            {post.isSponsored && post.hashtags.length > 0 && (
+                              <span aria-hidden="true" className="text-[#CBD5E1]">
+                                ·
+                              </span>
+                            )}
+                            {post.hashtags.length > 0 && (
+                              <span className="text-[#1D4ED8]/85">{post.hashtags.join(' ')}</span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Expandable Comments */}
+                      {post.commentsCount > 0 && !commentsOpen && (
                         <button
                           type="button"
                           aria-label="Report post"
@@ -378,7 +510,8 @@ export function FeedPage() {
                           onClick={() => handleToggleComments(post.id)}
                           className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-ink hover:bg-paper-2"
                         >
-                          <MessageCircle className="h-5 w-5" />
+                          View all {post.commentsCount}{' '}
+                          {post.commentsCount === 1 ? 'comment' : 'comments'}
                         </button>
                         <button
                           type="button"
@@ -396,11 +529,22 @@ export function FeedPage() {
                             to={post.slug ? `/post/${post.slug}` : `/campaigns/${post.campaignId}`}
                             className="text-xs font-semibold text-accent hover:underline"
                           >
-                            Details
-                          </Link>
+                            {postComments.map((c) => (
+                              <p key={c.id} className="text-[13px] leading-snug text-[#334155]">
+                                <span className="mr-1.5 font-semibold text-[#0F172A]">
+                                  {c.userHandle || c.userName}
+                                </span>
+                                {c.body}
+                              </p>
+                            ))}
+                            {postComments.length === 0 && (
+                              <p className="text-xs text-[#94A3B8]">
+                                No comments yet. Start the conversation.
+                              </p>
+                            )}
+                          </motion.div>
                         )}
-                      </div>
-                    </div>
+                      </AnimatePresence>
 
                     {/* Bold Likes & Views Counter */}
                     <div className="flex items-center gap-3 text-xs font-semibold text-ink tabular-nums">
@@ -530,9 +674,95 @@ export function FeedPage() {
                 </div>
               </div>
             )}
-          </div>
+          </StaggerGroup>
         )}
       </div>
+
+      {/* Right Contextual Discovery Rail (Desktop) */}
+      <aside className="hidden space-y-6 xl:block">
+        <div className="sticky top-[88px] space-y-5">
+          {/* Distance Radius Controls */}
+          <div className="ps-glass-panel space-y-3.5 rounded-2xl p-5 transition-all duration-300 hover:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.22)]">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-sm font-semibold text-[#0F172A]">Feed radius</h2>
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#64748B]" />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {VIEWER_RADIUS_OPTIONS.map((opt) => {
+                const selected = activeRadius === opt.value;
+                return (
+                  <motion.button
+                    key={opt.value}
+                    type="button"
+                    whileTap={{ scale: 0.94 }}
+                    onClick={() => applyFilters({ radiusKm: opt.value })}
+                    className={`cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 ${
+                      selected
+                        ? 'bg-[#0F172A] text-white shadow-sm'
+                        : 'bg-white/60 text-[#475569] ring-1 ring-[#CBD5E1]/40 hover:bg-white hover:text-[#0F172A]'
+                    }`}
+                  >
+                    {opt.label}
+                  </motion.button>
+                );
+              })}
+            </div>
+            {gpsCoords && (
+              <p className="flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-[#64748B]">
+                <MapPin className="h-3 w-3 shrink-0" />
+                {gpsCoords.lat.toFixed(2)}, {gpsCoords.lng.toFixed(2)}
+              </p>
+            )}
+          </div>
+
+          {/* Reward Filter */}
+          <div className="ps-glass-panel space-y-3 rounded-2xl p-5 transition-all duration-300 hover:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.22)]">
+            <h2 className="font-display text-sm font-semibold text-[#0F172A]">Campaign type</h2>
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/50 p-1 ring-1 ring-[#CBD5E1]/35">
+              {[
+                { key: 'all', label: 'All posts' },
+                { key: 'true', label: 'Rewards only' },
+              ].map((tab) => {
+                const active = (filters.rewardEnabled || 'all') === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() =>
+                      applyFilters({
+                        rewardEnabled: tab.key as 'all' | 'true',
+                      })
+                    }
+                    className={`cursor-pointer rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-200 ${
+                      active
+                        ? 'bg-white text-[#0F172A] shadow-xs ring-1 ring-[#CBD5E1]/40'
+                        : 'text-[#64748B] hover:text-[#0F172A]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Quiet Creator Callout */}
+          <div className="space-y-3 rounded-2xl border border-white/15 bg-[#0F172A]/88 p-5 text-white shadow-[0_20px_48px_-24px_rgba(15,23,42,0.5)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-0.5">
+            <h2 className="font-display text-base font-semibold leading-snug">
+              Design &amp; publish occasion posters in minutes
+            </h2>
+            <p className="text-xs leading-relaxed text-slate-300">
+              Create branded posters, launch local reward campaigns, and track verified shares in
+              one place.
+            </p>
+            <Button asChild variant="accent" size="sm" className="w-full">
+              <Link to={user?.role === 'business' ? '/studio' : '/upgrade-business'}>
+                {user?.role === 'business' ? 'Open Creative Studio' : 'Start a business'}
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </aside>
 
       <AuthPromptDialog
         open={authDialogOpen}
@@ -540,36 +770,43 @@ export function FeedPage() {
         actionLabel={authActionLabel}
       />
 
-      {/* Share Link Modal */}
-      <Dialog open={Boolean(shareDialogUrl)} onOpenChange={(open) => !open && setShareDialogUrl(null)}>
+      {/* Share Link Dialog */}
+      <Dialog
+        open={Boolean(shareDialogUrl)}
+        onOpenChange={(open) => !open && setShareDialogUrl(null)}
+      >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Your Tracked Share Link</DialogTitle>
+            <DialogTitle>Your share link</DialogTitle>
             <DialogDescription>
-              Earn verified milestones when friends view or like this post via your unique link.
+              Earn verified rewards when friends view or like this post through your link.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
-            <Input readOnly value={shareDialogUrl ?? ''} />
+            <Input readOnly value={shareDialogUrl ?? ''} className="font-mono text-xs" />
             <Button
               className="w-full"
+              variant="accent"
               onClick={() => {
                 if (shareDialogUrl) {
                   void navigator.clipboard.writeText(shareDialogUrl);
                   setCopied(true);
-                  toast.success('Referral link copied');
+                  toast.success('Share link copied');
                 }
               }}
             >
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {copied ? 'Copied!' : 'Copy Share Link'}
+              {copied ? 'Copied' : 'Copy link'}
             </Button>
           </div>
         </DialogContent>
       </Dialog>
 
-      {/* Report Modal */}
-      <Dialog open={Boolean(reportTargetId)} onOpenChange={(open) => !open && setReportTargetId(null)}>
+      {/* Report Post Dialog */}
+      <Dialog
+        open={Boolean(reportTargetId)}
+        onOpenChange={(open) => !open && setReportTargetId(null)}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
@@ -598,7 +835,7 @@ export function FeedPage() {
               placeholder="Explain why you are reporting this post..."
             />
             <Button type="submit" className="w-full">
-              Submit Report
+              Submit report
             </Button>
           </form>
         </DialogContent>

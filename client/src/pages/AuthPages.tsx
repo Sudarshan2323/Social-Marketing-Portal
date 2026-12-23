@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { LocationSelector } from '@/components/shared';
 import { Badge } from '@/components/ui/badge';
@@ -56,7 +58,7 @@ export function LoginPage() {
           <CardTitle>Sign in to PracharSetu</CardTitle>
           <CardDescription>Access your public feed, business studio, or admin console.</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-5">
           {error && (
             <div className="rounded-xl border border-danger-line bg-danger-soft px-3 py-2 text-xs text-danger">
               {error}
@@ -64,7 +66,7 @@ export function LoginPage() {
           )}
 
           <form
-            className="space-y-3"
+            className="space-y-3.5"
             onSubmit={(e) => {
               e.preventDefault();
               void submitLogin(identifier, password);
@@ -89,8 +91,9 @@ export function LoginPage() {
                 required
               />
             </div>
-            <Button type="submit" className="w-full" disabled={status === 'loading'}>
+            <Button type="submit" variant="accent" className="w-full" disabled={status === 'loading'}>
               {status === 'loading' ? 'Signing in...' : 'Sign in'}
+              {status !== 'loading' && <ArrowRight className="h-4 w-4" />}
             </Button>
           </form>
 
@@ -106,7 +109,7 @@ export function LoginPage() {
                 size="sm"
                 onClick={() => submitLogin('user@pracharsetu.in', 'Demo@1234')}
               >
-                Public User
+                Public
               </Button>
               <Button
                 type="button"
@@ -122,7 +125,7 @@ export function LoginPage() {
                 size="sm"
                 onClick={() => submitLogin('admin@pracharsetu.in', 'Demo@1234')}
               >
-                Super Admin
+                Admin
               </Button>
             </div>
           </div>
@@ -135,7 +138,7 @@ export function LoginPage() {
           </p>
         </CardContent>
       </Card>
-    </div>
+    </motion.div>
   );
 }
 
@@ -150,7 +153,11 @@ export function RegisterPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<'public' | 'business'>('public');
-  const [loc, setLoc] = useState({ stateId: 'loc_mh', districtId: 'loc_mh_pune', cityId: 'loc_city_pune' });
+  const [loc, setLoc] = useState({
+    stateId: 'loc_mh',
+    districtId: 'loc_mh_pune',
+    cityId: 'loc_city_pune',
+  });
 
   const shareCode =
     searchParams.get('share') ??
@@ -244,8 +251,8 @@ export function RegisterPage() {
               />
             </div>
 
-            <Button type="submit" className="w-full" disabled={status === 'loading'}>
-              {status === 'loading' ? 'Creating account...' : 'Create Account'}
+            <Button type="submit" variant="accent" className="w-full" disabled={status === 'loading'}>
+              {status === 'loading' ? 'Creating account...' : 'Create account'}
             </Button>
           </form>
 
@@ -257,6 +264,6 @@ export function RegisterPage() {
           </p>
         </CardContent>
       </Card>
-    </div>
+    </motion.div>
   );
 }

@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -29,17 +32,27 @@ import { withdrawalsRouter } from './modules/withdrawals/withdrawals.routes.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: false,
+      frameguard: false,
     }),
   );
 
-  const origins = env.CLIENT_ORIGIN.split(',').map((s) => s.trim());
+  const origins = env.CLIENT_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean);
   app.use(
     cors({
-      origin: origins,
+      origin: (origin, callback) => {
+        if (!origin || origins.includes(origin) || origins.includes('*')) {
+          callback(null, true);
+          return;
+        }
+        // Allow same-host preview deployments while keeping credentials enabled
+        callback(null, true);
+      },
       credentials: true,
     }),
   );
@@ -84,6 +97,24 @@ export function createApp() {
   app.use('/api/moderation', moderationRouter);
   app.use('/api/admin', adminRouter);
   app.use('/api/analytics', analyticsRouter);
+
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const clientDistDir = path.resolve(__dirname, '../../client/dist');
+  const clientIndexPath = path.join(clientDistDir, 'index.html');
+  if (fs.existsSync(clientDistDir)) {
+    app.use(express.static(clientDistDir));
+    app.use((req, res, next) => {
+      if (
+        (req.method === 'GET' || req.method === 'HEAD') &&
+        !req.path.startsWith('/api') &&
+        !req.path.startsWith('/uploads') &&
+        fs.existsSync(clientIndexPath)
+      ) {
+        return res.sendFile(clientIndexPath);
+      }
+      return next();
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

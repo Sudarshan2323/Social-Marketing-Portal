@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownToLine, Clock, Plus, ShieldCheck, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
+import { AnimatedNumber, StaggerGroup, StaggerItem } from '@/components/motion';
 import { EmptyState, SkeletonGrid, StatusBadge, VerificationProgressTracker } from '@/components/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Input, Select } from '@/components/ui/input';
 import { formatDateTime, formatINR } from '@/lib/format';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -55,7 +62,7 @@ export function WalletPage() {
       setUpiHandle('');
       setAccountNumber('');
       setIfscCode('');
-      toast.success('Payout details saved with masked storage');
+      toast.success('Payout details saved securely');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Unable to save payout method');
     }
@@ -94,11 +101,11 @@ export function WalletPage() {
         </div>
         <Button size="sm" variant="outline" onClick={() => setPayoutModalOpen(true)}>
           <Plus className="h-4 w-4" />
-          Add UPI / Bank Method
+          Add payout method
         </Button>
       </div>
 
-      {/* Wallet Buckets */}
+      {/* Wallet KPI Strip */}
       {wallet && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <Card className="border-success-line bg-success-soft/60">
@@ -163,7 +170,7 @@ export function WalletPage() {
         </div>
       )}
 
-      {/* Withdrawal Form + Saved Payout Details */}
+      {/* Withdrawal Form + History */}
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-5">
           <CardHeader>
@@ -176,7 +183,7 @@ export function WalletPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-3" onSubmit={handleWithdraw}>
+            <form className="space-y-4" onSubmit={handleWithdraw}>
               <div>
                 <label className="mb-1 block text-xs font-medium text-ink-2">
                   Amount (Ã¢â€šÂ¹ INR)
@@ -187,6 +194,7 @@ export function WalletPage() {
                   step="1"
                   value={withdrawRupees}
                   onChange={(e) => setWithdrawRupees(e.target.value)}
+                  className="font-mono tabular-nums"
                   required
                 />
               </div>
@@ -215,7 +223,7 @@ export function WalletPage() {
                       onClick={() => setPayoutModalOpen(true)}
                       className="font-semibold text-accent hover:underline"
                     >
-                      Add UPI or Bank details
+                      Add UPI or bank details
                     </button>
                   </div>
                 )}
@@ -223,27 +231,33 @@ export function WalletPage() {
 
               <Button
                 type="submit"
+                variant="accent"
                 className="w-full"
-                disabled={!wallet || wallet.payoutMethods.length === 0 || wallet.availablePaise < minWithdrawalPaise}
+                disabled={
+                  !wallet ||
+                  wallet.payoutMethods.length === 0 ||
+                  wallet.availablePaise < minWithdrawalPaise
+                }
               >
                 <Wallet className="h-4 w-4" />
-                Submit Withdrawal Request
+                Submit withdrawal request
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        {/* Withdrawal History */}
         <Card className="lg:col-span-7">
           <CardHeader>
-            <CardTitle>Withdrawal History</CardTitle>
-            <CardDescription>Tracks reservation, admin approval, rejection release, or simulated payout.</CardDescription>
+            <CardTitle>Withdrawal history</CardTitle>
+            <CardDescription>
+              Track reservation, review approval, or payout completion.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-4">
             {withdrawals.length === 0 ? (
               <EmptyState
                 title="No withdrawal requests yet"
-                description="Once your available balance meets the minimum threshold, withdrawal requests appear here."
+                description="Once your available balance meets the minimum threshold, your payout requests will appear here."
               />
             ) : (
               withdrawals.map((w) => (
@@ -258,7 +272,9 @@ export function WalletPage() {
                           {formatINR(w.amountPaise)}
                         </span>
                         <StatusBadge status={w.status} />
-                        {w.status === 'simulated_paid' && <Badge variant="warning">Sandbox Payout</Badge>}
+                        {w.status === 'simulated_paid' && (
+                          <Badge variant="warning">Sandbox payout</Badge>
+                        )}
                       </div>
                       <p className="mt-0.5 text-ink-2">
                         {w.payoutMaskedLabel} Ã¢â‚¬Â¢ {formatDateTime(w.createdAt)}
@@ -288,7 +304,7 @@ export function WalletPage() {
             Reward Transaction Ledger
           </CardTitle>
           <CardDescription>
-            Engagement rewards undergo anti-fraud review before becoming withdrawable (separate from paid subscription/wallet orders).
+            Engagement rewards undergo verification review before becoming withdrawable.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -322,7 +338,7 @@ export function WalletPage() {
                       <td className="py-2.5 pr-3 font-semibold text-ink tabular-nums">
                         {formatINR(tx.amountPaise)}
                       </td>
-                      <td className="py-2.5 pr-3">
+                      <td className="py-3 pr-4">
                         <StatusBadge status={tx.status} />
                       </td>
                       <td className="py-2.5 pr-3 text-ink-2">{tx.statusReason}</td>
@@ -345,15 +361,15 @@ export function WalletPage() {
               Add Payout Details
             </DialogTitle>
             <DialogDescription>
-              Raw bank account numbers and full UPI handles are masked on the server before storage.
+              Bank account numbers and UPI handles are masked on the server before storage.
             </DialogDescription>
           </DialogHeader>
-          <form className="space-y-3" onSubmit={handleSavePayoutMethod}>
+          <form className="space-y-3.5" onSubmit={handleSavePayoutMethod}>
             <div>
               <label className="mb-1 block text-xs font-medium text-ink-2">Method Type</label>
               <Select value={methodType} onChange={(e) => setMethodType(e.target.value as 'upi' | 'bank')}>
                 <option value="upi">UPI ID</option>
-                <option value="bank">Bank Account (NEFT/IMPS)</option>
+                <option value="bank">Bank account (NEFT/IMPS)</option>
               </Select>
             </div>
             <div>
@@ -393,8 +409,8 @@ export function WalletPage() {
                 </div>
               </>
             )}
-            <Button type="submit" className="w-full">
-              Save Masked Payout Method
+            <Button type="submit" variant="accent" className="w-full">
+              Save payout method
             </Button>
           </form>
         </DialogContent>

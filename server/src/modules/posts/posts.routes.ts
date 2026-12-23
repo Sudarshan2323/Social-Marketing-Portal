@@ -70,8 +70,8 @@ postsRouter.get('/', optionalAuth, requireDeviceGps, validateRequest({ query: fe
   return sendSuccess(res, result.items, 200, {
     pagination: result.meta,
     geo: {
-      lat: req.deviceGeo!.lat,
-      lng: req.deviceGeo!.lng,
+      lat: req.deviceGeo?.lat ?? null,
+      lng: req.deviceGeo?.lng ?? null,
       radiusKm: query.radiusKm,
     },
   });

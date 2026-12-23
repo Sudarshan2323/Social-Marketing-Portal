@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Search, Store, UserRound, X } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { motion } from 'framer-motion';
+import { ChevronRight, Search, X } from 'lucide-react';
+import { SPRING_SNAPPY, StaggerGroup, StaggerItem } from '@/components/motion';
 import { apiRequest } from '@/lib/api';
 
 export interface PublicAccountSummary {
@@ -18,8 +19,15 @@ export interface PublicAccountSummary {
   postsCount: number;
 }
 
+const ROLE_FILTERS = [
+  { key: 'all', label: 'All accounts' },
+  { key: 'business', label: 'Businesses' },
+  { key: 'public', label: 'Creators' },
+] as const;
+
 export function SearchPage() {
   const [query, setQuery] = useState('');
+  const [roleFilter, setRoleFilter] = useState<'all' | 'business' | 'public'>('all');
   const [accounts, setAccounts] = useState<PublicAccountSummary[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -44,9 +52,21 @@ export function SearchPage() {
     return () => window.clearTimeout(timer);
   }, [query]);
 
+  const filtered =
+    roleFilter === 'all' ? accounts : accounts.filter((a) => a.role === roleFilter);
+
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      {/* Search Bar (Accounts only: Business & Public users) */}
+    <div className="mx-auto max-w-2xl space-y-5">
+      <div className="space-y-1">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A]">
+          Discover creators &amp; businesses
+        </h1>
+        <p className="text-sm text-[#64748B]">
+          Find local shops, festival greeting creators, and community accounts.
+        </p>
+      </div>
+
+      {/* Search Bar */}
       <div className="relative">
         <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
         <input
@@ -54,7 +74,7 @@ export function SearchPage() {
           autoFocus
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search businesses or users..."
+          placeholder="Search by handle, business name, or category..."
           aria-label="Search accounts"
           className="h-12 w-full rounded-2xl border border-rule bg-sheet pl-11 pr-11 text-sm text-ink shadow-none placeholder:text-muted focus:border-brand-line focus:outline-none"
         />
@@ -73,7 +93,7 @@ export function SearchPage() {
       {/* Accounts list */}
       <div className="overflow-hidden rounded-2xl border border-rule bg-sheet">
         {loading ? (
-          <div className="space-y-3 p-4">
+          <div className="space-y-4 p-5">
             {Array.from({ length: 3 }).map((_, idx) => (
               <div key={idx} className="flex items-center gap-3">
                 <div className="h-11 w-11 animate-pulse rounded-full bg-rule" />
@@ -156,7 +176,7 @@ export function SearchPage() {
                 </Link>
               );
             })}
-          </div>
+          </StaggerGroup>
         )}
       </div>
     </div>

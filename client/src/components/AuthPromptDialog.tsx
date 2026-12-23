@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { BrandMark } from '@/components/shared';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -71,12 +70,12 @@ export function AuthPromptDialog({
           </div>
           <DialogTitle>Sign in to {actionLabel}</DialogTitle>
           <DialogDescription>
-            Log in or pick a demo account to like, comment, and share posts.
+            Log in or try a demo account to like, comment, and share posts.
           </DialogDescription>
         </DialogHeader>
 
         <form
-          className="space-y-2.5"
+          className="space-y-3"
           onSubmit={(e) => {
             e.preventDefault();
             void submitLogin(identifier, password);

@@ -5,8 +5,8 @@ dotenv.config();
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(5050),
-  CLIENT_ORIGIN: z.string().default('http://localhost:5175,http://localhost:5173'),
+  PORT: z.coerce.number().int().positive().default(3000),
+  CLIENT_ORIGIN: z.string().default('http://localhost:3000,http://localhost:5175,http://localhost:5173'),
   DATA_STORE_MODE: z.enum(['memory']).default('memory'),
 
   JWT_ACCESS_SECRET: z

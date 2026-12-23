@@ -232,7 +232,7 @@ export function BusinessBillingPage() {
           return (
             <div
               key={plan.id}
-              className={`relative flex flex-col justify-between rounded-3xl border px-5 pb-6 pt-10 text-center transition-transform duration-200 hover:-translate-y-0.5 ${
+              className={`relative flex flex-col justify-between rounded-2xl border px-5 pb-6 pt-10 text-center transition-transform duration-200 hover:-translate-y-0.5 ${
                 highlight
                   ? 'montra-featured-card border-brand-line'
                   : 'border-rule bg-sheet shadow-none'

@@ -1,9 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
-import { LocateFixed, MapPinOff, RefreshCw } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { requestDeviceGps } from '@/store/slices/geoSlice';
+import type { ReactNode } from 'react';
 
 export function GpsGate({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();

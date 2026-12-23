@@ -8,49 +8,52 @@ import { fetchFeedPosts } from '@/store/slices/feedSlice';
 const PLANS = [
   {
     id: 'starter',
-    pill: 'Starter plan',
+    label: 'Starter',
+    audience: 'For local creators & small shops',
     price: '₹199',
     unit: '/mo',
     subtitle: ['199 AI tokens', '₹1 = 1 token'],
     featured: false,
-    cta: 'Get started',
+    cta: 'Start Starter',
     to: '/billing',
     features: [
-      '7 Standard posters (25 tok)',
-      '3 High-quality posters (50 tok)',
-      'All festival & event themes',
-      'Direct UPI QR validation',
+      '7 standard posters (25 tokens each)',
+      '3 high-quality posters (50 tokens each)',
+      'All festival & occasion themes',
+      'Direct UPI QR payment verification',
     ],
   },
   {
     id: 'growth',
-    pill: 'Growth',
+    label: 'Growth',
+    audience: 'For growing businesses & campaigns',
     price: '₹499',
     unit: '/mo',
     subtitle: ['Most popular plan', '499 tokens'],
     featured: true,
-    cta: 'Get plan',
+    cta: 'Choose Growth',
     to: '/billing',
     features: [
-      '19 Standard or 9 HQ posters',
-      'Supports Nano Banana 3 video',
-      'Token rollover for 1 cycle',
-      'Direct feed publish & analytics',
+      '19 standard or 9 high-quality posters',
+      'Short video generation support',
+      'Unused tokens roll over 1 cycle',
+      'Direct feed publish & campaign tracking',
     ],
   },
   {
     id: 'pro',
-    pill: 'Creator Pro',
+    label: 'Creator Pro',
+    audience: 'For high-volume brands & agencies',
     price: '₹999',
     unit: '/mo',
     subtitle: ['High-volume studio', '999 tokens'],
     featured: false,
-    cta: 'Get started',
+    cta: 'Start Pro',
     to: '/billing',
     features: [
-      '39 Standard or 19 HQ posters',
-      '9 Short video generations',
-      'Full rollover token balance',
+      '39 standard or 19 high-quality posters',
+      '9 short video generations per cycle',
+      'Full token balance rollover',
       'Priority payment verification',
     ],
   },
@@ -162,8 +165,65 @@ export function LandingPage() {
                 </div>
               </Link>
             ))}
-          </div>
+          </StaggerGroup>
         </section>
+      </RevealOnScroll>
+
+      {/* Recent Community Creations */}
+      {items.length > 0 && (
+        <RevealOnScroll>
+          <section className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="font-display text-2xl font-bold text-[#0F172A]">
+                  Recent community posts
+                </h2>
+                <p className="mt-1 text-sm text-[#64748B]">
+                  Live festive greetings published by creators and local businesses.
+                </p>
+              </div>
+              <Link
+                to="/feed"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] hover:underline"
+              >
+                View all posts <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-3">
+              {items.slice(0, 3).map((post) => (
+                <Link
+                  key={post.id}
+                  to="/feed"
+                  className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-24px_rgba(15,23,42,0.2)]"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-[#F1F5F9]">
+                    <SafeMediaImage
+                      src={post.mediaUrl}
+                      alt={post.occasionName ?? post.title}
+                      fallbackTitle={post.occasionName || post.title}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="space-y-2 p-4">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
+                      <span className="truncate font-semibold text-[#0F172A]">
+                        {post.author.handle}
+                      </span>
+                      <span className="inline-flex shrink-0 items-center gap-1 font-mono tabular-nums text-[#334155]">
+                        <Heart className="h-3.5 w-3.5 text-[#BE123C]" />
+                        {post.likesCount}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#64748B]">
+                      {post.occasionName ?? 'Greeting'} · {post.author.locationLabel}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </RevealOnScroll>
       )}
 
       <footer className="pricing-runtime-note">

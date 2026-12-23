@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Activity,
   ArrowLeft,
@@ -7,6 +8,7 @@ import {
   Compass,
   CreditCard,
   Home,
+  LayoutDashboard,
   LogOut,
   Megaphone,
   PlusSquare,
@@ -19,8 +21,8 @@ import {
   Wallet,
 } from 'lucide-react';
 import { AuthPromptDialog } from '@/components/AuthPromptDialog';
+import { SPRING_SNAPPY } from '@/components/motion';
 import { BrandMark } from '@/components/shared';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -38,14 +40,40 @@ interface TabItem {
 
 const ADMIN_SECTIONS = [
   { id: 'overview', label: 'Overview', icon: Activity },
-  { id: 'subscriptions', label: 'Subscriptions & Plans', icon: CreditCard },
-  { id: 'posts', label: 'Posts Moderation', icon: ShieldCheck },
+  { id: 'subscriptions', label: 'Subscriptions', icon: CreditCard },
+  { id: 'posts', label: 'Moderation', icon: ShieldCheck },
   { id: 'campaigns', label: 'Campaigns', icon: Megaphone },
-  { id: 'finance', label: 'Rewards & Payouts', icon: Wallet },
-  { id: 'users_biz', label: 'Users & Businesses', icon: Users },
-  { id: 'catalog', label: 'Locations & Occasions', icon: Sparkles },
-  { id: 'governance', label: 'Settings, Risk & Audit', icon: ScrollText },
+  { id: 'finance', label: 'Payouts', icon: Wallet },
+  { id: 'users_biz', label: 'Accounts', icon: Users },
+  { id: 'catalog', label: 'Catalog', icon: Sparkles },
+  { id: 'governance', label: 'Audit & Settings', icon: ScrollText },
 ] as const;
+
+function resolvePageTitle(pathname: string, adminTab: string): string {
+  if (pathname === '/' || pathname === '/feed') return 'Community Feed';
+  if (pathname === '/search') return 'Discover';
+  if (pathname === '/pricing' || pathname === '/plans') return 'Plans & Pricing';
+  if (pathname === '/studio' || pathname === '/business/studio') return 'Creative Studio';
+  if (pathname === '/wallet') return 'Wallet & Payouts';
+  if (pathname === '/referrals') return 'Referrals';
+  if (pathname === '/notifications') return 'Notifications';
+  if (pathname === '/profile') return 'Profile';
+  if (pathname === '/settings') return 'Settings & Activity';
+  if (pathname === '/login') return 'Sign in';
+  if (pathname === '/register') return 'Create account';
+  if (pathname === '/upgrade-business' || pathname === '/business/onboarding') return 'Business Setup';
+  if (pathname === '/billing' || pathname === '/business/billing') return 'Billing & Tokens';
+  if (pathname === '/business') return 'Business Overview';
+  if (pathname === '/business/campaigns') return 'Campaigns';
+  if (pathname === '/business/posts') return 'My Posts';
+  if (pathname.startsWith('/u/')) return 'Creator Profile';
+  if (pathname.startsWith('/campaigns/') || pathname.startsWith('/post/')) return 'Post Details';
+  if (pathname === '/admin') {
+    const match = ADMIN_SECTIONS.find((s) => s.id === adminTab);
+    return match ? `Admin / ${match.label}` : 'Admin Console';
+  }
+  return 'PracharSetu';
+}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const dispatch = useAppDispatch();
@@ -67,6 +95,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [dispatch, user]);
 
   const isAdmin = user?.role === 'admin';
+  const isBusiness = user?.role === 'business';
   const currentAdminTab =
     location.pathname === '/admin' ? searchParams.get('tab') || 'overview' : '';
 
@@ -75,7 +104,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   ).length;
   const linkedPendingIds = new Set(
     adminSubscriptions
-      .filter((s) => s.status === 'pending_approval' || s.paymentValidationStatus === 'pending_admin_review')
+      .filter(
+        (s) => s.status === 'pending_approval' || s.paymentValidationStatus === 'pending_admin_review',
+      )
       .map((s) => s.paymentId)
       .filter(Boolean),
   );
@@ -87,22 +118,20 @@ export function AppShell({ children }: { children: ReactNode }) {
   ).length;
   const totalPendingUpiCount = pendingSubCount + pendingDirectCount;
 
-  // Dedicated Admin sidebar links (Admin Console sections live in the sidebar dropdown above)
   const adminNav: TabItem[] = [
     { id: 'feed', to: '/feed', label: 'Feed', icon: Compass, matchPaths: ['/', '/feed'] },
     { id: 'alerts', to: '/notifications', label: 'Alerts', icon: Bell, matchPaths: ['/notifications'] },
     { id: 'settings', to: '/settings', label: 'Settings', icon: Settings, matchPaths: ['/settings', '/profile'] },
   ];
 
-  // Unified Instagram-style navigation (Business gets My Posts tab to manage their posts!)
-  const createTarget = user?.role === 'business' ? '/studio' : '/upgrade-business';
+  const createTarget = isBusiness ? '/studio' : '/upgrade-business';
   const unifiedTabs: TabItem[] = [
     {
       id: 'home',
       to: '/',
-      label: 'Home',
+      label: 'Feed',
       icon: Home,
-      matchPaths: ['/'],
+      matchPaths: ['/', '/feed'],
     },
     {
       id: 'search',
@@ -137,14 +166,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         '/settings',
         '/profile',
         '/billing',
-        '/business',
-        '/business/posts',
-        '/business/campaigns',
-        '/business/onboarding',
         '/business/billing',
+        '/business/onboarding',
         '/notifications',
       ],
     },
+  ];
+
+  const businessLinks: TabItem[] = [
+    { id: 'biz-overview', to: '/business', label: 'Overview', icon: LayoutDashboard, matchPaths: ['/business'] },
+    { id: 'biz-campaigns', to: '/business/campaigns', label: 'Campaigns', icon: Megaphone, matchPaths: ['/business/campaigns'] },
+    { id: 'biz-posts', to: '/business/posts', label: 'My Posts', icon: Sparkles, matchPaths: ['/business/posts'] },
+    { id: 'biz-billing', to: '/business/billing', label: 'Billing', icon: CreditCard, matchPaths: ['/business/billing', '/billing'] },
   ];
 
   const isTabActive = (item: TabItem) => {
@@ -160,6 +193,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const showGlobalBackArrow =
     location.pathname !== '/' &&
     location.pathname !== '/feed' &&
+    location.pathname !== '/pricing' &&
     location.pathname !== '/settings' &&
     !(isAdmin && location.pathname === '/admin');
 
@@ -174,7 +208,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   const handleTabClick = (e: React.MouseEvent, item: TabItem) => {
     if (item.requiresAuth && !user) {
       e.preventDefault();
-      setAuthActionLabel(item.id === 'create' ? 'create posts' : item.id === 'wallet' ? 'view earnings' : 'open settings');
+      setAuthActionLabel(
+        item.id === 'create'
+          ? 'create posters'
+          : item.id === 'wallet'
+            ? 'view your wallet'
+            : 'open settings',
+      );
       setAuthDialogOpen(true);
     }
   };
@@ -185,6 +225,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   const navItems = isAdmin ? adminNav : unifiedTabs;
+  const pageTitle = resolvePageTitle(location.pathname, currentAdminTab);
+  const initials = (user?.name || 'P')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || '')
+    .join('');
 
   return (
     <div className="app-shell min-h-screen bg-paper text-ink">
@@ -198,25 +244,35 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
           </Link>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2 shrink-0">
             {user ? (
               <Link
                 to="/notifications"
                 aria-label="Notifications"
                 className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-paper-2"
               >
-                <Bell className="h-5 w-5 stroke-[1.75]" />
+                <Bell className="h-4.5 w-4.5 stroke-[1.8]" />
                 {unreadCount > 0 && (
                   <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-deep px-1 text-[10px] font-bold text-accent-ink">
                     {unreadCount}
                   </span>
                 )}
               </Link>
-            ) : null}
+            ) : (
+              <Button
+                size="sm"
+                onClick={() => {
+                  setAuthActionLabel('continue');
+                  setAuthDialogOpen(true);
+                }}
+              >
+                Sign in
+              </Button>
+            )}
           </div>
         </div>
 
-        {/* Mobile/Tablet Admin Section Pills (one-by-one, no dropdown) */}
+        {/* Mobile Admin Section Strip */}
         {isAdmin && (
           <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-rule px-3 py-2">
             {ADMIN_SECTIONS.map((sec) => {
@@ -231,7 +287,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={sec.id}
                   to={`/admin?tab=${sec.id}`}
                   className={cn(
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors',
+                    'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors',
                     active
                       ? 'bg-brand-soft font-semibold text-ink'
                       : 'text-ink-2 hover:bg-paper-2 hover:text-ink',
@@ -248,7 +304,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-deep px-1 text-[10px] font-bold text-accent-ink">
                       {badge}
                     </span>
-                  )}
+                  ) : null}
                 </Link>
               );
             })}
@@ -268,19 +324,65 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </span>
               </Link>
 
-              <nav className="space-y-1 pt-1">
-                {isAdmin &&
-                  ADMIN_SECTIONS.map((sec) => {
-                    const Icon = sec.icon;
-                    const active = location.pathname === '/admin' && currentAdminTab === sec.id;
-                    const badge =
-                      sec.id === 'subscriptions' && totalPendingUpiCount > 0
-                        ? totalPendingUpiCount
-                        : undefined;
+              {/* Primary Navigation */}
+              <div className="space-y-1">
+                <p className="px-2.5 pb-1 text-[11px] font-medium text-[#64748B]">
+                  {isAdmin ? 'Admin Console' : 'Explore'}
+                </p>
+                <nav className="space-y-0.5">
+                  {isAdmin &&
+                    ADMIN_SECTIONS.map((sec) => {
+                      const Icon = sec.icon;
+                      const active = location.pathname === '/admin' && currentAdminTab === sec.id;
+                      const badge =
+                        sec.id === 'subscriptions' && totalPendingUpiCount > 0
+                          ? totalPendingUpiCount
+                          : undefined;
+                      return (
+                        <Link
+                          key={sec.id}
+                          to={`/admin?tab=${sec.id}`}
+                          className={cn(
+                            'relative flex min-h-[38px] items-center justify-between rounded-xl px-2.5 py-2 text-[13.5px] whitespace-nowrap transition-all duration-200 hover:translate-x-0.5',
+                            active
+                              ? 'font-semibold text-[#1D4ED8]'
+                              : 'font-medium text-[#475569] hover:text-[#0F172A] hover:bg-white/55',
+                          )}
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="sidebar-active-pill"
+                              transition={SPRING_SNAPPY}
+                              className="absolute inset-0 rounded-xl border border-white/90 bg-white/85 shadow-[0_8px_20px_-14px_rgba(29,78,216,0.45)] ring-1 ring-[#BFDBFE]/50"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <span className="relative z-10 flex min-w-0 items-center gap-2.5">
+                            <Icon
+                              className={cn(
+                                'h-[17px] w-[17px] shrink-0',
+                                active ? 'stroke-[2.2] text-[#1D4ED8]' : 'stroke-[1.75] text-[#64748B]',
+                              )}
+                            />
+                            <span className="truncate">{sec.label}</span>
+                          </span>
+                          {badge ? (
+                            <span className="relative z-10 font-mono text-[11px] font-semibold text-[#1D4ED8] tabular-nums">
+                              {badge}
+                            </span>
+                          ) : null}
+                        </Link>
+                      );
+                    })}
+
+                  {navItems.map((item) => {
+                    const Icon = item.icon;
+                    const active = isTabActive(item);
                     return (
-                      <Link
-                        key={sec.id}
-                        to={`/admin?tab=${sec.id}`}
+                      <NavLink
+                        key={item.id}
+                        to={item.to}
+                        onClick={(e) => handleTabClick(e, item)}
                         className={cn(
                           'flex min-h-[40px] items-center justify-between rounded-sm border-l-2 px-3 py-2 text-[14px] transition-colors',
                           active
@@ -288,19 +390,33 @@ export function AppShell({ children }: { children: ReactNode }) {
                             : 'border-transparent font-normal text-ink hover:bg-paper-2',
                         )}
                       >
-                        <span className="flex min-w-0 items-center gap-3">
+                        {active && (
+                          <motion.span
+                            layoutId="sidebar-active-pill"
+                            transition={SPRING_SNAPPY}
+                            className="absolute inset-0 rounded-xl border border-white/90 bg-white/85 shadow-[0_8px_20px_-14px_rgba(29,78,216,0.45)] ring-1 ring-[#BFDBFE]/50"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="relative z-10 flex items-center gap-2.5">
                           <Icon
                             className={cn(
                               'h-[18px] w-[18px] shrink-0',
                               active ? 'stroke-[2.2] text-accent' : 'stroke-[1.75] text-ink',
                             )}
                           />
-                          <span className="truncate">{sec.label}</span>
+                          <span>{item.label}</span>
                         </span>
-                        {badge && <Badge variant="brand">{badge}</Badge>}
-                      </Link>
+                        {item.id === 'alerts' && unreadCount > 0 ? (
+                          <span className="relative z-10 font-mono text-[11px] font-semibold text-[#1D4ED8] tabular-nums">
+                            {unreadCount}
+                          </span>
+                        ) : null}
+                      </NavLink>
                     );
                   })}
+                </nav>
+              </div>
 
                 {navItems.map((item) => {
                   const Icon = item.icon;
@@ -323,16 +439,28 @@ export function AppShell({ children }: { children: ReactNode }) {
                             'h-[18px] w-[18px] shrink-0',
                             active ? 'stroke-[2.2] text-accent' : 'stroke-[1.75] text-ink',
                           )}
-                        />
-                        <span>{item.label}</span>
-                      </span>
-                      {item.id === 'alerts' && unreadCount > 0 && (
-                        <Badge variant="brand">{unreadCount}</Badge>
-                      )}
-                    </NavLink>
-                  );
-                })}
-              </nav>
+                        >
+                          {active && (
+                            <motion.span
+                              layoutId="sidebar-active-pill"
+                              transition={SPRING_SNAPPY}
+                              className="absolute inset-0 rounded-xl border border-white/90 bg-white/85 shadow-[0_8px_20px_-14px_rgba(29,78,216,0.45)] ring-1 ring-[#BFDBFE]/50"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <Icon
+                            className={cn(
+                              'relative z-10 h-[17px] w-[17px] shrink-0',
+                              active ? 'stroke-[2.2] text-[#1D4ED8]' : 'stroke-[1.75] text-[#64748B]',
+                            )}
+                          />
+                          <span className="relative z-10">{item.label}</span>
+                        </NavLink>
+                      );
+                    })}
+                  </nav>
+                </div>
+              )}
             </div>
 
             {user && isAdmin && (
@@ -348,8 +476,27 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <LogOut className="h-4 w-4 text-muted" />
                   </Button>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="space-y-2 px-1">
+                  <Button
+                    className="w-full"
+                    size="sm"
+                    onClick={() => {
+                      setAuthActionLabel('continue');
+                      setAuthDialogOpen(true);
+                    }}
+                  >
+                    Sign in
+                  </Button>
+                  <Link
+                    to="/register"
+                    className="block text-center text-xs font-medium text-[#64748B] hover:text-[#1D4ED8]"
+                  >
+                    Create free account
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         </aside>
 
@@ -366,21 +513,78 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <ArrowLeft className="h-4.5 w-4.5" />
               </button>
             </div>
-          )}
-          {children}
-        </main>
+
+            <div className="flex shrink-0 items-center gap-3">
+              {user && !isAdmin && (
+                <Link
+                  to="/notifications"
+                  aria-label="Notifications"
+                  className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#475569] transition-colors hover:bg-white/60 hover:text-[#0F172A]"
+                >
+                  <Bell className="h-4.5 w-4.5 stroke-[1.75]" />
+                  {unreadCount > 0 && (
+                    <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#1D4ED8]" />
+                  )}
+                </Link>
+              )}
+
+              {user ? (
+                isBusiness ? (
+                  <Button asChild size="sm" variant="accent">
+                    <Link to="/studio">New poster</Link>
+                  </Button>
+                ) : isAdmin ? (
+                  <Button asChild size="sm" variant="outline">
+                    <Link to="/feed">View feed</Link>
+                  </Button>
+                ) : (
+                  <Button asChild size="sm" variant="outline">
+                    <Link to="/upgrade-business">Start business</Link>
+                  </Button>
+                )
+              ) : (
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    setAuthActionLabel('continue');
+                    setAuthDialogOpen(true);
+                  }}
+                >
+                  Sign in
+                </Button>
+              )}
+            </div>
+          </header>
+
+          {/* Main Content Viewport */}
+          <main className="mx-auto w-full min-w-0 flex-1 max-w-[1160px] px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8 lg:pb-12">
+            {showGlobalBackArrow && (
+              <div className="mb-4 lg:hidden">
+                <button
+                  type="button"
+                  aria-label="Go back"
+                  onClick={handleGoBack}
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/80 bg-white/75 text-[#0F172A] shadow-xs backdrop-blur-md transition-all hover:bg-white"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+            {children}
+          </main>
+        </div>
       </div>
 
-      {/* Unified Mobile & Tablet Bottom Tab Bar */}
+      {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Primary navigation"
         className="app-mobile-nav fixed bottom-0 left-0 right-0 z-40 flex border-t border-rule bg-sheet lg:hidden"
       >
         {(isAdmin
           ? [
-            { id: 'admin', to: '/admin', label: 'Console', icon: ShieldCheck, matchPaths: ['/admin'] },
-            ...adminNav,
-          ]
+              { id: 'admin', to: '/admin', label: 'Console', icon: ShieldCheck, matchPaths: ['/admin'] },
+              ...adminNav,
+            ]
           : navItems
         ).map((item) => {
           const Icon = item.icon;

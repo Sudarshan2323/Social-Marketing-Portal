@@ -228,7 +228,7 @@ export function BusinessCampaignsPage() {
       const shortageRupees = Math.max(1, Math.ceil((budgetPaise - walletBalancePaise) / 100));
       setTopupRupees(String(shortageRupees));
       setWalletTopupOpen(true);
-      toast.info(`Add â‚¹${shortageRupees} via UPI to fund this campaign from your Business Wallet.`);
+      toast.info(`Add ₹${shortageRupees} via UPI to fund this campaign from your Business Wallet.`);
       return;
     }
     try {
@@ -316,9 +316,9 @@ export function BusinessCampaignsPage() {
               </p>
               <p className="text-xs text-muted">
                 {pendingWalletTopupPaise > 0
-                  ? `${formatINR(pendingWalletTopupPaise)} pending Admin UTR verification â€¢ `
+                  ? `${formatINR(pendingWalletTopupPaise)} pending Admin UTR verification · `
                   : ''}
-                Add money via UPI QR (min â‚¹1) and fund campaigns atomically with zero duplicate debits.
+                Add money via UPI QR (min ₹1) and fund campaigns atomically with zero duplicate debits.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -775,9 +775,9 @@ export function BusinessCampaignsPage() {
                   </div>
                   <p className="text-[11px] text-ink-2">
                     Proposed rates: {formatINR(preview.rates.likeRewardPaisePerBlock)} per{' '}
-                    {preview.rates.likeMilestoneSize} valid likes â€¢{' '}
+                    {preview.rates.likeMilestoneSize} valid likes ·{' '}
                     {formatINR(preview.rates.viewRewardPaisePerBlock)} per{' '}
-                    {preview.rates.viewMilestoneSize} qualified views â€¢ Max exposure:{' '}
+                    {preview.rates.viewMilestoneSize} qualified views · Max exposure:{' '}
                     {formatINR(preview.maxRewardExposurePaise)}.
                   </p>
                   <p className="text-[11px] text-muted">{preview.refundPolicy}</p>
@@ -799,7 +799,7 @@ export function BusinessCampaignsPage() {
           <DialogHeader>
             <DialogTitle>Add Money to Business Wallet</DialogTitle>
             <DialogDescription>
-              Pay securely via NPCI UPI QR (min â‚¹1). Balance reflects within 24 hours once Admin validates your UTR.
+              Pay securely via NPCI UPI QR (min ₹1). Balance reflects within 24 hours once Admin validates your UTR.
             </DialogDescription>
           </DialogHeader>
           <form
@@ -831,13 +831,13 @@ export function BusinessCampaignsPage() {
                   onClick={() => setTopupRupees(amt)}
                   className="cursor-pointer rounded-full border border-rule bg-sheet px-3 py-1 text-xs font-medium hover:border-brand-line"
                 >
-                  +â‚¹{amt}
+                  +₹{amt}
                 </button>
               ))}
             </div>
             <Button type="submit" className="w-full">
               <QrCode className="h-4 w-4" />
-              Generate UPI QR for â‚¹{topupRupees || '1'}
+              Generate UPI QR for ₹{topupRupees || '1'}
             </Button>
           </form>
         </DialogContent>
@@ -934,7 +934,7 @@ export function BusinessCampaignsPage() {
       <Dialog open={Boolean(detailModal)} onOpenChange={(o) => !o && setDetailModal(null)}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
-            <DialogTitle>{detailModal?.campaignTitle} â€” Fund Ledger</DialogTitle>
+            <DialogTitle>{detailModal?.campaignTitle} — Fund Ledger</DialogTitle>
             <DialogDescription>Append-only campaign funding, fee, reserve, and refund movements.</DialogDescription>
           </DialogHeader>
           {detailModal && (

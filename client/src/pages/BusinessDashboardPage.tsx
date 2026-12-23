@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart3, Coins, Eye, Heart, Megaphone, Plus, Sparkles, Users } from 'lucide-react';
+import { BarChart3, Coins, Eye, Megaphone, Plus, Sparkles, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { AnimatedNumber, StaggerGroup, StaggerItem } from '@/components/motion';
 import { EmptyState, SkeletonGrid, StatusBadge } from '@/components/shared';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,8 +27,8 @@ export function BusinessDashboardPage() {
     return (
       <EmptyState
         title="Complete your business onboarding"
-        description="Set up your business name, category, location, and brand assets before creating AI creatives or funding campaigns."
-        actionLabel="Start Business Onboarding"
+        description="Set up your business name, category, location, and brand details before creating posters or funding campaigns."
+        actionLabel="Start business onboarding"
         onAction={() => window.location.assign('/business/onboarding')}
       />
     );
@@ -47,17 +48,17 @@ export function BusinessDashboardPage() {
             {profile.categoryName} â€¢ {profile.location.label}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           <Button variant="outline" size="sm" asChild>
             <Link to="/business/studio">
               <Sparkles className="h-4 w-4 text-accent" />
               Open AI Studio
             </Link>
           </Button>
-          <Button size="sm" asChild>
+          <Button variant="accent" size="sm" asChild>
             <Link to="/business/campaigns">
               <Plus className="h-4 w-4" />
-              New Campaign
+              New campaign
             </Link>
           </Button>
         </div>
@@ -67,16 +68,16 @@ export function BusinessDashboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning-line bg-warning-soft p-4 text-xs text-warning">
           <div>
             <p className="font-semibold">
-              {isExpired ? 'Subscription Expired' : 'Activate Business Subscription'}
+              {isExpired ? 'Subscription expired' : 'Activate business subscription'}
             </p>
             <p className="mt-0.5 text-warning">
               {isExpired
-                ? 'Post creation, editing, and publishing are disabled until renewed. Existing published posts remain live.'
-                : 'Purchase and validate a business package to enable direct post & campaign publishing.'}
+                ? 'Post creation, editing, and publishing are paused until renewed. Existing posts stay live.'
+                : 'Purchase and validate a plan to unlock direct post and campaign publishing.'}
             </p>
           </div>
           <Button size="sm" asChild>
-            <Link to="/billing">Renew Subscription</Link>
+            <Link to="/billing">Renew subscription</Link>
           </Button>
         </div>
       )}
@@ -149,7 +150,9 @@ export function BusinessDashboardPage() {
                 <BarChart3 className="h-5 w-5 text-accent" />
                 Campaign Engagement Breakdown
               </CardTitle>
-              <CardDescription>Server-verified likes, qualified views, and shares per campaign.</CardDescription>
+              <CardDescription>
+                Verified likes and qualified views across active and recent campaigns.
+              </CardDescription>
             </CardHeader>
             <CardContent className="h-64 overflow-hidden">
               <ResponsiveContainer width="100%" height="100%">
@@ -157,7 +160,9 @@ export function BusinessDashboardPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--color-rule)" />
                   <XAxis
                     dataKey="title"
-                    tick={{ fontSize: 10 }}
+                    tick={{ fontSize: 11, fill: '#64748B' }}
+                    axisLine={{ stroke: '#E2E8F0' }}
+                    tickLine={false}
                     tickFormatter={(v) => String(v).slice(0, 14)}
                   />
                   <YAxis tick={{ fontSize: 11 }} />
@@ -171,10 +176,10 @@ export function BusinessDashboardPage() {
 
           <Card className="lg:col-span-5">
             <CardHeader>
-              <CardTitle>Location Reach</CardTitle>
+              <CardTitle>Location reach</CardTitle>
               <CardDescription>Performance grouped by targeted regions.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="divide-y divide-[#F1F5F9]">
               {analytics.locationPerformance.map((loc) => (
                 <div
                   key={loc.label}
@@ -198,18 +203,18 @@ export function BusinessDashboardPage() {
       {/* Recent Campaigns */}
       <Card>
         <CardHeader>
-          <CardTitle>Recent Campaigns</CardTitle>
+          <CardTitle>Recent campaigns</CardTitle>
         </CardHeader>
         <CardContent>
           {campaigns.length === 0 ? (
             <EmptyState
               title="No campaigns launched yet"
-              description="Design a poster in AI Studio, then launch and fund a location-targeted campaign."
-              actionLabel="Create First Campaign"
+              description="Design a poster in Creative Studio, then launch and fund a location-targeted campaign."
+              actionLabel="Create first campaign"
               onAction={() => window.location.assign('/business/campaigns')}
             />
           ) : (
-            <div className="space-y-2.5">
+            <div className="divide-y divide-[#F1F5F9]">
               {campaigns.slice(0, 5).map((c) => (
                 <div
                   key={c.id}

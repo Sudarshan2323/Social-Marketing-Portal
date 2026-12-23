@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { AlertTriangle, Check, Inbox, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -23,9 +24,9 @@ export function BrandMark({
       aria-hidden="true"
       className="shrink-0"
     >
-      <path d="M5.5 19L10 5" stroke={color} strokeWidth="2.8" strokeLinecap="round" />
-      <path d="M10.5 19L15 5" stroke={color} strokeWidth="2.8" strokeLinecap="round" />
-      <path d="M15.5 19L20 5" stroke={color} strokeWidth="2.8" strokeLinecap="round" />
+      <path d="M5 18.5L9.5 5.5" stroke={color} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M10.5 18.5L15 5.5" stroke={color} strokeWidth="2.6" strokeLinecap="round" opacity="0.72" />
+      <path d="M16 18.5L19.5 8.5" stroke={color} strokeWidth="2.6" strokeLinecap="round" opacity="0.45" />
     </svg>
   );
 }
@@ -90,16 +91,15 @@ export function VerificationProgressTracker({
 
   const baseDateLabel = submittedAt ? fmtDate(safeBaseMs) : null;
 
-  // Determine exact vertical timeline progress (0-indexed)
   let completedThrough = -1;
-  let activeRow = 0; // Highlighted tinted band row
+  let activeRow = 0;
 
   if (isPayment) {
     if (status === 'created') {
       completedThrough = 0;
       activeRow = 0;
     } else if (status === 'authorized') {
-      completedThrough = 2; // Steps 0,1,2 checked visually with active band on step 2 (Bank Check) & soft dot below toward Step 3
+      completedThrough = 2;
       activeRow = 2;
     } else if (isComplete) {
       completedThrough = 3;
@@ -110,7 +110,7 @@ export function VerificationProgressTracker({
     }
   } else {
     if (status === 'requested') {
-      completedThrough = 1; // Step 0 reserved + Step 1 Admin Review active band, soft dot below toward Step 2
+      completedThrough = 1;
       activeRow = 1;
     } else if (status === 'approved' || status === 'processing') {
       completedThrough = 2;
@@ -126,28 +126,39 @@ export function VerificationProgressTracker({
 
   const steps = isPayment
     ? [
-      {
-        label: baseDateLabel ? `Order Created, ${baseDateLabel}` : 'Order Created',
-        sublabel: null,
-      },
-      {
-        label: baseDateLabel ? `UTR Submitted, ${baseDateLabel}` : 'UTR Submitted',
-        sublabel: reference ? `Ref/UTR: ${reference}` : null,
-      },
-      {
-        label:
-          isRejected && activeRow === 2
-            ? 'Bank Verification Rejected'
-            : status === 'authorized'
-              ? 'Verifying within 24 Hours'
-              : isComplete
-                ? 'Bank Verification Confirmed'
-                : 'Verify within 24 Hours',
-        sublabel:
-          isRejected && activeRow === 2
-            ? rejectionReason || 'Could not confirm bank credit for this UTR.'
-            : status === 'authorized'
-              ? 'Verify and reflect payment within 24 hours'
+        {
+          label: baseDateLabel ? `Order Created, ${baseDateLabel}` : 'Order Created',
+          sublabel: null,
+        },
+        {
+          label: baseDateLabel ? `UTR Submitted, ${baseDateLabel}` : 'UTR Submitted',
+          sublabel: reference ? `Ref/UTR: ${reference}` : null,
+        },
+        {
+          label:
+            isRejected && activeRow === 2
+              ? 'Bank Verification Rejected'
+              : status === 'authorized'
+                ? 'Verifying within 24 Hours'
+                : isComplete
+                  ? 'Bank Verification Confirmed'
+                  : 'Verify within 24 Hours',
+          sublabel:
+            isRejected && activeRow === 2
+              ? rejectionReason || 'Could not confirm bank credit for this UTR.'
+              : status === 'authorized'
+                ? 'Verify and reflect payment within 24 hours'
+                : null,
+        },
+        {
+          label: isComplete
+            ? status === 'simulated_paid'
+              ? `Credited (Sandbox Simulated), ${baseDateLabel ?? 'Completed'}`
+              : `Credited & Active, ${baseDateLabel ?? 'Completed'}`
+            : `Credited & Active, Expected ${fmtExpected(24)}`,
+          sublabel:
+            status === 'simulated_paid'
+              ? 'Sandbox mode — no real bank transfer occurred.'
               : null,
       },
       {
@@ -235,7 +246,6 @@ export function VerificationProgressTracker({
           const isHighlighted = idx === activeRow && !isComplete;
           const isAfterTransitionDot = showTransitionDotAfterActive && idx === activeRow + 1;
 
-          // Color of the rail segment directly above the circle and directly below the circle
           const topRailColor =
             idx === 0
               ? null
@@ -258,18 +268,17 @@ export function VerificationProgressTracker({
               className="relative"
             >
               <div
-                className={`relative flex items-stretch gap-3.5 rounded-xl px-2.5 ${isHighlighted ? activeRowBg : ''
-                  }`}
+                className={`relative flex items-stretch gap-3.5 rounded-lg px-2.5 transition-colors ${
+                  isHighlighted ? activeRowBg : ''
+                }`}
               >
                 {/* Left vertical rail column (stretches to exact row height â€” zero gaps on mobile wrap) */}
                 <div className="relative flex w-6 shrink-0 flex-col items-center">
-                  {/* Top connector from row top edge down to circle */}
                   <span
                     aria-hidden="true"
-                    className={`w-[2.5px] ${compact ? 'h-2.5' : 'h-3'} ${topRailColor ?? 'bg-transparent'}`}
+                    className={`w-[2px] ${compact ? 'h-2.5' : 'h-3'} ${topRailColor ?? 'bg-transparent'}`}
                   />
 
-                  {/* Step node circle */}
                   <span
                     className={`relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full shadow-none ${isFailNode
                       ? 'bg-danger text-accent-ink'
@@ -279,26 +288,21 @@ export function VerificationProgressTracker({
                       }`}
                   >
                     {isFailNode ? (
-                      <X className="h-3.5 w-3.5 stroke-[3]" />
+                      <X className="h-3 w-3 stroke-[3]" />
                     ) : isDone ? (
-                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      <Check className="h-3 w-3 stroke-[3]" />
                     ) : (
                       <span className="h-1.5 w-1.5 rounded-full bg-transparent" />
                     )}
                   </span>
 
-                  {/* Bottom connector from circle straight to row bottom edge */}
                   <span
                     aria-hidden="true"
-                    className={`min-h-[10px] w-[2.5px] flex-1 ${bottomRailColor ?? 'bg-transparent'}`}
+                    className={`min-h-[10px] w-[2px] flex-1 ${bottomRailColor ?? 'bg-transparent'}`}
                   />
                 </div>
 
-                {/* Right step text */}
-                <div
-                  className={`min-w-0 flex-1 ${compact ? 'py-2' : 'py-2.5'
-                    }`}
-                >
+                <div className={`min-w-0 flex-1 ${compact ? 'py-2' : 'py-2.5'}`}>
                   <p
                     className={`text-[13px] leading-snug sm:text-sm ${isFailNode
                       ? 'font-semibold text-danger'
@@ -326,27 +330,30 @@ export function VerificationProgressTracker({
                 </div>
               </div>
 
-              {/* Seamless inter-row spacer / transition halo dot row matching reference image */}
               {!isLast && (
                 <div aria-hidden="true" className="relative flex px-2.5">
                   <div
-                    className={`flex w-6 shrink-0 flex-col items-center ${showTransitionDotAfterActive && idx === activeRow ? 'h-9' : compact ? 'h-2.5' : 'h-3.5'
-                      }`}
+                    className={`flex w-6 shrink-0 flex-col items-center ${
+                      showTransitionDotAfterActive && idx === activeRow
+                        ? 'h-8'
+                        : compact
+                          ? 'h-2.5'
+                          : 'h-3'
+                    }`}
                   >
                     {showTransitionDotAfterActive && idx === activeRow ? (
                       <>
-                        <span className={`w-[2.5px] flex-1 ${accentLine}`} />
+                        <span className={`w-[2px] flex-1 ${accentLine}`} />
                         <span
-                          className={`relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${accentHalo}`}
+                          className={`relative z-10 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full ${accentHalo}`}
                         >
-                          <span className={`h-2 w-2 rounded-full ${accentBg}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full ${accentBg}`} />
                         </span>
                         <span className="w-[2.5px] flex-1 bg-rule" />
                       </>
                     ) : (
                       <span
-                        className={`h-full w-[2.5px] ${bottomRailColor ?? 'bg-transparent'
-                          }`}
+                        className={`h-full w-[2px] ${bottomRailColor ?? 'bg-transparent'}`}
                       />
                     )}
                   </div>
@@ -379,11 +386,11 @@ export function EmptyState({
       <h3 className="font-display text-base font-semibold text-ink">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-muted">{description}</p>
       {actionLabel && onAction && (
-        <Button className="mt-4" size="sm" onClick={onAction}>
+        <Button className="mt-5" size="sm" onClick={onAction}>
           {actionLabel}
         </Button>
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -405,7 +412,7 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: (
 
 export function SkeletonGrid({ count = 3 }: { count?: number }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="animate-pulse rounded-2xl border border-rule bg-sheet p-5">
           <div className="h-40 rounded-xl bg-paper-3/70" />
@@ -453,7 +460,7 @@ export function LocationSelector({
       : allCities;
 
   return (
-    <div className={`grid gap-2.5 ${compact ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 md:grid-cols-3'}`}>
+    <div className={`grid gap-3 ${compact ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-1 md:grid-cols-3'}`}>
       <div>
         <label className="mb-1 block text-xs font-medium text-ink">State</label>
         <Select
