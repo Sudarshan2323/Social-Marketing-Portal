@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { BrandMark } from '@/components/shared';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -66,17 +65,17 @@ export function AuthPromptDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader className="items-center text-center">
-          <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-[#F2541B]">
+          <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F172A]">
             <BrandMark color="#FFFFFF" size={18} />
           </div>
           <DialogTitle>Sign in to {actionLabel}</DialogTitle>
           <DialogDescription>
-            Log in or pick a demo account to like, comment, and share posts.
+            Log in or try a demo account to like, comment, and share posts.
           </DialogDescription>
         </DialogHeader>
 
         <form
-          className="space-y-2.5"
+          className="space-y-3"
           onSubmit={(e) => {
             e.preventDefault();
             void submitLogin(identifier, password);
@@ -100,12 +99,9 @@ export function AuthPromptDialog({
           </Button>
         </form>
 
-        <div className="space-y-2 border-t border-[#E8E8EC] pt-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#111111]">One-Click Demo Accounts</span>
-            <Badge variant="warning">Demo</Badge>
-          </div>
-          <div className="grid grid-cols-3 gap-1.5">
+        <div className="mt-4 space-y-2.5 border-t border-[#E2E8F0] pt-4">
+          <p className="text-xs font-medium text-[#64748B]">Quick demo access</p>
+          <div className="grid grid-cols-3 gap-2">
             <Button
               type="button"
               variant="outline"
@@ -133,12 +129,12 @@ export function AuthPromptDialog({
           </div>
         </div>
 
-        <p className="text-center text-xs text-[#6B7280]">
+        <p className="mt-4 text-center text-xs text-[#64748B]">
           New here?{' '}
           <Link
             to="/register"
             onClick={() => onOpenChange(false)}
-            className="font-semibold text-[#F2541B] hover:underline"
+            className="font-semibold text-[#1D4ED8] hover:underline"
           >
             Create an account
           </Link>

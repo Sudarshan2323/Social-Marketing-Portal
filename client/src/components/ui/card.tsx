@@ -7,7 +7,7 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
       <div
         ref={ref}
         className={cn(
-          'min-w-0 rounded-3xl border border-[#E8E8EC] bg-white text-[#111111] shadow-[0_2px_10px_-4px_rgba(17,17,17,0.04)]',
+          'ps-glass-panel min-w-0 rounded-2xl text-[#0F172A] transition-all duration-200 hover:shadow-[0_18px_42px_-24px_rgba(15,23,42,0.22),0_0_0_1px_rgba(148,163,184,0.24),inset_0_1px_0_rgba(255,255,255,0.95)]',
           className,
         )}
         {...props}
@@ -18,22 +18,27 @@ export const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDi
 Card.displayName = 'Card';
 
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col space-y-1.5 p-4 pb-3 sm:p-6 sm:pb-3', className)} {...props} />;
+  return (
+    <div
+      className={cn('flex flex-col space-y-1.5 p-5 pb-3 sm:p-6 sm:pb-3', className)}
+      {...props}
+    />
+  );
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn('font-display text-lg font-bold leading-snug text-[#111111]', className)}
+      className={cn('font-display text-lg font-semibold leading-snug text-[#0F172A]', className)}
       {...props}
     />
   );
 }
 
 export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-sm text-[#6B7280]', className)} {...props} />;
+  return <p className={cn('text-sm leading-relaxed text-[#64748B]', className)} {...props} />;
 }
 
 export function CardContent({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-4 pt-2 sm:p-6 sm:pt-2', className)} {...props} />;
+  return <div className={cn('p-5 pt-2 sm:p-6 sm:pt-2', className)} {...props} />;
 }

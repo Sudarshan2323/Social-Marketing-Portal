@@ -63,7 +63,7 @@ export function UserProfilePage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-2xl space-y-5">
-        <div className="h-32 animate-pulse rounded-3xl bg-[#EAEAEF]" />
+        <div className="h-32 animate-pulse rounded-2xl bg-[#EAEAEF]" />
         <div className="grid grid-cols-3 gap-1.5">
           {Array.from({ length: 6 }).map((_, idx) => (
             <div key={idx} className="aspect-square animate-pulse rounded-lg bg-[#EAEAEF]" />
@@ -75,11 +75,11 @@ export function UserProfilePage() {
 
   if (error || !data) {
     return (
-      <div className="mx-auto max-w-md rounded-2xl border border-[#E8E8EC] bg-white px-6 py-12 text-center">
-        <p className="text-sm font-semibold text-[#111111]">{error || 'Account not found'}</p>
+      <div className="mx-auto max-w-md rounded-2xl border border-[#E2E8F0] bg-white px-6 py-12 text-center">
+        <p className="text-sm font-semibold text-[#0F172A]">{error || 'Account not found'}</p>
         <Link
           to="/search"
-          className="mt-3 inline-block text-xs font-semibold text-[#F2541B] hover:underline"
+          className="mt-3 inline-block text-xs font-semibold text-[#1D4ED8] hover:underline"
         >
           Search other accounts
         </Link>
@@ -97,13 +97,13 @@ export function UserProfilePage() {
     .toUpperCase();
 
   return (
-    <div className="mx-auto max-w-2xl overflow-hidden rounded-3xl border border-[#E8E8EC] bg-white shadow-[0_4px_24px_-12px_rgba(17,17,17,0.06)]">
+    <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_4px_24px_-12px_rgba(17,17,17,0.06)]">
       {/* Instagram-style Profile Header */}
       <div className="space-y-4 px-5 pb-5 pt-6 sm:px-7">
         <div className="flex items-center gap-5 sm:gap-7">
           <div
             className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-full p-[3px] sm:h-24 sm:w-24 ${
-              isBiz ? 'bg-gradient-to-tr from-[#F2541B] to-[#EA580C]' : 'bg-[#E5E7EB]'
+              isBiz ? 'bg-gradient-to-tr from-[#1D4ED8] to-[#1D4ED8]' : 'bg-[#E5E7EB]'
             }`}
           >
             {account.avatarUrl ? (
@@ -113,7 +113,7 @@ export function UserProfilePage() {
                 className="h-full w-full rounded-full bg-white object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-white font-display text-xl font-bold text-[#111111] sm:text-2xl">
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-white font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
                 {initials || 'U'}
               </div>
             )}
@@ -121,7 +121,7 @@ export function UserProfilePage() {
 
           <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="truncate font-display text-lg font-bold text-[#111111] sm:text-xl">
+              <h1 className="truncate font-display text-lg font-bold text-[#0F172A] sm:text-xl">
                 {account.handle}
               </h1>
               <Badge variant={isBiz ? 'brand' : 'neutral'} className="text-[10px]">
@@ -139,43 +139,43 @@ export function UserProfilePage() {
 
             <div className="flex items-center gap-5 text-xs sm:gap-7 sm:text-sm tabular-nums">
               <div>
-                <span className="font-bold text-[#111111]">{stats.postsCount}</span>{' '}
-                <span className="text-[#6B7280]">{stats.postsCount === 1 ? 'post' : 'posts'}</span>
+                <span className="font-bold text-[#0F172A]">{stats.postsCount}</span>{' '}
+                <span className="text-[#64748B]">{stats.postsCount === 1 ? 'post' : 'posts'}</span>
               </div>
               <div>
-                <span className="font-bold text-[#111111]">
+                <span className="font-bold text-[#0F172A]">
                   {stats.totalLikes.toLocaleString('en-IN')}
                 </span>{' '}
-                <span className="text-[#6B7280]">likes</span>
+                <span className="text-[#64748B]">likes</span>
               </div>
               <div>
-                <span className="font-bold text-[#111111]">
+                <span className="font-bold text-[#0F172A]">
                   {stats.totalViews.toLocaleString('en-IN')}
                 </span>{' '}
-                <span className="text-[#6B7280]">views</span>
+                <span className="text-[#64748B]">views</span>
               </div>
             </div>
           </div>
         </div>
 
         <div className="space-y-1 text-xs sm:text-sm">
-          <p className="font-semibold text-[#111111]">
+          <p className="font-semibold text-[#0F172A]">
             {isBiz && account.businessName ? account.businessName : account.name}
           </p>
           {account.categoryName && (
-            <p className="text-xs font-medium text-[#F2541B]">{account.categoryName}</p>
+            <p className="text-xs font-medium text-[#1D4ED8]">{account.categoryName}</p>
           )}
-          {account.bio && <p className="leading-relaxed text-[#4B5563]">{account.bio}</p>}
-          <p className="flex items-center gap-1 pt-0.5 text-xs text-[#6B7280]">
-            <MapPin className="h-3 w-3 text-[#EA580C]" />
+          {account.bio && <p className="leading-relaxed text-[#475569]">{account.bio}</p>}
+          <p className="flex items-center gap-1 pt-0.5 text-xs text-[#64748B]">
+            <MapPin className="h-3 w-3 text-[#1D4ED8]" />
             <span>{account.locationLabel}</span>
           </p>
         </div>
       </div>
 
       {/* Posts Grid Tab Bar */}
-      <div className="flex justify-center border-t border-[#E8E8EC]">
-        <div className="inline-flex items-center gap-1.5 border-t-2 border-[#111111] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#111111]">
+      <div className="flex justify-center border-t border-[#E2E8F0]">
+        <div className="inline-flex items-center gap-1.5 border-t-2 border-[#0F172A] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
           <Grid3X3 className="h-4 w-4" />
           Posts
         </div>
@@ -183,14 +183,14 @@ export function UserProfilePage() {
 
       {/* Instagram 3-Column Posts Grid */}
       {posts.length === 0 ? (
-        <div className="border-t border-[#F1F1F4] px-6 py-14 text-center">
-          <p className="text-sm font-semibold text-[#111111]">No posts yet</p>
-          <p className="mt-1 text-xs text-[#6B7280]">
+        <div className="border-t border-[#F1F5F9] px-6 py-14 text-center">
+          <p className="text-sm font-semibold text-[#0F172A]">No posts yet</p>
+          <p className="mt-1 text-xs text-[#64748B]">
             Published posts from {account.handle} will appear here.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-3 gap-0.5 bg-[#FAFAFC] p-0.5 sm:gap-1.5 sm:p-1.5">
+        <div className="grid grid-cols-3 gap-0.5 bg-[#F8FAFC] p-0.5 sm:gap-1.5 sm:p-1.5">
           {posts.map((post) => (
             <Link
               key={post.id}

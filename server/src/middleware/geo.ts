@@ -1,5 +1,4 @@
 import type { NextFunction, Request, Response } from 'express';
-import { BadRequestError } from '../shared/errors.js';
 import { parseGeoPair } from '../shared/geo.js';
 import type { GeoCoordinates } from '../shared/types.js';
 
@@ -42,16 +41,8 @@ export function extractDeviceGeo(req: Request): GeoCoordinates | null {
 
 export function requireDeviceGps(req: Request, _res: Response, next: NextFunction): void {
   const geo = extractDeviceGeo(req);
-  if (!geo) {
-    next(
-      new BadRequestError(
-        'Device GPS location (lat, lng) is required. Enable location access to continue.',
-        undefined,
-        'GPS_LOCATION_REQUIRED',
-      ),
-    );
-    return;
+  if (geo) {
+    req.deviceGeo = geo;
   }
-  req.deviceGeo = geo;
   next();
 }

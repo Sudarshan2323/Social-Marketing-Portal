@@ -1,25 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-brand: #f2541b;
-  --color-brand-hover: #dc4610;
-  --color-brand-soft: #fff3ed;
+
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+  --color-hairline: #e2e8f0;
+
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --color-brand-soft: #eff6ff;
+  --color-brand-border: #bfdbfe;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #f7f7f9;
-    color: #111111;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 
   .tabular-nums {
@@ -27,35 +48,154 @@
   }
 }
 
-/* Faint architectural grid matching the clean Montra SaaS surface */
-.montra-grid-bg {
-  background-color: #fbfbfc;
+/* Subtle architectural grid reserved for editorial hero and pricing canvas */
+.ps-canvas-grid {
+  background-color: #f8fafc;
   background-image:
-    linear-gradient(to right, rgba(17, 17, 17, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Subtle top orange glow reserved for featured cards */
+/* Keep legacy class hooks mapped cleanly to the new Cobalt + Slate system */
+.montra-grid-bg {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.ps-featured-surface,
 .montra-featured-card {
-  border-color: #ffd5be;
-  background: linear-gradient(180deg, #fff4ee 0%, #ffffff 42%, #ffffff 100%);
-  box-shadow: 0 14px 36px -18px rgba(242, 84, 27, 0.28);
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%, #ffffff 100%);
+  box-shadow: 0 18px 40px -24px rgba(29, 78, 216, 0.25);
 }
 
-/* Tactile orange pill CTA matching reference */
+.ps-primary-btn,
 .montra-orange-cta {
-  background: linear-gradient(180deg, #ff6c33 0%, #f2541b 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 6px 16px -6px rgba(242, 84, 27, 0.45);
+  background: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
 }
 
+.ps-primary-btn:hover,
 .montra-orange-cta:hover {
-  background: linear-gradient(180deg, #f96228 0%, #dc4610 100%);
+  background: #1d4ed8;
+  box-shadow: 0 8px 20px -10px rgba(29, 78, 216, 0.45);
 }
 
-/* Hide scrollbars globally while keeping scrolling fully functional */
+.ps-accent-btn {
+  background: #1d4ed8;
+  box-shadow: 0 8px 20px -10px rgba(29, 78, 216, 0.48);
+}
+
+.ps-accent-btn:hover {
+  background: #1e40af;
+}
+
+/* Glassmorphism surface primitives */
+.ps-glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 12px 36px -22px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(148, 163, 184, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ps-glass-strong {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 44px -26px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(148, 163, 184, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.ps-glass-nav {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+/* Soft ambient floating drift for background mesh orbs */
+@keyframes ps-orb-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, 26px, 0) scale(1.08);
+  }
+}
+
+@keyframes ps-orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-32px, -22px, 0) scale(1.06);
+  }
+}
+
+@keyframes ps-orb-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -30px, 0) scale(1.05);
+  }
+}
+
+.ps-orb-a {
+  animation: ps-orb-drift-a 16s ease-in-out infinite;
+}
+
+.ps-orb-b {
+  animation: ps-orb-drift-b 19s ease-in-out infinite;
+}
+
+.ps-orb-c {
+  animation: ps-orb-drift-c 22s ease-in-out infinite;
+}
+
+/* Refined shimmer skeleton animation */
+@keyframes ps-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ps-shimmer {
+  background: linear-gradient(90deg, rgba(241, 245, 249, 0.8) 25%, rgba(226, 232, 240, 0.9) 50%, rgba(241, 245, 249, 0.8) 75%);
+  background-size: 200% 100%;
+  animation: ps-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ps-shimmer,
+  .ps-orb-a,
+  .ps-orb-b,
+  .ps-orb-c {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars cleanly while keeping full scrolling */
+.no-scrollbar,
 html,
 body,
 * {
@@ -63,6 +203,7 @@ body,
   -ms-overflow-style: none;
 }
 
+.no-scrollbar::-webkit-scrollbar,
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
 *::-webkit-scrollbar {

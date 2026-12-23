@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownToLine, Clock, Plus, ShieldCheck, Wallet } from 'lucide-react';
 import { toast } from 'sonner';
+import { AnimatedNumber, StaggerGroup, StaggerItem } from '@/components/motion';
 import { EmptyState, SkeletonGrid, StatusBadge, VerificationProgressTracker } from '@/components/shared';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Input, Select } from '@/components/ui/input';
 import { formatDateTime, formatINR } from '@/lib/format';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -55,7 +62,7 @@ export function WalletPage() {
       setUpiHandle('');
       setAccountNumber('');
       setIfscCode('');
-      toast.success('Payout details saved with masked storage');
+      toast.success('Payout details saved securely');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Unable to save payout method');
     }
@@ -84,102 +91,129 @@ export function WalletPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111111]">Earnings &amp; Wallet</h1>
-          <p className="mt-0.5 text-sm text-[#4B5563]">
-            Only approved available earnings can be withdrawn to your UPI or bank account.
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+            Wallet &amp; payouts
+          </h1>
+          <p className="text-sm text-[#64748B]">
+            Withdraw approved campaign earnings directly to your verified UPI ID or bank account.
           </p>
         </div>
         <Button size="sm" variant="outline" onClick={() => setPayoutModalOpen(true)}>
           <Plus className="h-4 w-4" />
-          Add UPI / Bank Method
+          Add payout method
         </Button>
       </div>
 
-      {/* Wallet Buckets */}
+      {/* Wallet KPI Strip */}
       {wallet && (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          <Card className="border-teal-200 bg-teal-50/60">
-            <CardContent className="p-4">
-              <p className="text-xs font-medium text-teal-900">Available Balance</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-[#0F766E] tabular-nums">
-                {formatINR(wallet.availablePaise)}
-              </p>
-              <p className="mt-1 text-[11px] text-teal-800">Withdrawable now</p>
-            </CardContent>
-          </Card>
+        <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6" stagger={0.04}>
+          <StaggerItem>
+            <Card className="border-[#BFDBFE] bg-[#EFF6FF]/65 h-full">
+              <CardContent className="p-4">
+                <p className="text-xs font-medium text-[#1E40AF]">Available</p>
+                <p className="mt-2 font-mono text-2xl font-semibold text-[#1D4ED8] tabular-nums">
+                  <AnimatedNumber value={wallet.availablePaise} formatter={(v) => formatINR(v)} />
+                </p>
+                <p className="mt-1 text-[11px] text-[#3B82F6]">Withdrawable now</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
 
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-xs font-medium text-[#6B7280]">Approved Earnings</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-[#111111] tabular-nums">
-                {formatINR(wallet.approvedPaise ?? wallet.availablePaise + wallet.withdrawnTotalPaise)}
-              </p>
-              <p className="mt-1 text-[11px] text-[#6B7280]">Total approved milestones</p>
-            </CardContent>
-          </Card>
+          <StaggerItem>
+            <Card className="h-full">
+              <CardContent className="p-4">
+                <p className="text-xs font-medium text-[#64748B]">Approved</p>
+                <p className="mt-2 font-mono text-2xl font-semibold text-[#0F172A] tabular-nums">
+                  <AnimatedNumber
+                    value={wallet.approvedPaise ?? wallet.availablePaise + wallet.withdrawnTotalPaise}
+                    formatter={(v) => formatINR(v)}
+                  />
+                </p>
+                <p className="mt-1 text-[11px] text-[#64748B]">Verified milestones</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
 
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-xs font-medium text-[#6B7280]">Pending Review</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-amber-700 tabular-nums">
-                {formatINR(wallet.pendingReviewPaise)}
-              </p>
-              <p className="mt-1 text-[11px] text-[#6B7280]">Cannot withdraw yet</p>
-            </CardContent>
-          </Card>
+          <StaggerItem>
+            <Card className="h-full">
+              <CardContent className="p-4">
+                <p className="text-xs font-medium text-[#64748B]">Pending review</p>
+                <p className="mt-2 font-mono text-2xl font-semibold text-[#B45309] tabular-nums">
+                  <AnimatedNumber value={wallet.pendingReviewPaise} formatter={(v) => formatINR(v)} />
+                </p>
+                <p className="mt-1 text-[11px] text-[#64748B]">Under verification</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
 
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-xs font-medium text-[#6B7280]">Reserved for Payout</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-[#111111] tabular-nums">
-                {formatINR(wallet.reservedForWithdrawalPaise)}
-              </p>
-              <p className="mt-1 text-[11px] text-[#6B7280]">Awaiting settlement</p>
-            </CardContent>
-          </Card>
+          <StaggerItem>
+            <Card className="h-full">
+              <CardContent className="p-4">
+                <p className="text-xs font-medium text-[#64748B]">Reserved</p>
+                <p className="mt-2 font-mono text-2xl font-semibold text-[#0F172A] tabular-nums">
+                  <AnimatedNumber
+                    value={wallet.reservedForWithdrawalPaise}
+                    formatter={(v) => formatINR(v)}
+                  />
+                </p>
+                <p className="mt-1 text-[11px] text-[#64748B]">Awaiting settlement</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
 
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-xs font-medium text-[#6B7280]">Withdrawn Total</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-[#111111] tabular-nums">
-                {formatINR(wallet.withdrawnTotalPaise)}
-              </p>
-              <p className="mt-1 text-[11px] text-[#6B7280]">Settled payouts</p>
-            </CardContent>
-          </Card>
+          <StaggerItem>
+            <Card className="h-full">
+              <CardContent className="p-4">
+                <p className="text-xs font-medium text-[#64748B]">Withdrawn</p>
+                <p className="mt-2 font-mono text-2xl font-semibold text-[#047857] tabular-nums">
+                  <AnimatedNumber
+                    value={wallet.withdrawnTotalPaise}
+                    formatter={(v) => formatINR(v)}
+                  />
+                </p>
+                <p className="mt-1 text-[11px] text-[#64748B]">Settled payouts</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
 
-          <Card>
-            <CardContent className="p-4">
-              <p className="text-xs font-medium text-[#6B7280]">Rejected / Reversed</p>
-              <p className="mt-1.5 font-mono text-2xl font-bold text-rose-700 tabular-nums">
-                {formatINR(wallet.rejectedOrReversedPaise)}
-              </p>
-              <p className="mt-1 text-[11px] text-[#6B7280]">Excluded from balance</p>
-            </CardContent>
-          </Card>
-        </div>
+          <StaggerItem>
+            <Card className="h-full">
+              <CardContent className="p-4">
+                <p className="text-xs font-medium text-[#64748B]">Reversed</p>
+                <p className="mt-2 font-mono text-2xl font-semibold text-[#BE123C] tabular-nums">
+                  <AnimatedNumber
+                    value={wallet.rejectedOrReversedPaise}
+                    formatter={(v) => formatINR(v)}
+                  />
+                </p>
+                <p className="mt-1 text-[11px] text-[#64748B]">Excluded from balance</p>
+              </CardContent>
+            </Card>
+          </StaggerItem>
+        </StaggerGroup>
       )}
 
-      {/* Withdrawal Form + Saved Payout Details */}
+      {/* Withdrawal Form + History */}
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ArrowDownToLine className="h-5 w-5 text-[#F2541B]" />
-              Request Withdrawal
+              <ArrowDownToLine className="h-4.5 w-4.5 text-[#1D4ED8]" />
+              Request withdrawal
             </CardTitle>
             <CardDescription>
-              Minimum withdrawal: {formatINR(minWithdrawalPaise)}. Valid amounts are reserved immediately and paid manually within 24â€“48 hours (sandbox mode marks payouts as simulated_paid).
+              Minimum {formatINR(minWithdrawalPaise)}. Amounts are reserved immediately and settled
+              within 24–48 hours.
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-3" onSubmit={handleWithdraw}>
+            <form className="space-y-4" onSubmit={handleWithdraw}>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">
-                  Amount (â‚¹ INR)
+                <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                  Amount (INR)
                 </label>
                 <Input
                   type="number"
@@ -187,13 +221,14 @@ export function WalletPage() {
                   step="1"
                   value={withdrawRupees}
                   onChange={(e) => setWithdrawRupees(e.target.value)}
+                  className="font-mono tabular-nums"
                   required
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">
-                  Payout Method (Masked)
+                <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                  Payout method
                 </label>
                 {wallet && wallet.payoutMethods.length > 0 ? (
                   <Select
@@ -203,19 +238,19 @@ export function WalletPage() {
                   >
                     {wallet.payoutMethods.map((m) => (
                       <option key={m.id} value={m.id}>
-                        {m.maskedLabel} â€” {m.accountHolderName}
+                        {m.maskedLabel} — {m.accountHolderName}
                       </option>
                     ))}
                   </Select>
                 ) : (
-                  <div className="rounded-xl border border-dashed border-[#E8E8EC] p-3 text-xs text-[#4B5563]">
+                  <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-3.5 text-xs text-[#475569]">
                     No payout method added yet.{' '}
                     <button
                       type="button"
                       onClick={() => setPayoutModalOpen(true)}
-                      className="font-semibold text-[#F2541B] hover:underline"
+                      className="cursor-pointer font-semibold text-[#1D4ED8] hover:underline"
                     >
-                      Add UPI or Bank details
+                      Add UPI or bank details
                     </button>
                   </div>
                 )}
@@ -223,45 +258,53 @@ export function WalletPage() {
 
               <Button
                 type="submit"
+                variant="accent"
                 className="w-full"
-                disabled={!wallet || wallet.payoutMethods.length === 0 || wallet.availablePaise < minWithdrawalPaise}
+                disabled={
+                  !wallet ||
+                  wallet.payoutMethods.length === 0 ||
+                  wallet.availablePaise < minWithdrawalPaise
+                }
               >
                 <Wallet className="h-4 w-4" />
-                Submit Withdrawal Request
+                Submit withdrawal request
               </Button>
             </form>
           </CardContent>
         </Card>
 
-        {/* Withdrawal History */}
         <Card className="lg:col-span-7">
           <CardHeader>
-            <CardTitle>Withdrawal History</CardTitle>
-            <CardDescription>Tracks reservation, admin approval, rejection release, or simulated payout.</CardDescription>
+            <CardTitle>Withdrawal history</CardTitle>
+            <CardDescription>
+              Track reservation, review approval, or payout completion.
+            </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3">
+          <CardContent className="space-y-4">
             {withdrawals.length === 0 ? (
               <EmptyState
                 title="No withdrawal requests yet"
-                description="Once your available balance meets the minimum threshold, withdrawal requests appear here."
+                description="Once your available balance meets the minimum threshold, your payout requests will appear here."
               />
             ) : (
               withdrawals.map((w) => (
                 <div
                   key={w.id}
-                  className="space-y-2.5 rounded-xl border border-[#E8E8EC] p-3 text-xs"
+                  className="space-y-3 rounded-xl border border-[#E2E8F0] p-4 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-sm font-bold text-[#111111] tabular-nums">
+                        <span className="font-mono text-sm font-semibold text-[#0F172A] tabular-nums">
                           {formatINR(w.amountPaise)}
                         </span>
                         <StatusBadge status={w.status} />
-                        {w.status === 'simulated_paid' && <Badge variant="warning">Sandbox Payout</Badge>}
+                        {w.status === 'simulated_paid' && (
+                          <Badge variant="warning">Sandbox payout</Badge>
+                        )}
                       </div>
-                      <p className="mt-0.5 text-[#4B5563]">
-                        {w.payoutMaskedLabel} â€¢ {formatDateTime(w.createdAt)}
+                      <p className="mt-1 text-[#64748B]">
+                        {w.payoutMaskedLabel} · {formatDateTime(w.createdAt)}
                       </p>
                     </div>
                   </div>
@@ -284,11 +327,11 @@ export function WalletPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-[#0F766E]" />
-            Reward Transaction Ledger
+            <Clock className="h-4.5 w-4.5 text-[#1D4ED8]" />
+            Reward transaction ledger
           </CardTitle>
           <CardDescription>
-            Engagement rewards undergo anti-fraud review before becoming withdrawable (separate from paid subscription/wallet orders).
+            Engagement rewards undergo verification review before becoming withdrawable.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -301,32 +344,34 @@ export function WalletPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E8E8EC] text-[#6B7280]">
-                    <th className="py-2 pr-3 font-medium">Campaign</th>
-                    <th className="py-2 pr-3 font-medium">Metric</th>
-                    <th className="py-2 pr-3 font-medium">Amount</th>
-                    <th className="py-2 pr-3 font-medium">Status</th>
-                    <th className="py-2 pr-3 font-medium">Reason</th>
-                    <th className="py-2 font-medium">Created</th>
+                  <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                    <th className="py-2.5 pr-4 font-medium">Campaign</th>
+                    <th className="py-2.5 pr-4 font-medium">Metric</th>
+                    <th className="py-2.5 pr-4 text-right font-medium">Amount</th>
+                    <th className="py-2.5 pr-4 font-medium">Status</th>
+                    <th className="py-2.5 pr-4 font-medium">Details</th>
+                    <th className="py-2.5 font-medium">Created</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F1F4]">
+                <tbody className="divide-y divide-[#F1F5F9]">
                   {transactions.map((tx) => (
-                    <tr key={tx.id}>
-                      <td className="py-2.5 pr-3 font-medium text-[#111111]">
+                    <tr key={tx.id} className="transition-colors hover:bg-[#F8FAFC]">
+                      <td className="py-3 pr-4 font-medium text-[#0F172A]">
                         {tx.campaignTitle ?? tx.campaignId}
                       </td>
-                      <td className="py-2.5 pr-3 capitalize text-[#4B5563]">
+                      <td className="py-3 pr-4 capitalize text-[#475569]">
                         {tx.metricType.replace('_', ' ')} #{tx.milestoneNumber}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono font-semibold text-[#111111] tabular-nums">
+                      <td className="py-3 pr-4 text-right font-mono font-semibold text-[#0F172A] tabular-nums">
                         {formatINR(tx.amountPaise)}
                       </td>
-                      <td className="py-2.5 pr-3">
+                      <td className="py-3 pr-4">
                         <StatusBadge status={tx.status} />
                       </td>
-                      <td className="py-2.5 pr-3 text-[#4B5563]">{tx.statusReason}</td>
-                      <td className="py-2.5 text-[#6B7280]">{formatDateTime(tx.createdAt)}</td>
+                      <td className="py-3 pr-4 text-[#475569]">{tx.statusReason}</td>
+                      <td className="py-3 whitespace-nowrap font-mono text-[11px] text-[#64748B] tabular-nums">
+                        {formatDateTime(tx.createdAt)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -341,28 +386,33 @@ export function WalletPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-[#0F766E]" />
-              Add Payout Details
+              <ShieldCheck className="h-4.5 w-4.5 text-[#1D4ED8]" />
+              Add payout details
             </DialogTitle>
             <DialogDescription>
-              Raw bank account numbers and full UPI handles are masked on the server before storage.
+              Bank account numbers and UPI handles are masked on the server before storage.
             </DialogDescription>
           </DialogHeader>
-          <form className="space-y-3" onSubmit={handleSavePayoutMethod}>
+          <form className="space-y-3.5" onSubmit={handleSavePayoutMethod}>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Method Type</label>
-              <Select value={methodType} onChange={(e) => setMethodType(e.target.value as 'upi' | 'bank')}>
+              <label className="mb-1.5 block text-xs font-medium text-[#334155]">Method type</label>
+              <Select
+                value={methodType}
+                onChange={(e) => setMethodType(e.target.value as 'upi' | 'bank')}
+              >
                 <option value="upi">UPI ID</option>
-                <option value="bank">Bank Account (NEFT/IMPS)</option>
+                <option value="bank">Bank account (NEFT/IMPS)</option>
               </Select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Account Holder Name</label>
+              <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                Account holder name
+              </label>
               <Input value={holderName} onChange={(e) => setHolderName(e.target.value)} required />
             </div>
             {methodType === 'upi' ? (
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">UPI ID</label>
+                <label className="mb-1.5 block text-xs font-medium text-[#334155]">UPI ID</label>
                 <Input
                   value={upiHandle}
                   onChange={(e) => setUpiHandle(e.target.value)}
@@ -373,7 +423,9 @@ export function WalletPage() {
             ) : (
               <>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">Account Number</label>
+                  <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                    Account number
+                  </label>
                   <Input
                     value={accountNumber}
                     onChange={(e) => setAccountNumber(e.target.value)}
@@ -382,7 +434,9 @@ export function WalletPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">IFSC Code</label>
+                  <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                    IFSC code
+                  </label>
                   <Input
                     value={ifscCode}
                     onChange={(e) => setIfscCode(e.target.value.toUpperCase())}
@@ -393,8 +447,8 @@ export function WalletPage() {
                 </div>
               </>
             )}
-            <Button type="submit" className="w-full">
-              Save Masked Payout Method
+            <Button type="submit" variant="accent" className="w-full">
+              Save payout method
             </Button>
           </form>
         </DialogContent>

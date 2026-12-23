@@ -132,12 +132,12 @@ export function BusinessOnboardingPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">
+          <h1 className="font-display text-2xl font-bold text-[#0F172A]">
             {user?.role === 'public'
               ? 'Upgrade to Business Account'
               : 'Business Profile & Brand Assets'}
           </h1>
-          <p className="text-sm text-[#4B5563]">
+          <p className="text-sm text-[#475569]">
             {user?.role === 'public'
               ? 'Keep your same login, existing referral links, wallet balance, and earnings while unlocking business publishing.'
               : 'Configure your storefront details, service location, and reusable logos/product imagery.'}
@@ -147,22 +147,22 @@ export function BusinessOnboardingPage() {
       </div>
 
       {user?.role === 'public' && (
-        <Card className="border-[#F2541B]/30 bg-rose-50/30">
+        <Card className="border-[#1D4ED8]/30 bg-rose-50/30">
           <CardContent className="flex flex-wrap items-center justify-between gap-4 p-4 text-xs">
             <div className="space-y-1">
-              <p className="font-semibold text-[#111111]">
+              <p className="font-semibold text-[#0F172A]">
                 2-Step Account Upgrade (Preserves Wallet &amp; Referrals)
               </p>
-              <div className="flex flex-wrap items-center gap-4 text-gray-600">
-                <span className="inline-flex items-center gap-1 font-medium text-[#111111]">
+              <div className="flex flex-wrap items-center gap-4 text-slate-600">
+                <span className="inline-flex items-center gap-1 font-medium text-[#0F172A]">
                   <CheckCircle2
-                    className={`h-3.5 w-3.5 ${profile ? 'text-[#0F766E]' : 'text-gray-400'}`}
+                    className={`h-3.5 w-3.5 ${profile ? 'text-[#047857]' : 'text-slate-400'}`}
                   />
                   1. Save Business Details &amp; Logo
                 </span>
-                <span className="inline-flex items-center gap-1 font-medium text-[#111111]">
+                <span className="inline-flex items-center gap-1 font-medium text-[#0F172A]">
                   <CheckCircle2
-                    className={`h-3.5 w-3.5 ${isSubscriptionActive ? 'text-[#0F766E]' : 'text-gray-400'}`}
+                    className={`h-3.5 w-3.5 ${isSubscriptionActive ? 'text-[#047857]' : 'text-slate-400'}`}
                   />
                   2. Activate Business Subscription
                 </span>
@@ -189,11 +189,11 @@ export function BusinessOnboardingPage() {
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">Business Name</label>
+                  <label className="mb-1 block text-xs font-medium text-[#334155]">Business Name</label>
                   <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder="e.g. Kesar Heritage Mithai" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">Category</label>
+                  <label className="mb-1 block text-xs font-medium text-[#334155]">Category</label>
                   <Select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} required>
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -205,37 +205,37 @@ export function BusinessOnboardingPage() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Description</label>
+                <label className="mb-1 block text-xs font-medium text-[#334155]">Description</label>
                 <Textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Describe what your business offers..." />
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">Contact Email</label>
+                  <label className="mb-1 block text-xs font-medium text-[#334155]">Contact Email</label>
                   <Input type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} required />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">Contact Phone</label>
+                  <label className="mb-1 block text-xs font-medium text-[#334155]">Contact Phone</label>
                   <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} required pattern="[6-9][0-9]{9}" />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">Website URL</label>
+                  <label className="mb-1 block text-xs font-medium text-[#334155]">Website URL</label>
                   <Input value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://yourstore.in" />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#374151]">Address</label>
+                  <label className="mb-1 block text-xs font-medium text-[#334155]">Address</label>
                   <Input value={addressLine} onChange={(e) => setAddressLine(e.target.value)} required placeholder="Shop / Street / Pincode" />
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3.5">
+              <div className="space-y-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold text-[#374151]">Shop GPS Pin (For Nearby Feed)</p>
-                    <p className="text-[11px] text-[#6B7280]">
+                    <p className="text-xs font-semibold text-[#334155]">Shop GPS Pin (For Nearby Feed)</p>
+                    <p className="text-[11px] text-[#64748B]">
                       {geoPin
                         ? `Pinned: ${geoPin.lat.toFixed(4)}Â° N, ${geoPin.lng.toFixed(4)}Â° E`
                         : 'Capture your shop coordinates so nearby users see your posts first.'}
@@ -284,7 +284,7 @@ export function BusinessOnboardingPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {!profile ? (
-              <p className="text-xs text-[#4B5563]">Save your business profile first to upload brand assets.</p>
+              <p className="text-xs text-[#475569]">Save your business profile first to upload brand assets.</p>
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-2">
@@ -293,7 +293,7 @@ export function BusinessOnboardingPage() {
                     <option value="product">Product Photo</option>
                     <option value="banner">Banner</option>
                   </Select>
-                  <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-[#E8E8EC] bg-white px-4 py-2 text-xs font-semibold text-[#374151] hover:bg-[#F8F8FA]">
+                  <label className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC]">
                     <Upload className="h-4 w-4" />
                     <span>{uploading ? 'Uploading...' : 'Upload Image'}</span>
                     <input
@@ -308,16 +308,16 @@ export function BusinessOnboardingPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   {profile.brandAssets.map((asset) => (
-                    <div key={asset.id} className="overflow-hidden rounded-xl border border-[#E8E8EC] bg-[#F8F8FA]">
+                    <div key={asset.id} className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
                       <img src={asset.url} alt={asset.name} className="h-24 w-full object-cover" />
                       <div className="p-2 text-[11px]">
-                        <p className="truncate font-semibold text-[#111111]">{asset.name}</p>
-                        <p className="uppercase text-[#6B7280]">{asset.kind}</p>
+                        <p className="truncate font-semibold text-[#0F172A]">{asset.name}</p>
+                        <p className="uppercase text-[#64748B]">{asset.kind}</p>
                       </div>
                     </div>
                   ))}
                   {profile.brandAssets.length === 0 && (
-                    <p className="col-span-2 text-xs text-[#6B7280]">No assets uploaded yet.</p>
+                    <p className="col-span-2 text-xs text-[#64748B]">No assets uploaded yet.</p>
                   )}
                 </div>
               </>

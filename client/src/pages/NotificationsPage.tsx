@@ -25,8 +25,8 @@ export function NotificationsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">Notifications</h1>
-          <p className="text-sm text-[#4B5563]">
+          <h1 className="font-display text-2xl font-bold text-[#0F172A]">Notifications</h1>
+          <p className="text-sm text-[#475569]">
             AI generation, budget alerts, referral clicks, reward lifecycle, and payout updates.
           </p>
         </div>
@@ -50,17 +50,17 @@ export function NotificationsPage() {
       ) : (
         <div className="space-y-2.5">
           {items.map((n) => (
-            <Card key={n.id} className={n.isRead ? 'opacity-80' : 'border-[#F2541B]/30 bg-rose-50/40'}>
+            <Card key={n.id} className={n.isRead ? 'opacity-80' : 'border-[#1D4ED8]/30 bg-rose-50/40'}>
               <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Bell className="h-4 w-4 text-[#F2541B]" />
-                    <span className="font-display text-sm font-semibold text-[#111111]">{n.title}</span>
+                    <Bell className="h-4 w-4 text-[#1D4ED8]" />
+                    <span className="font-display text-sm font-semibold text-[#0F172A]">{n.title}</span>
                     <Badge variant="neutral">{formatStatusLabel(n.type)}</Badge>
                     {!n.isRead && <Badge variant="brand">New</Badge>}
                   </div>
-                  <p className="text-xs text-[#374151]">{n.message}</p>
-                  <p className="text-[11px] text-[#6B7280]">{formatDateTime(n.createdAt)}</p>
+                  <p className="text-xs text-[#334155]">{n.message}</p>
+                  <p className="text-[11px] text-[#64748B]">{formatDateTime(n.createdAt)}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   {n.link && (

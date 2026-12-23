@@ -1,8 +1,10 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { EASE_OUT_EXPO } from '@/components/motion';
 import { BrandMark, LocationSelector } from '@/components/shared';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input, Select } from '@/components/ui/input';
@@ -50,33 +52,42 @@ export function LoginPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md py-12">
-      <Card className="relative pt-6">
-        <div className="absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-[#FFD5BE] bg-white p-1 shadow-sm">
-          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#F2541B]">
-            <BrandMark color="#FFFFFF" size={18} />
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
+      className="mx-auto max-w-md py-10"
+    >
+      <Card className="p-1 shadow-[0_20px_50px_-34px_rgba(15,23,42,0.2)]">
+        <CardHeader className="items-center space-y-3 text-center">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F172A]">
+            <BrandMark color="#FFFFFF" size={19} />
           </div>
-        </div>
-        <CardHeader className="text-center">
-          <CardTitle>Sign in to PracharSetu</CardTitle>
-          <CardDescription>Access your public feed, business studio, or admin console.</CardDescription>
+          <div className="space-y-1">
+            <CardTitle className="text-2xl">Welcome back</CardTitle>
+            <CardDescription>
+              Access your feed, creative studio, or business dashboard.
+            </CardDescription>
+          </div>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-5">
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+            <div className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3.5 py-2.5 text-xs text-[#9F1239]">
               {error}
             </div>
           )}
 
           <form
-            className="space-y-3"
+            className="space-y-3.5"
             onSubmit={(e) => {
               e.preventDefault();
               void submitLogin(identifier, password);
             }}
           >
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Email or Phone</label>
+              <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                Email or phone
+              </label>
               <Input
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
@@ -85,7 +96,7 @@ export function LoginPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Password</label>
+              <label className="mb-1.5 block text-xs font-medium text-[#334155]">Password</label>
               <Input
                 type="password"
                 value={password}
@@ -94,24 +105,22 @@ export function LoginPage() {
                 required
               />
             </div>
-            <Button type="submit" className="w-full" disabled={status === 'loading'}>
+            <Button type="submit" variant="accent" className="w-full" disabled={status === 'loading'}>
               {status === 'loading' ? 'Signing in...' : 'Sign in'}
+              {status !== 'loading' && <ArrowRight className="h-4 w-4" />}
             </Button>
           </form>
 
-          <div className="border-t border-[#E8E8EC] pt-4">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#374151]">One-Click Demo Accounts</span>
-              <Badge variant="warning">Demo Seed</Badge>
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <div className="border-t border-[#E2E8F0] pt-4 space-y-2.5">
+            <p className="text-xs font-medium text-[#64748B]">Quick demo accounts</p>
+            <div className="grid grid-cols-3 gap-2">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => submitLogin('user@pracharsetu.in', 'Demo@1234')}
               >
-                Public User
+                Public
               </Button>
               <Button
                 type="button"
@@ -127,20 +136,20 @@ export function LoginPage() {
                 size="sm"
                 onClick={() => submitLogin('admin@pracharsetu.in', 'Demo@1234')}
               >
-                Super Admin
+                Admin
               </Button>
             </div>
           </div>
 
-          <p className="text-center text-xs text-[#4B5563]">
+          <p className="text-center text-xs text-[#64748B]">
             New to PracharSetu?{' '}
-            <Link to="/register" className="font-semibold text-[#F2541B] hover:underline">
+            <Link to="/register" className="font-semibold text-[#1D4ED8] hover:underline">
               Create an account
             </Link>
           </p>
         </CardContent>
       </Card>
-    </div>
+    </motion.div>
   );
 }
 
@@ -155,7 +164,11 @@ export function RegisterPage() {
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<'public' | 'business'>('public');
-  const [loc, setLoc] = useState({ stateId: 'loc_mh', districtId: 'loc_mh_pune', cityId: 'loc_city_pune' });
+  const [loc, setLoc] = useState({
+    stateId: 'loc_mh',
+    districtId: 'loc_mh_pune',
+    cityId: 'loc_city_pune',
+  });
 
   const shareCode =
     searchParams.get('share') ??
@@ -198,53 +211,90 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="mx-auto max-w-xl py-10">
-      <Card className="relative pt-6">
-        <div className="absolute -top-6 left-1/2 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border border-[#FFD5BE] bg-white p-1 shadow-sm">
-          <div className="flex h-full w-full items-center justify-center rounded-full bg-[#18181B]">
-            <BrandMark color="#FFFFFF" size={18} />
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
+      className="mx-auto max-w-xl py-8"
+    >
+      <Card className="p-1 shadow-[0_20px_50px_-34px_rgba(15,23,42,0.2)]">
+        <CardHeader className="items-center space-y-3 text-center">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F172A]">
+            <BrandMark color="#FFFFFF" size={19} />
           </div>
-        </div>
-        <CardHeader className="text-center">
-          <CardTitle>Create your PracharSetu account</CardTitle>
-          <CardDescription>
-            Join as a Public User to earn from verified shares, or Business Owner to launch campaigns.
-          </CardDescription>
+          <div className="space-y-1">
+            <CardTitle className="text-2xl">Create your account</CardTitle>
+            <CardDescription>
+              Browse and earn from verified shares, or publish posters as a business owner.
+            </CardDescription>
+          </div>
         </CardHeader>
         <CardContent>
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Full Name</label>
-                <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder="e.g. Rohan Sharma" />
+                <label className="mb-1.5 block text-xs font-medium text-[#334155]">Full name</label>
+                <Input
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  placeholder="e.g. Rohan Sharma"
+                />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Account Type</label>
-                <Select value={role} onChange={(e) => setRole(e.target.value as 'public' | 'business')}>
-                  <option value="public">Public User (Browse &amp; Earn)</option>
-                  <option value="business">Business Owner (Studio &amp; Campaigns)</option>
+                <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                  Account type
+                </label>
+                <Select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value as 'public' | 'business')}
+                >
+                  <option value="public">Public user (Browse &amp; earn)</option>
+                  <option value="business">Business owner (Studio &amp; campaigns)</option>
                 </Select>
               </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Email</label>
-                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="rohan@example.com" />
+                <label className="mb-1.5 block text-xs font-medium text-[#334155]">Email</label>
+                <Input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  placeholder="rohan@example.com"
+                />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#374151]">Indian Mobile (10 digits)</label>
-                <Input value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="9876543210" pattern="[6-9][0-9]{9}" />
+                <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                  Indian mobile (10 digits)
+                </label>
+                <Input
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                  placeholder="9876543210"
+                  pattern="[6-9][0-9]{9}"
+                />
               </div>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#374151]">Password (min 8 chars)</label>
-              <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
+              <label className="mb-1.5 block text-xs font-medium text-[#334155]">
+                Password (min 8 chars)
+              </label>
+              <Input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={8}
+              />
             </div>
 
-            <div className="rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-3.5">
-              <p className="mb-2 text-xs font-semibold text-[#374151]">Preferred Location (State / District / City)</p>
+            <div className="border-t border-[#E2E8F0] pt-4">
+              <p className="mb-2.5 text-xs font-semibold text-[#334155]">Preferred location</p>
               <LocationSelector
                 compact
                 stateId={loc.stateId}
@@ -254,19 +304,19 @@ export function RegisterPage() {
               />
             </div>
 
-            <Button type="submit" className="w-full" disabled={status === 'loading'}>
-              {status === 'loading' ? 'Creating account...' : 'Create Account'}
+            <Button type="submit" variant="accent" className="w-full" disabled={status === 'loading'}>
+              {status === 'loading' ? 'Creating account...' : 'Create account'}
             </Button>
           </form>
 
-          <p className="mt-4 text-center text-xs text-[#4B5563]">
+          <p className="mt-5 text-center text-xs text-[#64748B]">
             Already registered?{' '}
-            <Link to="/login" className="font-semibold text-[#F2541B] hover:underline">
+            <Link to="/login" className="font-semibold text-[#1D4ED8] hover:underline">
               Sign in
             </Link>
           </p>
         </CardContent>
       </Card>
-    </div>
+    </motion.div>
   );
 }

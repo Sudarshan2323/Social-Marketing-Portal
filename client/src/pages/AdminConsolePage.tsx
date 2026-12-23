@@ -251,11 +251,11 @@ export function AdminConsolePage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-medium text-[#6B7280]">Admin Console</p>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#111111]">
+          <p className="text-xs font-medium text-[#64748B]">Admin Console</p>
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-[#0F172A]">
             {activeTabItem.label}
           </h1>
-          <p className="mt-0.5 text-sm text-[#4B5563]">
+          <p className="mt-0.5 text-sm text-[#475569]">
             {activeTabItem.description}
           </p>
         </div>
@@ -267,11 +267,11 @@ export function AdminConsolePage() {
         </div>
       </div>
 
-      {/* OVERVIEW â€” Focused Revenue, Wallet, Verifications, Pie Chart & Withdrawals */}
+      {/* OVERVIEW — Focused Revenue, Wallet, Verifications, Pie Chart & Withdrawals */}
       {tab === 'overview' && analytics && (
         <div className="space-y-6">
           {/* Date Range Filter Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8E8EC] bg-white p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
@@ -294,7 +294,7 @@ export function AdminConsolePage() {
                   className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                     revRange === opt.id
                       ? 'montra-orange-cta text-white'
-                      : 'bg-[#F4F4F6] text-[#52525B] hover:text-[#111111]'
+                      : 'bg-[#F1F5F9] text-[#52525B] hover:text-[#0F172A]'
                   }`}
                 >
                   {opt.label}
@@ -310,7 +310,7 @@ export function AdminConsolePage() {
                   onChange={(e) => setCustomFrom(e.target.value)}
                   className="h-9 w-36 text-xs"
                 />
-                <span className="text-xs text-[#6B7280]">to</span>
+                <span className="text-xs text-[#64748B]">to</span>
                 <Input
                   type="date"
                   value={customTo}
@@ -337,16 +337,16 @@ export function AdminConsolePage() {
 
           {/* 4 Focused KPI Cards */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="border-[#FFD5BE] bg-[#FFF8F4]">
+            <Card className="border-[#BFDBFE] bg-[#FFF8F4]">
               <CardContent className="p-4">
-                <p className="text-xs font-medium text-[#6B7280]">
+                <p className="text-xs font-medium text-[#64748B]">
                   Revenue ({analytics.rangeLabel ?? revRange})
                 </p>
-                <p className="mt-1.5 font-mono text-2xl font-bold text-[#111111] tabular-nums">
+                <p className="mt-1.5 font-mono text-2xl font-bold text-[#0F172A] tabular-nums">
                   {formatINR(analytics.summary.rangeRevenuePaise ?? 0)}
                 </p>
-                <p className="mt-1 text-[11px] text-[#6B7280]">
-                  Subs/Tokens {formatINR(analytics.summary.rangeSubTokenRevenuePaise ?? 0)} â€¢ Pending{' '}
+                <p className="mt-1 text-[11px] text-[#64748B]">
+                  Subs/Tokens {formatINR(analytics.summary.rangeSubTokenRevenuePaise ?? 0)} · Pending{' '}
                   {formatINR(analytics.summary.rangePendingPaymentsPaise ?? 0)}
                 </p>
               </CardContent>
@@ -359,7 +359,7 @@ export function AdminConsolePage() {
                   {formatINR(analytics.summary.adminTreasuryAvailablePaise ?? 0)}
                 </p>
                 <p className="mt-1 truncate text-[11px] text-teal-800">
-                  {settings?.upiMerchantVpa || 'sid08022022@okaxis'} â€¢ Reserved{' '}
+                  {settings?.upiMerchantVpa || 'sid08022022@okaxis'} · Reserved{' '}
                   {formatINR(analytics.summary.adminTreasuryReservedPaise ?? 0)}
                 </p>
               </CardContent>
@@ -367,23 +367,23 @@ export function AdminConsolePage() {
 
             <Card>
               <CardContent className="p-4">
-                <p className="text-xs font-medium text-[#6B7280]">New Accounts ({analytics.rangeLabel ?? revRange})</p>
-                <p className="mt-1.5 font-mono text-2xl font-bold text-[#111111] tabular-nums">
+                <p className="text-xs font-medium text-[#64748B]">New Accounts ({analytics.rangeLabel ?? revRange})</p>
+                <p className="mt-1.5 font-mono text-2xl font-bold text-[#0F172A] tabular-nums">
                   {analytics.summary.rangeNewUsers ?? analytics.summary.totalUsers}
                 </p>
-                <p className="mt-1 text-[11px] text-[#6B7280]">
-                  Total {analytics.summary.totalUsers} users â€¢ {analytics.summary.registeredBusinesses} businesses
+                <p className="mt-1 text-[11px] text-[#64748B]">
+                  Total {analytics.summary.totalUsers} users · {analytics.summary.registeredBusinesses} businesses
                 </p>
               </CardContent>
             </Card>
 
             <Card>
               <CardContent className="p-4">
-                <p className="text-xs font-medium text-[#6B7280]">Daily Visitors</p>
-                <p className="mt-1.5 font-mono text-2xl font-bold text-[#F2541B] tabular-nums">
+                <p className="text-xs font-medium text-[#64748B]">Daily Visitors</p>
+                <p className="mt-1.5 font-mono text-2xl font-bold text-[#1D4ED8] tabular-nums">
                   {analytics.summary.todayVisitors ?? 0}
                 </p>
-                <p className="mt-1 text-[11px] text-[#6B7280]">
+                <p className="mt-1 text-[11px] text-[#64748B]">
                   {analytics.summary.rangeDailyVisitors ?? 0} unique session-days in range
                 </p>
               </CardContent>
@@ -403,10 +403,10 @@ export function AdminConsolePage() {
                 {(() => {
                   const sourceData = analytics.userSourceBreakdown ?? [];
                   const totalSrc = sourceData.reduce((acc, s) => acc + s.value, 0);
-                  const COLORS = ['#F2541B', '#0D7A52', '#18181B'];
+                  const COLORS = ['#1D4ED8', '#0D7A52', '#0F172A'];
                   if (totalSrc === 0) {
                     return (
-                      <p className="py-12 text-center text-xs text-[#6B7280]">
+                      <p className="py-12 text-center text-xs text-[#64748B]">
                         No new accounts created in this date range.
                       </p>
                     );
@@ -437,14 +437,14 @@ export function AdminConsolePage() {
                       <div className="grid gap-2 text-xs">
                         {sourceData.map((entry, idx) => (
                           <div key={entry.key} className="flex items-center justify-between">
-                            <span className="flex items-center gap-2 text-[#4B5563]">
+                            <span className="flex items-center gap-2 text-[#475569]">
                               <span
                                 className="h-2.5 w-2.5 rounded-full"
                                 style={{ backgroundColor: COLORS[idx % COLORS.length] }}
                               />
                               {entry.name}
                             </span>
-                            <span className="font-mono font-semibold text-[#111111] tabular-nums">
+                            <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
                               {entry.value} ({totalSrc > 0 ? Math.round((entry.value / totalSrc) * 100) : 0}%)
                             </span>
                           </div>
@@ -477,11 +477,11 @@ export function AdminConsolePage() {
                       className="flex flex-col gap-2.5 rounded-xl border border-amber-200 bg-amber-50/40 p-3 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="space-y-0.5">
-                        <p className="font-semibold text-[#111111]">
-                          {sub.businessName || sub.userName} â€¢ {sub.planName}
+                        <p className="font-semibold text-[#0F172A]">
+                          {sub.businessName || sub.userName} · {sub.planName}
                         </p>
-                        <p className="font-mono text-[11px] text-[#4B5563]">
-                          {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tok â€¢ UTR: {sub.paymentReference ?? 'â€”'}
+                        <p className="font-mono text-[11px] text-[#475569]">
+                          {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tok · UTR: {sub.paymentReference ?? '—'}
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
@@ -529,11 +529,11 @@ export function AdminConsolePage() {
                     className="flex flex-col gap-2.5 rounded-xl border border-amber-200 bg-amber-50/40 p-3 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="space-y-0.5">
-                      <p className="font-semibold text-[#111111]">
-                        {pay.businessName || 'Business'} â€¢ {pay.purpose.replace(/_/g, ' ')}
+                      <p className="font-semibold text-[#0F172A]">
+                        {pay.businessName || 'Business'} · {pay.purpose.replace(/_/g, ' ')}
                       </p>
-                      <p className="font-mono text-[11px] text-[#4B5563]">
-                        {formatINR(pay.amountPaise)} â€¢ UTR: {pay.providerPaymentId ?? 'â€”'}
+                      <p className="font-mono text-[11px] text-[#475569]">
+                        {formatINR(pay.amountPaise)} · UTR: {pay.providerPaymentId ?? '—'}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -576,7 +576,7 @@ export function AdminConsolePage() {
                 ))}
 
                 {totalPendingUpiCount === 0 && (
-                  <p className="py-10 text-center text-[#6B7280]">
+                  <p className="py-10 text-center text-[#64748B]">
                     No pending token or subscription payments right now.
                   </p>
                 )}
@@ -599,7 +599,7 @@ export function AdminConsolePage() {
             </CardHeader>
             <CardContent className="space-y-3 text-xs">
               {withdrawals.filter((w) => w.status === 'requested' || w.status === 'approved' || w.status === 'processing').length === 0 ? (
-                <p className="py-6 text-center text-[#6B7280]">
+                <p className="py-6 text-center text-[#64748B]">
                   No pending withdrawal requests awaiting transfer confirmation.
                 </p>
               ) : (
@@ -608,17 +608,17 @@ export function AdminConsolePage() {
                   .map((w) => (
                     <div
                       key={w.id}
-                      className="flex flex-col gap-3 rounded-xl border border-[#E8E8EC] bg-[#FAFAFB] p-3.5 lg:flex-row lg:items-center lg:justify-between"
+                      className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 lg:flex-row lg:items-center lg:justify-between"
                     >
                       <div className="space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-sm font-bold text-[#111111] tabular-nums">
-                            {w.userName} â€¢ {formatINR(w.amountPaise)}
+                          <span className="font-mono text-sm font-bold text-[#0F172A] tabular-nums">
+                            {w.userName} · {formatINR(w.amountPaise)}
                           </span>
                           <StatusBadge status={w.status} />
                         </div>
-                        <p className="text-[#4B5563]">
-                          Payout: {w.payoutMaskedLabel} â€¢ Requested {formatDateTime(w.createdAt)}
+                        <p className="text-[#475569]">
+                          Payout: {w.payoutMaskedLabel} · Requested {formatDateTime(w.createdAt)}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -694,7 +694,7 @@ export function AdminConsolePage() {
             <Card className="border-teal-200 bg-teal-50/40">
               <CardContent className="p-4">
                 <p className="text-xs font-medium text-teal-900">Admin Receiving UPI ID</p>
-                <p className="mt-1 font-mono text-base font-bold text-[#0F766E]">
+                <p className="mt-1 font-mono text-base font-bold text-[#047857]">
                   {settings?.upiMerchantVpa || 'sid08022022@okaxis'}
                 </p>
                 <p className="mt-0.5 text-[11px] text-teal-800">
@@ -704,11 +704,11 @@ export function AdminConsolePage() {
             </Card>
             <Card>
               <CardContent className="p-4">
-                <p className="text-xs text-[#6B7280]">Verified Received Amount</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-[#0F766E] tabular-nums">
+                <p className="text-xs text-[#64748B]">Verified Received Amount</p>
+                <p className="mt-1 font-mono text-2xl font-bold text-[#047857] tabular-nums">
                   {formatINR(analytics?.summary.adminUpiCollectedPaise ?? 0)}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#6B7280]">
+                <p className="mt-0.5 text-[11px] text-[#64748B]">
                   {analytics?.summary.adminUpiPaidCount ?? 0} validated payment(s)
                 </p>
               </CardContent>
@@ -731,7 +731,7 @@ export function AdminConsolePage() {
             <Card className="lg:col-span-5">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <QrCode className="h-4 w-4 text-[#F2541B]" />
+                  <QrCode className="h-4 w-4 text-[#1D4ED8]" />
                   Yogi UPI (YouPI-PG) Merchant Config
                 </CardTitle>
                 <CardDescription>
@@ -758,7 +758,7 @@ export function AdminConsolePage() {
                   }}
                 >
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-gray-700">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Merchant UPI ID (VPA)
                     </label>
                     <Input
@@ -769,7 +769,7 @@ export function AdminConsolePage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-gray-700">
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
                       Merchant Payee Name
                     </label>
                     <Input
@@ -807,22 +807,22 @@ export function AdminConsolePage() {
                     {pendingDirectPayments.map((pay) => (
                       <div
                         key={pay.id}
-                        className="flex flex-col gap-3 rounded-xl border border-[#FFD5BE] bg-[#FFF8F4] p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-3 rounded-xl border border-[#BFDBFE] bg-[#FFF8F4] p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-[#111111]">
-                              {pay.businessName || pay.invoiceNumber} â€¢{' '}
+                            <span className="font-semibold text-[#0F172A]">
+                              {pay.businessName || pay.invoiceNumber} ·{' '}
                               {pay.purpose === 'business_wallet_topup'
                                 ? 'Business Wallet Top-Up'
                                 : 'Campaign Funding'}
                             </span>
                             <Badge variant="brand">UPI Pending</Badge>
                           </div>
-                          <p className="font-mono text-[#4B5563] tabular-nums">
-                            {formatINR(pay.amountPaise)} â€¢ UTR:{' '}
-                            <span className="font-bold text-[#111111]">
-                              {pay.providerPaymentId ?? 'â€”'}
+                          <p className="font-mono text-[#475569] tabular-nums">
+                            {formatINR(pay.amountPaise)} · UTR:{' '}
+                            <span className="font-bold text-[#0F172A]">
+                              {pay.providerPaymentId ?? '—'}
                             </span>
                           </p>
                         </div>
@@ -877,22 +877,22 @@ export function AdminConsolePage() {
                     .map((sub) => (
                       <div
                         key={sub.id}
-                        className="flex flex-col gap-3 rounded-xl border border-[#E8E8EC] p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
+                        className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-semibold text-[#111111]">
-                              {sub.businessName || sub.userName || sub.accountType} â€¢ {sub.planName}
+                            <span className="font-semibold text-[#0F172A]">
+                              {sub.businessName || sub.userName || sub.accountType} · {sub.planName}
                             </span>
                             <StatusBadge status={sub.status} />
                           </div>
-                          <p className="font-mono text-[#4B5563] tabular-nums">
-                            {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tokens â€¢ UTR:{' '}
-                            <span className="font-bold text-[#111111]">
-                              {sub.paymentReference ?? 'â€”'}
+                          <p className="font-mono text-[#475569] tabular-nums">
+                            {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tokens · UTR:{' '}
+                            <span className="font-bold text-[#0F172A]">
+                              {sub.paymentReference ?? '—'}
                             </span>
                           </p>
-                          {sub.userEmail && <p className="text-[#6B7280]">{sub.userEmail}</p>}
+                          {sub.userEmail && <p className="text-[#64748B]">{sub.userEmail}</p>}
                         </div>
                         <div className="flex flex-wrap gap-2">
                           <Button
@@ -959,8 +959,8 @@ export function AdminConsolePage() {
                         onClick={() => setSubFilter(st)}
                         className={`cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-semibold capitalize ${
                           subFilter === st
-                            ? 'border-[#F2541B] bg-[#F2541B] text-white'
-                            : 'border-[#E8E8EC] bg-white text-[#4B5563]'
+                            ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                            : 'border-[#E2E8F0] bg-white text-[#475569]'
                         }`}
                       >
                         {st.replace('_', ' ')}
@@ -976,19 +976,19 @@ export function AdminConsolePage() {
                 .map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex flex-col gap-3 rounded-xl border border-[#E8E8EC] p-3 text-xs lg:flex-row lg:items-center lg:justify-between"
+                    className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] p-3 text-xs lg:flex-row lg:items-center lg:justify-between"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-[#111111]">
+                        <span className="font-semibold text-[#0F172A]">
                           {sub.businessName || sub.userName} ({sub.planName})
                         </span>
                         <Badge variant="neutral">{sub.accountType}</Badge>
                         <StatusBadge status={sub.status} />
                       </div>
-                      <p className="font-mono text-[#4B5563] tabular-nums">
-                        {formatINR(sub.pricePaise)} â€¢ {sub.tokensAllocated} tokens â€¢ UTR:{' '}
-                        {sub.paymentReference ?? 'â€”'} â€¢ Expires {formatDateTime(sub.expiresAt)}
+                      <p className="font-mono text-[#475569] tabular-nums">
+                        {formatINR(sub.pricePaise)} · {sub.tokensAllocated} tokens · UTR:{' '}
+                        {sub.paymentReference ?? '—'} · Expires {formatDateTime(sub.expiresAt)}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1087,30 +1087,30 @@ export function AdminConsolePage() {
             </CardHeader>
             <CardContent className="max-h-72 space-y-2 overflow-y-auto text-xs">
               {payments.length === 0 ? (
-                <p className="text-gray-500">No UPI payment receipts yet.</p>
+                <p className="text-slate-500">No UPI payment receipts yet.</p>
               ) : (
                 payments.slice(0, 20).map((pay) => (
                   <div
                     key={pay.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] p-3"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] p-3"
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono font-semibold text-[#111111]">
+                        <span className="font-mono font-semibold text-[#0F172A]">
                           {pay.invoiceNumber}
                         </span>
                         <Badge variant="neutral">{pay.purpose.replace('_', ' ')}</Badge>
                         <StatusBadge status={pay.status} />
                       </div>
-                      <p className="mt-0.5 font-mono text-[11px] text-[#4B5563]">
-                        UTR/Ref: {pay.providerPaymentId ?? 'â€”'} â€¢ To:{' '}
+                      <p className="mt-0.5 font-mono text-[11px] text-[#475569]">
+                        UTR/Ref: {pay.providerPaymentId ?? '—'} · To:{' '}
                         {typeof pay.metadata?.recipientUpiVpa === 'string'
                           ? pay.metadata.recipientUpiVpa
                           : settings?.upiMerchantVpa || 'sid08022022@okaxis'}{' '}
-                        â€¢ {formatDateTime(pay.createdAt)}
+                        · {formatDateTime(pay.createdAt)}
                       </p>
                     </div>
-                    <span className="font-mono text-sm font-bold text-[#0F766E] tabular-nums">
+                    <span className="font-mono text-sm font-bold text-[#047857] tabular-nums">
                       {formatINR(pay.amountPaise)}
                     </span>
                   </div>
@@ -1123,11 +1123,11 @@ export function AdminConsolePage() {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Subscription Plans &amp; Packages ({plans.length})</CardTitle>
-              <CardDescription>Create new token packages or toggle plan availability (â‚¹1 = 1 Token).</CardDescription>
+              <CardDescription>Create new token packages or toggle plan availability (₹1 = 1 Token).</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <form
-                className="grid gap-3 rounded-xl border border-[#E8E8EC] bg-[#F8F8FA] p-4 sm:grid-cols-6"
+                className="grid gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:grid-cols-6"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   const pricePaise = Math.round(Number(planRupees) * 100);
@@ -1136,13 +1136,13 @@ export function AdminConsolePage() {
                     body: JSON.stringify({
                       code: planCode.toUpperCase(),
                       name: planName,
-                      description: planDesc || `${planName} token package (â‚¹1 = 1 Token)`,
+                      description: planDesc || `${planName} token package (₹1 = 1 Token)`,
                       pricePaise,
                       billingCycleDays: Number(planCycleDays) || 30,
                       monthlyTokens: Number(planTokens) || Math.floor(pricePaise / 100),
                       rolloverPolicy: planRollover,
                       features: [
-                        `${Number(planTokens) || Math.floor(pricePaise / 100)} AI Tokens (â‚¹1 = 1 Token)`,
+                        `${Number(planTokens) || Math.floor(pricePaise / 100)} AI Tokens (₹1 = 1 Token)`,
                         'Yogi UPI Scan & Pay validation',
                       ],
                       isEnterpriseCustom: false,
@@ -1173,7 +1173,7 @@ export function AdminConsolePage() {
                   required
                   type="number"
                   min={1}
-                  placeholder="Price â‚¹"
+                  placeholder="Price ₹"
                   value={planRupees}
                   onChange={(e) => {
                     setPlanRupees(e.target.value);
@@ -1218,16 +1218,16 @@ export function AdminConsolePage() {
                 {plans.filter((p) => !p.isEnterpriseCustom).map((p) => (
                   <div
                     key={p.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] p-3"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] p-3"
                   >
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#111111]">{p.name}</span>
+                        <span className="font-semibold text-[#0F172A]">{p.name}</span>
                         <Badge variant="neutral">{p.code}</Badge>
                         <StatusBadge status={p.isActive ? 'active' : 'paused'} />
                       </div>
-                      <p className="mt-0.5 text-[#4B5563]">
-                        {formatINR(p.pricePaise)} â€¢ {p.monthlyTokens} tokens â€¢ {p.billingCycleDays} days ({p.rolloverPolicy})
+                      <p className="mt-0.5 text-[#475569]">
+                        {formatINR(p.pricePaise)} · {p.monthlyTokens} tokens · {p.billingCycleDays} days ({p.rolloverPolicy})
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1286,21 +1286,21 @@ export function AdminConsolePage() {
                     <img
                       src={p.mediaUrl}
                       alt={p.title}
-                      className="h-16 w-16 shrink-0 rounded-xl border border-[#E8E8EC] object-cover"
+                      className="h-16 w-16 shrink-0 rounded-xl border border-[#E2E8F0] object-cover"
                     />
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-sm font-semibold text-[#111111]">
+                        <span className="font-display text-sm font-semibold text-[#0F172A]">
                           {p.title}
                         </span>
                         <StatusBadge status={p.moderationStatus ?? (p.isPublished ? 'active' : 'hidden')} />
                         <Badge variant="neutral">{p.isPublished ? 'Published' : 'Unpublished'}</Badge>
                       </div>
-                      <p className="text-xs text-gray-600">
-                        {p.authorHandle} {p.businessName ? `â€¢ ${p.businessName}` : ''} â€¢ {p.category}
+                      <p className="text-xs text-slate-600">
+                        {p.authorHandle} {p.businessName ? `· ${p.businessName}` : ''} · {p.category}
                       </p>
-                      <p className="font-mono text-[11px] text-gray-500 tabular-nums">
-                        {p.likesCount} likes â€¢ {p.commentsCount} comments â€¢ {p.qualifiedViewsCount} views â€¢{' '}
+                      <p className="font-mono text-[11px] text-slate-500 tabular-nums">
+                        {p.likesCount} likes · {p.commentsCount} comments · {p.qualifiedViewsCount} views ·{' '}
                         {p.sharesCount} shares
                       </p>
                     </div>
@@ -1389,14 +1389,14 @@ export function AdminConsolePage() {
               <CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-base font-semibold text-[#111111]">{c.title}</span>
+                    <span className="font-display text-base font-semibold text-[#0F172A]">{c.title}</span>
                     <StatusBadge status={c.status} />
                   </div>
-                  <p className="text-xs text-[#4B5563]">
-                    {c.businessName} â€¢ Target: {c.targetLocationLabels.join(', ')}
+                  <p className="text-xs text-[#475569]">
+                    {c.businessName} · Target: {c.targetLocationLabels.join(', ')}
                   </p>
-                  <p className="font-mono text-xs text-[#374151] tabular-nums">
-                    Pool {formatINR(c.allocation.rewardPoolPaise)} â€¢ Spent {formatINR(c.spentRewardPaise)} â€¢
+                  <p className="font-mono text-xs text-[#334155] tabular-nums">
+                    Pool {formatINR(c.allocation.rewardPoolPaise)} · Spent {formatINR(c.spentRewardPaise)} ·
                     Reserved {formatINR(c.reservedRewardPaise)}
                   </p>
                 </div>
@@ -1473,35 +1473,35 @@ export function AdminConsolePage() {
       {tab === 'finance' && (
         <div className="space-y-6">
           {analytics && (
-            <Card className="border-[#FFD5BE] bg-[#FFF8F4]">
+            <Card className="border-[#BFDBFE] bg-[#FFF8F4]">
               <CardHeader className="pb-3">
                 <CardTitle className="flex flex-wrap items-center justify-between gap-2 text-base">
                   <span>Admin Treasury &amp; Payout Status</span>
                   <Badge variant="warning">Manual UPI Mode ({settings?.upiMerchantVpa || 'sid08022022@okaxis'})</Badge>
                 </CardTitle>
                 <CardDescription>
-                  Personal @okaxis UPI IDs do not support auto-debit payout APIs. Verify incoming payments within 24 hrs and process valid withdrawals manually within 24â€“48 hrs.
+                  Personal @okaxis UPI IDs do not support auto-debit payout APIs. Verify incoming payments within 24 hrs and process valid withdrawals manually within 24–48 hrs.
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="rounded-xl border border-[#E8E8EC] bg-white p-3">
-                    <p className="text-[11px] font-medium text-[#6B7280]">Verified Inflow (Paid)</p>
+                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
+                    <p className="text-[11px] font-medium text-[#64748B]">Verified Inflow (Paid)</p>
                     <p className="mt-1 font-mono text-lg font-bold text-[#0D7A52] tabular-nums">
                       {formatINR(analytics.summary.adminTreasuryVerifiedInflowPaise ?? analytics.summary.adminUpiCollectedPaise ?? 0)}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E8E8EC] bg-white p-3">
-                    <p className="text-[11px] font-medium text-[#6B7280]">Reserved Payouts</p>
-                    <p className="mt-1 font-mono text-lg font-bold text-[#F2541B] tabular-nums">
+                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
+                    <p className="text-[11px] font-medium text-[#64748B]">Reserved Payouts</p>
+                    <p className="mt-1 font-mono text-lg font-bold text-[#1D4ED8] tabular-nums">
                       {formatINR(analytics.summary.adminTreasuryReservedPaise ?? 0)}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#E8E8EC] bg-white p-3">
-                    <p className="text-[11px] font-medium text-[#6B7280]">Paid Out (Real / Sim)</p>
-                    <p className="mt-1 font-mono text-lg font-bold text-[#111111] tabular-nums">
+                  <div className="rounded-xl border border-[#E2E8F0] bg-white p-3">
+                    <p className="text-[11px] font-medium text-[#64748B]">Paid Out (Real / Sim)</p>
+                    <p className="mt-1 font-mono text-lg font-bold text-[#0F172A] tabular-nums">
                       {formatINR(analytics.summary.adminTreasuryPaidOutPaise ?? 0)}{' '}
-                      <span className="text-xs font-normal text-[#6B7280]">
+                      <span className="text-xs font-normal text-[#64748B]">
                         / {formatINR(analytics.summary.adminTreasurySimulatedPaidOutPaise ?? 0)}
                       </span>
                     </p>
@@ -1527,14 +1527,14 @@ export function AdminConsolePage() {
                 <EmptyState title="No rewards" description="Reward milestones will appear here." />
               ) : (
                 rewards.map((r) => (
-                  <div key={r.id} className="rounded-xl border border-[#E8E8EC] p-3 text-xs">
+                  <div key={r.id} className="rounded-xl border border-[#E2E8F0] p-3 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#111111]">
-                        {r.userName} â€¢ {formatINR(r.amountPaise)}
+                      <span className="font-semibold text-[#0F172A]">
+                        {r.userName} · {formatINR(r.amountPaise)}
                       </span>
                       <StatusBadge status={r.status} />
                     </div>
-                    <p className="mt-1 text-[#4B5563]">{r.campaignTitle} ({r.metricType})</p>
+                    <p className="mt-1 text-[#475569]">{r.campaignTitle} ({r.metricType})</p>
                     {r.status === 'pending_review' && (
                       <div className="mt-2 flex gap-2">
                         <Button
@@ -1591,14 +1591,14 @@ export function AdminConsolePage() {
                 <EmptyState title="No withdrawal requests" description="User payout requests appear here." />
               ) : (
                 withdrawals.map((w) => (
-                  <div key={w.id} className="rounded-xl border border-[#E8E8EC] p-3 text-xs">
+                  <div key={w.id} className="rounded-xl border border-[#E2E8F0] p-3 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-sm font-bold text-[#111111] tabular-nums">
-                        {w.userName} â€¢ {formatINR(w.amountPaise)}
+                      <span className="font-mono text-sm font-bold text-[#0F172A] tabular-nums">
+                        {w.userName} · {formatINR(w.amountPaise)}
                       </span>
                       <StatusBadge status={w.status} />
                     </div>
-                    <p className="mt-1 text-[#4B5563]">{w.payoutMaskedLabel}</p>
+                    <p className="mt-1 text-[#475569]">{w.payoutMaskedLabel}</p>
                     {(w.status === 'requested' || w.status === 'approved') && (
                       <div className="mt-2 flex flex-wrap gap-2">
                         <Button
@@ -1647,7 +1647,7 @@ export function AdminConsolePage() {
             <CardHeader>
               <CardTitle>Subscription Payment Approvals</CardTitle>
               <CardDescription>
-                Validate and approve pending UPI UTR or package subscriptions before crediting AI tokens (â‚¹1 = 1 Token).
+                Validate and approve pending UPI UTR or package subscriptions before crediting AI tokens (₹1 = 1 Token).
               </CardDescription>
             </CardHeader>
             <CardContent className="max-h-96 space-y-2.5 overflow-y-auto">
@@ -1660,22 +1660,22 @@ export function AdminConsolePage() {
                 subscriptions.map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex flex-col gap-3 rounded-xl border border-[#E8E8EC] p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-3 rounded-xl border border-[#E2E8F0] p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-[#111111]">
-                          {sub.businessName || sub.userName || sub.accountType} â€¢ {sub.planName}
+                        <span className="font-semibold text-[#0F172A]">
+                          {sub.businessName || sub.userName || sub.accountType} · {sub.planName}
                         </span>
                         <Badge variant="neutral">{sub.accountType}</Badge>
                         <StatusBadge status={sub.paymentValidationStatus || sub.status} />
                       </div>
-                      <p className="font-mono text-[#4B5563] tabular-nums">
+                      <p className="font-mono text-[#475569] tabular-nums">
                         {formatINR(sub.pricePaise)} â†’ {sub.tokensAllocated} tokens
-                        {sub.paymentMethod ? ` â€¢ ${sub.paymentMethod.toUpperCase()}` : ''}
-                        {sub.paymentReference ? ` â€¢ Ref: ${sub.paymentReference}` : ''}
+                        {sub.paymentMethod ? ` · ${sub.paymentMethod.toUpperCase()}` : ''}
+                        {sub.paymentReference ? ` · Ref: ${sub.paymentReference}` : ''}
                       </p>
-                      {sub.userEmail && <p className="text-[#6B7280]">{sub.userEmail}</p>}
+                      {sub.userEmail && <p className="text-[#64748B]">{sub.userEmail}</p>}
                     </div>
                     {(sub.status === 'pending_approval' || sub.paymentValidationStatus === 'pending_admin_review') && (
                       <div className="flex flex-wrap gap-2">
@@ -1735,9 +1735,9 @@ export function AdminConsolePage() {
             </CardHeader>
             <CardContent className="max-h-72 space-y-2 overflow-y-auto">
               {payments.map((p) => (
-                <div key={p.id} className="flex items-center justify-between rounded-xl border border-[#E8E8EC] p-2.5 text-xs">
+                <div key={p.id} className="flex items-center justify-between rounded-xl border border-[#E2E8F0] p-2.5 text-xs">
                   <div>
-                    <span className="font-mono font-semibold">{p.invoiceNumber}</span> â€¢ {p.businessName} â€¢{' '}
+                    <span className="font-mono font-semibold">{p.invoiceNumber}</span> · {p.businessName} ·{' '}
                     <span className="capitalize">{p.purpose.replace('_', ' ')}</span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -1758,20 +1758,20 @@ export function AdminConsolePage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#F2541B]" />
+                <Users className="h-4 w-4 text-[#1D4ED8]" />
                 Users Management
               </CardTitle>
             </CardHeader>
             <CardContent className="max-h-96 space-y-2.5 overflow-y-auto">
               {users.map((u) => (
-                <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] p-3 text-xs">
+                <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] p-3 text-xs">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-semibold text-[#111111]">{u.name}</span>
+                      <span className="font-semibold text-[#0F172A]">{u.name}</span>
                       <Badge variant="neutral">{u.role}</Badge>
                       <StatusBadge status={u.status} />
                     </div>
-                    <p className="text-[#6B7280]">{u.email} â€¢ {u.phone}</p>
+                    <p className="text-[#64748B]">{u.email} · {u.phone}</p>
                   </div>
                   {u.role !== 'admin' && (
                     <Button
@@ -1801,17 +1801,17 @@ export function AdminConsolePage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-[#0F766E]" />
+                <Building2 className="h-4 w-4 text-[#047857]" />
                 Business Verification &amp; Token Adjustments
               </CardTitle>
             </CardHeader>
             <CardContent className="max-h-96 space-y-2.5 overflow-y-auto">
               {businesses.map((b) => (
-                <div key={b.id} className="space-y-2 rounded-xl border border-[#E8E8EC] p-3 text-xs">
+                <div key={b.id} className="space-y-2 rounded-xl border border-[#E2E8F0] p-3 text-xs">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="font-semibold text-[#111111]">{b.name}</span>
-                      <p className="text-[#6B7280]">{b.categoryName} â€¢ {b.tokenBalance} tokens</p>
+                      <span className="font-semibold text-[#0F172A]">{b.name}</span>
+                      <p className="text-[#64748B]">{b.categoryName} · {b.tokenBalance} tokens</p>
                     </div>
                     <StatusBadge status={b.verificationStatus} />
                   </div>
@@ -1896,19 +1896,19 @@ export function AdminConsolePage() {
                   />
                   <Button type="submit" size="sm">Add State</Button>
                 </form>
-                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E8E8EC]">
+                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E2E8F0]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F8F8FA] text-[#6B7280]">
+                    <thead className="bg-[#F8FAFC] text-[#64748B]">
                       <tr>
                         <th className="px-3 py-2 font-medium">State</th>
                         <th className="px-3 py-2 font-medium">Status</th>
                         <th className="px-3 py-2 text-right font-medium">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F1F1F4]">
+                    <tbody className="divide-y divide-[#F1F5F9]">
                       {states.map((st) => (
                         <tr key={st.id}>
-                          <td className="px-3 py-2 font-medium text-[#111111]">{st.name}</td>
+                          <td className="px-3 py-2 font-medium text-[#0F172A]">{st.name}</td>
                           <td className="px-3 py-2"><StatusBadge status={st.isActive ? 'active' : 'paused'} /></td>
                           <td className="px-3 py-2 text-right">
                             <div className="inline-flex items-center gap-1">
@@ -1989,9 +1989,9 @@ export function AdminConsolePage() {
                   </Select>
                   <Button type="submit" size="sm">Add District</Button>
                 </form>
-                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E8E8EC]">
+                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E2E8F0]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F8F8FA] text-[#6B7280]">
+                    <thead className="bg-[#F8FAFC] text-[#64748B]">
                       <tr>
                         <th className="px-3 py-2 font-medium">District</th>
                         <th className="px-3 py-2 font-medium">State</th>
@@ -1999,11 +1999,11 @@ export function AdminConsolePage() {
                         <th className="px-3 py-2 text-right font-medium">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F1F1F4]">
+                    <tbody className="divide-y divide-[#F1F5F9]">
                       {districts.map((d) => (
                         <tr key={d.id}>
-                          <td className="px-3 py-2 font-medium text-[#111111]">{d.name}</td>
-                          <td className="px-3 py-2 text-[#6B7280]">{d.parentId ? locById.get(d.parentId)?.name ?? 'â€”' : 'â€”'}</td>
+                          <td className="px-3 py-2 font-medium text-[#0F172A]">{d.name}</td>
+                          <td className="px-3 py-2 text-[#64748B]">{d.parentId ? locById.get(d.parentId)?.name ?? '—' : '—'}</td>
                           <td className="px-3 py-2"><StatusBadge status={d.isActive ? 'active' : 'paused'} /></td>
                           <td className="px-3 py-2 text-right">
                             <div className="inline-flex items-center gap-1">
@@ -2084,9 +2084,9 @@ export function AdminConsolePage() {
                   </Select>
                   <Button type="submit" size="sm">Add Taluka</Button>
                 </form>
-                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E8E8EC]">
+                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E2E8F0]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F8F8FA] text-[#6B7280]">
+                    <thead className="bg-[#F8FAFC] text-[#64748B]">
                       <tr>
                         <th className="px-3 py-2 font-medium">Taluka</th>
                         <th className="px-3 py-2 font-medium">District</th>
@@ -2094,11 +2094,11 @@ export function AdminConsolePage() {
                         <th className="px-3 py-2 text-right font-medium">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F1F1F4]">
+                    <tbody className="divide-y divide-[#F1F5F9]">
                       {talukas.map((t) => (
                         <tr key={t.id}>
-                          <td className="px-3 py-2 font-medium text-[#111111]">{t.name}</td>
-                          <td className="px-3 py-2 text-[#6B7280]">{t.parentId ? locById.get(t.parentId)?.name ?? 'â€”' : 'â€”'}</td>
+                          <td className="px-3 py-2 font-medium text-[#0F172A]">{t.name}</td>
+                          <td className="px-3 py-2 text-[#64748B]">{t.parentId ? locById.get(t.parentId)?.name ?? '—' : '—'}</td>
                           <td className="px-3 py-2"><StatusBadge status={t.isActive ? 'active' : 'paused'} /></td>
                           <td className="px-3 py-2 text-right">
                             <div className="inline-flex items-center gap-1">
@@ -2136,7 +2136,7 @@ export function AdminConsolePage() {
                         </tr>
                       ))}
                       {talukas.length === 0 && (
-                        <tr><td colSpan={4} className="px-3 py-4 text-center text-[#6B7280]">No talukas added yet.</td></tr>
+                        <tr><td colSpan={4} className="px-3 py-4 text-center text-[#64748B]">No talukas added yet.</td></tr>
                       )}
                     </tbody>
                   </table>
@@ -2189,9 +2189,9 @@ export function AdminConsolePage() {
                   </Select>
                   <Button type="submit" size="sm">Add City</Button>
                 </form>
-                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E8E8EC]">
+                <div className="max-h-56 overflow-y-auto rounded-xl border border-[#E2E8F0]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#F8F8FA] text-[#6B7280]">
+                    <thead className="bg-[#F8FAFC] text-[#64748B]">
                       <tr>
                         <th className="px-3 py-2 font-medium">City</th>
                         <th className="px-3 py-2 font-medium">Parent</th>
@@ -2199,14 +2199,14 @@ export function AdminConsolePage() {
                         <th className="px-3 py-2 text-right font-medium">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F1F1F4]">
+                    <tbody className="divide-y divide-[#F1F5F9]">
                       {cities.map((c) => {
                         const parent = c.parentId ? locById.get(c.parentId) : null;
                         return (
                           <tr key={c.id}>
-                            <td className="px-3 py-2 font-medium text-[#111111]">{c.name}</td>
-                            <td className="px-3 py-2 text-[#6B7280]">
-                              {parent ? `${parent.name} (${parent.level})` : 'â€”'}
+                            <td className="px-3 py-2 font-medium text-[#0F172A]">{c.name}</td>
+                            <td className="px-3 py-2 text-[#64748B]">
+                              {parent ? `${parent.name} (${parent.level})` : '—'}
                             </td>
                             <td className="px-3 py-2"><StatusBadge status={c.isActive ? 'active' : 'paused'} /></td>
                             <td className="px-3 py-2 text-right">
@@ -2257,7 +2257,7 @@ export function AdminConsolePage() {
               <CardHeader>
                 <CardTitle>Occasions &amp; Templates</CardTitle>
                 <CardDescription>
-                  {occasions.length} configurable occasions â€¢ {templates.length} templates
+                  {occasions.length} configurable occasions · {templates.length} templates
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -2300,7 +2300,7 @@ export function AdminConsolePage() {
 
                 <div className="max-h-56 space-y-1.5 overflow-y-auto text-xs">
                   {occasions.map((o) => (
-                    <div key={o.id} className="flex items-center justify-between rounded-lg border border-[#E8E8EC] px-3 py-2">
+                    <div key={o.id} className="flex items-center justify-between rounded-lg border border-[#E2E8F0] px-3 py-2">
                       <span>{o.name}</span>
                       <StatusBadge status={o.isActive ? 'active' : 'paused'} />
                     </div>
@@ -2313,18 +2313,18 @@ export function AdminConsolePage() {
               <CardHeader>
                 <CardTitle>Subscription Plans ({plans.filter((p) => !p.isEnterpriseCustom).length})</CardTitle>
                 <CardDescription>
-                  {tokenLedger.length} token ledger rows â€¢ Manage plans in the Subscriptions tab
+                  {tokenLedger.length} token ledger rows · Manage plans in the Subscriptions tab
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
                 {plans.filter((p) => !p.isEnterpriseCustom).map((p) => (
-                  <div key={p.id} className="flex items-center justify-between rounded-lg border border-[#E8E8EC] px-3 py-2">
+                  <div key={p.id} className="flex items-center justify-between rounded-lg border border-[#E2E8F0] px-3 py-2">
                     <div>
                       <span className="font-semibold">{p.name}</span>{' '}
                       <StatusBadge status={p.isActive ? 'active' : 'paused'} />
                     </div>
                     <span className="font-mono">
-                      {formatINR(p.pricePaise)} â€¢ {p.monthlyTokens} tokens
+                      {formatINR(p.pricePaise)} · {p.monthlyTokens} tokens
                     </span>
                   </div>
                 ))}
@@ -2344,7 +2344,7 @@ export function AdminConsolePage() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Settings className="h-4 w-4 text-[#F2541B]" />
+                  <Settings className="h-4 w-4 text-[#1D4ED8]" />
                   Global Platform Settings
                 </CardTitle>
               </CardHeader>
@@ -2371,26 +2371,26 @@ export function AdminConsolePage() {
                 >
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[#374151]">
-                        Min Withdrawal (â‚¹)
+                      <label className="mb-1 block text-xs font-medium text-[#334155]">
+                        Min Withdrawal (₹)
                       </label>
                       <Input value={minWithdrawRupees} onChange={(e) => setMinWithdrawRupees(e.target.value)} type="number" />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[#374151]">
+                      <label className="mb-1 block text-xs font-medium text-[#334155]">
                         Attribution Window (Days)
                       </label>
                       <Input value={attributionDays} onChange={(e) => setAttributionDays(e.target.value)} type="number" />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[#374151]">
-                        Like Reward (â‚¹ / 100 likes)
+                      <label className="mb-1 block text-xs font-medium text-[#334155]">
+                        Like Reward (₹ / 100 likes)
                       </label>
                       <Input value={likeRateRupees} onChange={(e) => setLikeRateRupees(e.target.value)} type="number" />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-[#374151]">
-                        View Reward (â‚¹ / 1,000 views)
+                      <label className="mb-1 block text-xs font-medium text-[#334155]">
+                        View Reward (₹ / 1,000 views)
                       </label>
                       <Input value={viewRateRupees} onChange={(e) => setViewRateRupees(e.target.value)} type="number" />
                     </div>
@@ -2401,7 +2401,7 @@ export function AdminConsolePage() {
                 </form>
 
                 <form
-                  className="mt-5 space-y-2 border-t border-[#E8E8EC] pt-4"
+                  className="mt-5 space-y-2 border-t border-[#E2E8F0] pt-4"
                   onSubmit={async (e) => {
                     e.preventDefault();
                     await apiRequest('/api/admin/announcements', {
@@ -2414,7 +2414,7 @@ export function AdminConsolePage() {
                     refresh();
                   }}
                 >
-                  <p className="text-xs font-semibold text-[#374151]">Broadcast Platform Announcement</p>
+                  <p className="text-xs font-semibold text-[#334155]">Broadcast Platform Announcement</p>
                   <Input
                     placeholder="Announcement title"
                     value={announcementTitle}
@@ -2443,12 +2443,12 @@ export function AdminConsolePage() {
               </CardHeader>
               <CardContent className="max-h-96 space-y-3 overflow-y-auto text-xs">
                 {reports.map((rep) => (
-                  <div key={rep.id} className="rounded-xl border border-[#E8E8EC] p-3">
+                  <div key={rep.id} className="rounded-xl border border-[#E2E8F0] p-3">
                     <div className="flex items-center justify-between">
                       <span className="font-semibold capitalize">{rep.reason} report ({rep.targetType})</span>
                       <StatusBadge status={rep.status} />
                     </div>
-                    <p className="mt-1 text-[#374151]">{rep.details}</p>
+                    <p className="mt-1 text-[#334155]">{rep.details}</p>
                     {rep.status === 'open' && (
                       <div className="mt-2 flex gap-2">
                         <Button
@@ -2490,14 +2490,14 @@ export function AdminConsolePage() {
                 {fraudSignals.map((sig) => (
                   <div key={sig.id} className="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#111111]">{sig.campaignTitle}</span>
+                      <span className="font-semibold text-[#0F172A]">{sig.campaignTitle}</span>
                       <StatusBadge status={sig.validationStatus} />
                     </div>
-                    <p className="mt-1 text-[#4B5563]">{sig.validationReason}</p>
+                    <p className="mt-1 text-[#475569]">{sig.validationReason}</p>
                   </div>
                 ))}
                 {reports.length === 0 && fraudSignals.length === 0 && (
-                  <p className="text-[#6B7280]">No open reports or suspicious engagement flags.</p>
+                  <p className="text-[#64748B]">No open reports or suspicious engagement flags.</p>
                 )}
               </CardContent>
             </Card>
@@ -2506,25 +2506,25 @@ export function AdminConsolePage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#0F766E]" />
+                <ShieldCheck className="h-4 w-4 text-[#047857]" />
                 Immutable Admin Audit Log ({auditLogs.length})
               </CardTitle>
             </CardHeader>
             <CardContent className="max-h-72 space-y-2 overflow-y-auto text-xs">
               {auditLogs.map((log) => (
-                <div key={log.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E8E8EC] p-2.5">
+                <div key={log.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] p-2.5">
                   <div>
-                    <span className="font-mono font-semibold text-[#F2541B]">{log.action}</span>{' '}
-                    <span className="text-[#4B5563]">
+                    <span className="font-mono font-semibold text-[#1D4ED8]">{log.action}</span>{' '}
+                    <span className="text-[#475569]">
                       on {log.targetType} ({log.targetId}) by {log.actorEmail}
                     </span>
-                    <p className="text-[#374151]">{log.reason}</p>
+                    <p className="text-[#334155]">{log.reason}</p>
                   </div>
-                  <span className="text-[11px] text-[#6B7280]">{formatDateTime(log.createdAt)}</span>
+                  <span className="text-[11px] text-[#64748B]">{formatDateTime(log.createdAt)}</span>
                 </div>
               ))}
               {auditLogs.length === 0 && (
-                <p className="text-[#6B7280]">Admin audit events will appear here whenever administrative actions run.</p>
+                <p className="text-[#64748B]">Admin audit events will appear here whenever administrative actions run.</p>
               )}
             </CardContent>
           </Card>
@@ -2569,7 +2569,7 @@ export function AdminConsolePage() {
               <Input required placeholder="Plan name" value={editPlanName} onChange={(e) => setEditPlanName(e.target.value)} />
               <Input required placeholder="Description" value={editPlanDesc} onChange={(e) => setEditPlanDesc(e.target.value)} />
               <div className="grid grid-cols-2 gap-2.5">
-                <Input required type="number" min={1} placeholder="Price â‚¹" value={editPlanRupees} onChange={(e) => setEditPlanRupees(e.target.value)} />
+                <Input required type="number" min={1} placeholder="Price ₹" value={editPlanRupees} onChange={(e) => setEditPlanRupees(e.target.value)} />
                 <Input required type="number" min={1} placeholder="Tokens" value={editPlanTokens} onChange={(e) => setEditPlanTokens(e.target.value)} />
                 <Input required type="number" min={1} max={366} placeholder="Cycle Days" value={editPlanDays} onChange={(e) => setEditPlanDays(e.target.value)} />
                 <Select value={editPlanRollover} onChange={(e) => setEditPlanRollover(e.target.value as 'expire' | 'rollover')}>
@@ -2577,8 +2577,8 @@ export function AdminConsolePage() {
                   <option value="expire">Expire</option>
                 </Select>
               </div>
-              <label className="flex items-center gap-2 text-xs text-[#111111]">
-                <input type="checkbox" checked={editPlanActive} onChange={(e) => setEditPlanActive(e.target.checked)} className="accent-[#F2541B]" />
+              <label className="flex items-center gap-2 text-xs text-[#0F172A]">
+                <input type="checkbox" checked={editPlanActive} onChange={(e) => setEditPlanActive(e.target.checked)} className="accent-[#1D4ED8]" />
                 Plan is active and selectable by users
               </label>
               <div className="flex gap-2">

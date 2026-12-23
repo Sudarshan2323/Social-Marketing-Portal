@@ -123,8 +123,8 @@ export function BusinessPostsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#111111]">My Posts</h1>
-          <p className="text-sm text-[#6B7280]">
+          <h1 className="font-display text-2xl font-bold text-[#0F172A]">My Posts</h1>
+          <p className="text-sm text-[#64748B]">
             View, edit, publish, unpublish, or delete your business posts.
           </p>
         </div>
@@ -178,19 +178,19 @@ export function BusinessPostsPage() {
                 <CardContent className="space-y-3 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate font-display text-sm font-semibold text-[#111111]">
+                      <p className="truncate font-display text-sm font-semibold text-[#0F172A]">
                         {p.title}
                       </p>
-                      <p className="text-[11px] text-[#6B7280]">{formatDate(p.createdAt)}</p>
+                      <p className="text-[11px] text-[#64748B]">{formatDate(p.createdAt)}</p>
                     </div>
                     <StatusBadge status={statusLabel} />
                   </div>
 
-                  <p className="line-clamp-2 text-xs text-[#4B5563]">{p.caption}</p>
+                  <p className="line-clamp-2 text-xs text-[#475569]">{p.caption}</p>
 
-                  <div className="flex items-center gap-4 text-xs text-[#6B7280] tabular-nums">
+                  <div className="flex items-center gap-4 text-xs text-[#64748B] tabular-nums">
                     <span className="inline-flex items-center gap-1">
-                      <Heart className="h-3.5 w-3.5 text-[#F2541B]" /> {p.likesCount}
+                      <Heart className="h-3.5 w-3.5 text-[#1D4ED8]" /> {p.likesCount}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <MessageCircle className="h-3.5 w-3.5" /> {p.commentsCount}
@@ -200,7 +200,7 @@ export function BusinessPostsPage() {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 border-t border-[#F1F1F4] pt-3">
+                  <div className="flex flex-wrap gap-1.5 border-t border-[#F1F5F9] pt-3">
                     {p.moderationStatus !== 'removed' && (
                       <>
                         <Button size="sm" variant="outline" onClick={() => openEdit(p)}>
@@ -249,7 +249,7 @@ export function BusinessPostsPage() {
           </DialogHeader>
           <form className="space-y-3" onSubmit={handleSaveEdit}>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#111111]">Title</label>
+              <label className="mb-1 block text-xs font-medium text-[#0F172A]">Title</label>
               <Input
                 required
                 value={editTitle}
@@ -257,7 +257,7 @@ export function BusinessPostsPage() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#111111]">Caption</label>
+              <label className="mb-1 block text-xs font-medium text-[#0F172A]">Caption</label>
               <Textarea
                 required
                 value={editCaption}
@@ -266,7 +266,7 @@ export function BusinessPostsPage() {
             </div>
             <div className="grid gap-2.5 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#111111]">
+                <label className="mb-1 block text-xs font-medium text-[#0F172A]">
                   Button Label (Optional)
                 </label>
                 <Input
@@ -276,7 +276,7 @@ export function BusinessPostsPage() {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#111111]">
+                <label className="mb-1 block text-xs font-medium text-[#0F172A]">
                   Button URL (Optional)
                 </label>
                 <Input
